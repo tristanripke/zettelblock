@@ -15,7 +15,7 @@ with no project to set up first.
 
 ## What it does
 
-- **Single files, no setup.** Zettelblock opens any `.md` file from your file manager, with Ctrl+O (Cmd+O on a Mac), by drag and drop, or
+- **Open single files.** Zettelblock opens any `.md` file from your file manager, with Ctrl+O (Cmd+O on a Mac), by drag and drop, or
   with `zblock open`, and each file opens in its own tab.
 - **Live Markdown formatting.** Headings, lists, tables, code, math and callouts show
   their formatting while you write, and the Markdown marks appear only where your cursor is.
