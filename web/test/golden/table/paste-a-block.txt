@@ -1,0 +1,42 @@
+-- start
+doc "Text above\n\n| Name | Kind | Note |\n| --- | :-: | --: |\n| one | **bold** | `code` |\n| two | [link](https://example.com) | a \\| pipe |\n| three | <b>html</b> | aVeryLongWordThatHasNoBreakAnywhereInItAtAll |\n| short |\n\nText below\n"
+main 0-0
+grid 5 rows, 3 columns
+cell closed
+selected none
+focus none
+-- click 1,1
+main 65-65
+cell 1,1 "**bold**" at 2-2
+focus cell
+-- paste "a\tb\nc\td\ne\tf" into the cell
+doc "Text above\n\n| Name  | Kind | Note |\n| ----- | :--: | ---: |\n| one   |  a   |    b |\n| two   |  c   |    d |\n| three |  e   |    f |\n| short |      |      |\n\nText below\n"
+main 129-129
+cell 3,2 "f" at 1-1
+-- click 1,0
+main 62-62
+cell 1,0 "one" at 0-0
+-- Escape
+cell closed
+selected rows 1-1, columns 0-0
+focus table
+-- paste "only" into the cells
+doc "Text above\n\n| Name  | Kind | Note |\n| ----- | :--: | ---: |\n| only  |  a   |    b |\n| two   |  c   |    d |\n| three |  e   |    f |\n| short |      |      |\n\nText below\n"
+main 66-66
+cell 1,0 "only" at 4-4
+selected none
+focus cell
+-- click 3,2
+main 128-128
+cell 3,2 "f" at 0-0
+-- Escape
+cell closed
+selected rows 3-3, columns 2-2
+focus table
+-- paste "x\ty\tz\nu\tv\tw" into the cells
+doc "Text above\n\n| Name  | Kind | Note |     |     |\n| ----- | :--: | ---: | --- | --- |\n| only  |  a   |    b |     |     |\n| two   |  c   |    d |     |     |\n| three |  e   |    x | y   | z   |\n| short |      |    u | v   | w   |\n\nText below\n"
+main 223-223
+grid 5 rows, 5 columns
+cell 4,4 "w" at 1-1
+selected none
+focus cell

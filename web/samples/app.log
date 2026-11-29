@@ -1,0 +1,10 @@
+2026-10-28 09:00:01.112 INFO  server: starting on port 8080
+2026-10-28 09:00:01.430 INFO  db: connected to postgres://localhost:5432/app
+2026-10-28 09:00:02.007 DEBUG cache: warmed 1204 keys in 512 ms
+2026-10-28 09:00:05.881 INFO  http: GET /api/health 200 3ms
+2026-10-28 09:00:07.240 WARN  auth: token for user 42 expires in 120 s
+2026-10-28 09:00:09.993 INFO  http: POST /api/orders 201 18ms
+2026-10-28 09:00:10.104 ERROR mail: smtp timeout after 30000 ms (retry 1 of 3)
+2026-10-28 09:00:12.556 INFO  http: GET /api/orders?page=2 200 7ms
+2026-10-28 09:00:15.001 DEBUG worker: job 7781 done in 2.4 s
+2026-10-28 09:00:17.318 INFO  http: GET /static/app.js 304 1ms

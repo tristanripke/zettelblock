@@ -1,0 +1,379 @@
+## a build without the updater
+<div class="zb-settings-group is-only" role="group" aria-label="settings.sections.updates">
+  <h4 class="zb-settings-group-title">
+    "settings.sections.updates"
+  <div class="zb-settings-row zb-settings-row-wide" data-row="update-mode">
+    <div class="zb-settings-row-text">
+      <div class="zb-settings-label" id="zb-settings-l-update-mode">
+        "settings.sections.check_for_updates"
+      <div class="zb-settings-help">
+        "settings.sections.not_chosen_yet_zettelblock_stays"
+    <div class="zb-settings-row-control">
+      <div class="zb-settings-stack" role="radiogroup" aria-labelledby="zb-settings-l-update-mode">
+        <label class="zb-settings-radio">
+          <input type="radio" name="zb-settings-update-mode" data-fk="update-mode:automatic" .value="on" .checked=false>
+          <span>
+            "settings.model.automatically_check_for_updates_online"
+        <label class="zb-settings-radio">
+          <input type="radio" name="zb-settings-update-mode" data-fk="update-mode:notify" .value="on" .checked=false>
+          <span>
+            "settings.model.notify_me_when_there_is"
+        <label class="zb-settings-radio">
+          <input type="radio" name="zb-settings-update-mode" data-fk="update-mode:manual" .value="on" .checked=false>
+          <span>
+            "settings.model.manually_check_for_updates_online"
+        <button type="button" class="zb-settings-link" data-fk="link:settings.sections.privacy_notice">
+          "settings.sections.privacy_notice"
+  <div class="zb-settings-row" data-row="updates">
+    <div class="zb-settings-row-text">
+      <div class="zb-settings-label" id="zb-settings-l-updates">
+        "settings.sections.version_x {\"version\":\"1.2.3\"}"
+      <div class="zb-settings-help">
+        "settings.sections.last_check_x {\"last\":\"settings.sections.never\"}"
+    <div class="zb-settings-row-control">
+      <button type="button" class="zb-settings-button" data-fk="update-check">
+        "settings.sections.check_for_updates"
+  <div class="zb-settings-row" data-row="whatsnew">
+    <div class="zb-settings-row-text">
+      <div class="zb-settings-label" id="zb-settings-l-whatsnew">
+        "settings.sections.show_whats_new_after_an"
+      <div class="zb-settings-help">
+        "settings.sections.a_small_card_shows_the"
+    <div class="zb-settings-row-control">
+      <button type="button" role="switch" class="zb-settings-switch" aria-checked="true" aria-labelledby="zb-settings-l-whatsnew" data-fk="whatsnew">
+        <span class="zb-settings-switch-knob">
+
+### the controls of "a build without the updater"
+update-mode:automatic: apply update-mode {"updateMode":"automatic"}
+update-mode:notify: apply update-mode {"updateMode":"notify"}
+update-mode:manual: apply update-mode {"updateMode":"manual"}
+link:settings.sections.privacy_notice: call openExternal {"target":"https://zettelblock.app/privacy/#updates"} | setError update-mode null
+update-check: call updateCommand {"action":"check"} | setError updates null
+whatsnew: apply whatsnew {"whatsNew":false}
+
+## German, a build without the updater
+(against "a build without the updater")
+## not chosen yet
+(against "a build without the updater")
+
+### the controls of "not chosen yet"
+update-mode:automatic: apply update-mode {"updateMode":"automatic"}
+update-mode:notify: apply update-mode {"updateMode":"notify"}
+update-mode:manual: apply update-mode {"updateMode":"manual"}
+link:settings.sections.privacy_notice: call openExternal {"target":"https://zettelblock.app/privacy/#updates"} | setError update-mode null
+update-check: call updateCommand {"action":"check"} | setError updates null
+whatsnew: apply whatsnew {"whatsNew":false}
+
+## idle, notify
+(against "a build without the updater")
++9         "settings.sections.zettelblock_checks_at_start_and_2"
+-9         "settings.sections.not_chosen_yet_zettelblock_stays"
++17           <input type="radio" name="zb-settings-update-mode" data-fk="update-mode:notify" .value="on" .checked=true>
+-17           <input type="radio" name="zb-settings-update-mode" data-fk="update-mode:notify" .value="on" .checked=false>
+## automatic, no update state yet
+(against "a build without the updater")
++9         "settings.sections.zettelblock_checks_at_start_and"
+-9         "settings.sections.not_chosen_yet_zettelblock_stays"
++13           <input type="radio" name="zb-settings-update-mode" data-fk="update-mode:automatic" .value="on" .checked=true>
+-13           <input type="radio" name="zb-settings-update-mode" data-fk="update-mode:automatic" .value="on" .checked=false>
+## manual, checking
+(against "a build without the updater")
++9         "settings.sections.zettelblock_goes_online_only_when"
+-9         "settings.sections.not_chosen_yet_zettelblock_stays"
++21           <input type="radio" name="zb-settings-update-mode" data-fk="update-mode:manual" .value="on" .checked=true>
+-21           <input type="radio" name="zb-settings-update-mode" data-fk="update-mode:manual" .value="on" .checked=false>
++33       <button type="button" class="zb-settings-button" disabled data-fk="update-check">
+-33       <button type="button" class="zb-settings-button" data-fk="update-check">
++35   <div class="zb-settings-muted" role="status">
++36     "settings.sections.checking_for_updates"
+## up to date
+(against "a build without the updater")
++9         "settings.sections.zettelblock_checks_at_start_and_2"
+-9         "settings.sections.not_chosen_yet_zettelblock_stays"
++17           <input type="radio" name="zb-settings-update-mode" data-fk="update-mode:notify" .value="on" .checked=true>
+-17           <input type="radio" name="zb-settings-update-mode" data-fk="update-mode:notify" .value="on" .checked=false>
++35   <div class="zb-settings-ok" role="status">
++36     "settings.sections.zettelblock_is_up_to_date"
+## available, with notes
+(against "a build without the updater")
++9         "settings.sections.zettelblock_checks_at_start_and_2"
+-9         "settings.sections.not_chosen_yet_zettelblock_stays"
++17           <input type="radio" name="zb-settings-update-mode" data-fk="update-mode:notify" .value="on" .checked=true>
+-17           <input type="radio" name="zb-settings-update-mode" data-fk="update-mode:notify" .value="on" .checked=false>
++35   <div class="zb-settings-update">
++36     <div class="zb-settings-update-title">
++37       "settings.sections.update_available {\"version\":\"1.3.0\"}"
++38     <div class="zb-settings-notes" tabindex="0" role="document" aria-label="settings.sections.release_notes_for_zettelblock_x {\"version\":\"1.3.0\"}" data-scroll="notes">
++39       <div class="md">
++40         <h6 class="md-h md-h2">
++41           "New"
++42         <ul>
++43           <li>
++44             <p>
++45               "Tables sort."
++46           <li>
++47             <p>
++48               <a class="md-link" role="link" tabindex="0" title="https://zettelblock.app/">
++49                 "More"
++50     <button type="button" class="zb-settings-button primary" data-fk="update-go">
++51       "settings.sections.download_and_restart"
+
+### the controls of "available, with notes"
+update-mode:automatic: apply update-mode {"updateMode":"automatic"}
+update-mode:notify: apply update-mode {"updateMode":"notify"}
+update-mode:manual: apply update-mode {"updateMode":"manual"}
+link:settings.sections.privacy_notice: call openExternal {"target":"https://zettelblock.app/privacy/#updates"} | setError update-mode null
+update-check: call updateCommand {"action":"check"} | setError updates null
+update-go: call updateCommand {"action":"download"} | setError updates null
+whatsnew: apply whatsnew {"whatsNew":false}
+
+## German, available, with German notes
+(against "a build without the updater")
++9         "settings.sections.zettelblock_checks_at_start_and_2"
+-9         "settings.sections.not_chosen_yet_zettelblock_stays"
++17           <input type="radio" name="zb-settings-update-mode" data-fk="update-mode:notify" .value="on" .checked=true>
+-17           <input type="radio" name="zb-settings-update-mode" data-fk="update-mode:notify" .value="on" .checked=false>
++35   <div class="zb-settings-update">
++36     <div class="zb-settings-update-title">
++37       "settings.sections.update_available {\"version\":\"1.3.0\"}"
++38     <div class="zb-settings-notes" tabindex="0" role="document" aria-label="settings.sections.release_notes_for_zettelblock_x {\"version\":\"1.3.0\"}" data-scroll="notes">
++39       <div class="md">
++40         <ul>
++41           <li>
++42             <p>
++43               "Deutsch."
++44     <button type="button" class="zb-settings-button primary" data-fk="update-go">
++45       "settings.sections.download_and_restart"
+## German, available, English notes only
+(against "a build without the updater")
++9         "settings.sections.zettelblock_checks_at_start_and_2"
+-9         "settings.sections.not_chosen_yet_zettelblock_stays"
++17           <input type="radio" name="zb-settings-update-mode" data-fk="update-mode:notify" .value="on" .checked=true>
+-17           <input type="radio" name="zb-settings-update-mode" data-fk="update-mode:notify" .value="on" .checked=false>
++35   <div class="zb-settings-update">
++36     <div class="zb-settings-update-title">
++37       "settings.sections.update_available {\"version\":\"1.3.0\"}"
++38     <div class="zb-settings-notes" tabindex="0" role="document" aria-label="settings.sections.release_notes_for_zettelblock_x {\"version\":\"1.3.0\"}" data-scroll="notes">
++39       <div class="md">
++40         <ul>
++41           <li>
++42             <p>
++43               "English."
++44     <button type="button" class="zb-settings-button primary" data-fk="update-go">
++45       "settings.sections.download_and_restart"
+## available, no notes, a package install
+(against "a build without the updater")
++9         "settings.sections.zettelblock_checks_at_start_and_2_noinstall"
+-9         "settings.sections.not_chosen_yet_zettelblock_stays"
++13           <input type="radio" name="zb-settings-update-mode" data-fk="update-mode:notify" .value="on" .checked=true>
+-13           <input type="radio" name="zb-settings-update-mode" data-fk="update-mode:automatic" .value="on" .checked=false>
+-15             "settings.model.automatically_check_for_updates_online"
+-16         <label class="zb-settings-radio">
+-17           <input type="radio" name="zb-settings-update-mode" data-fk="update-mode:notify" .value="on" .checked=false>
+-18           <span>
++31   <div class="zb-settings-update">
++32     <div class="zb-settings-update-title">
++33       "settings.sections.update_available {\"version\":\"1.3.0\"}"
++34     <button type="button" class="zb-settings-link" data-fk="link:settings.sections.get_it_on_zettelblock_app">
++35       "settings.sections.get_it_on_zettelblock_app"
+
+### the controls of "available, no notes, a package install"
+update-mode:notify: apply update-mode {"updateMode":"notify"}
+update-mode:manual: apply update-mode {"updateMode":"manual"}
+link:settings.sections.privacy_notice: call openExternal {"target":"https://zettelblock.app/privacy/#updates"} | setError update-mode null
+update-check: call updateCommand {"action":"check"} | setError updates null
+link:settings.sections.get_it_on_zettelblock_app: call openExternal {"target":"https://zettelblock.app/download/"} | setError updates null
+whatsnew: apply whatsnew {"whatsNew":false}
+
+## available, a package install without a URL
+(against "a build without the updater")
++9         "settings.sections.zettelblock_checks_at_start_and_2_noinstall"
+-9         "settings.sections.not_chosen_yet_zettelblock_stays"
++13           <input type="radio" name="zb-settings-update-mode" data-fk="update-mode:notify" .value="on" .checked=true>
+-13           <input type="radio" name="zb-settings-update-mode" data-fk="update-mode:automatic" .value="on" .checked=false>
+-15             "settings.model.automatically_check_for_updates_online"
+-16         <label class="zb-settings-radio">
+-17           <input type="radio" name="zb-settings-update-mode" data-fk="update-mode:notify" .value="on" .checked=false>
+-18           <span>
++31   <div class="zb-settings-update">
++32     <div class="zb-settings-update-title">
++33       "settings.sections.update_available {\"version\":\"1.3.0\"}"
++34     <button type="button" class="zb-settings-link" data-fk="link:settings.sections.get_it_on_zettelblock_app">
++35       "settings.sections.get_it_on_zettelblock_app"
+## a package install, automatic stored
+(against "a build without the updater")
++9         "settings.sections.zettelblock_checks_at_start_and_2_noinstall"
+-9         "settings.sections.not_chosen_yet_zettelblock_stays"
++13           <input type="radio" name="zb-settings-update-mode" data-fk="update-mode:notify" .value="on" .checked=true>
+-13           <input type="radio" name="zb-settings-update-mode" data-fk="update-mode:automatic" .value="on" .checked=false>
+-15             "settings.model.automatically_check_for_updates_online"
+-16         <label class="zb-settings-radio">
+-17           <input type="radio" name="zb-settings-update-mode" data-fk="update-mode:notify" .value="on" .checked=false>
+-18           <span>
+
+### the controls of "a package install, automatic stored"
+update-mode:notify: apply update-mode {"updateMode":"notify"}
+update-mode:manual: apply update-mode {"updateMode":"manual"}
+link:settings.sections.privacy_notice: call openExternal {"target":"https://zettelblock.app/privacy/#updates"} | setError update-mode null
+update-check: call updateCommand {"action":"check"} | setError updates null
+whatsnew: apply whatsnew {"whatsNew":false}
+
+## German, a package install, automatic stored
+(against "a build without the updater")
++9         "settings.sections.zettelblock_checks_at_start_and_2_noinstall"
+-9         "settings.sections.not_chosen_yet_zettelblock_stays"
++13           <input type="radio" name="zb-settings-update-mode" data-fk="update-mode:notify" .value="on" .checked=true>
+-13           <input type="radio" name="zb-settings-update-mode" data-fk="update-mode:automatic" .value="on" .checked=false>
+-15             "settings.model.automatically_check_for_updates_online"
+-16         <label class="zb-settings-radio">
+-17           <input type="radio" name="zb-settings-update-mode" data-fk="update-mode:notify" .value="on" .checked=false>
+-18           <span>
+## a package install, manual
+(against "a build without the updater")
++9         "settings.sections.zettelblock_goes_online_only_when"
+-9         "settings.sections.not_chosen_yet_zettelblock_stays"
+-13           <input type="radio" name="zb-settings-update-mode" data-fk="update-mode:automatic" .value="on" .checked=false>
+-14           <span>
+-15             "settings.model.automatically_check_for_updates_online"
+-16         <label class="zb-settings-radio">
++17           <input type="radio" name="zb-settings-update-mode" data-fk="update-mode:manual" .value="on" .checked=true>
+-21           <input type="radio" name="zb-settings-update-mode" data-fk="update-mode:manual" .value="on" .checked=false>
+## downloading
+(against "a build without the updater")
++9         "settings.sections.zettelblock_checks_at_start_and_2"
+-9         "settings.sections.not_chosen_yet_zettelblock_stays"
++17           <input type="radio" name="zb-settings-update-mode" data-fk="update-mode:notify" .value="on" .checked=true>
+-17           <input type="radio" name="zb-settings-update-mode" data-fk="update-mode:notify" .value="on" .checked=false>
++33       <button type="button" class="zb-settings-button" disabled data-fk="update-check">
+-33       <button type="button" class="zb-settings-button" data-fk="update-check">
++35   <div class="zb-settings-update">
++36     <div class="zb-settings-update-title">
++37       "settings.sections.update_available {\"version\":\"1.3.0\"}"
++38     <div class="zb-settings-progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="43">
++39       <span style="width:43%">
+## downloading, no progress yet
+(against "a build without the updater")
++9         "settings.sections.zettelblock_checks_at_start_and_2"
+-9         "settings.sections.not_chosen_yet_zettelblock_stays"
++17           <input type="radio" name="zb-settings-update-mode" data-fk="update-mode:notify" .value="on" .checked=true>
+-17           <input type="radio" name="zb-settings-update-mode" data-fk="update-mode:notify" .value="on" .checked=false>
++33       <button type="button" class="zb-settings-button" disabled data-fk="update-check">
+-33       <button type="button" class="zb-settings-button" data-fk="update-check">
++35   <div class="zb-settings-update">
++36     <div class="zb-settings-update-title">
++37       "settings.sections.update_available {\"version\":\"1.3.0\"}"
++38     <div class="zb-settings-progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
++39       <span style="width:0%">
+## ready
+(against "a build without the updater")
++9         "settings.sections.zettelblock_checks_at_start_and_2"
+-9         "settings.sections.not_chosen_yet_zettelblock_stays"
++17           <input type="radio" name="zb-settings-update-mode" data-fk="update-mode:notify" .value="on" .checked=true>
+-17           <input type="radio" name="zb-settings-update-mode" data-fk="update-mode:notify" .value="on" .checked=false>
++35   <div class="zb-settings-update">
++36     <div class="zb-settings-update-title">
++37       "settings.sections.update_ready {\"version\":\"1.3.0\"}"
++38     <div class="zb-settings-notes" tabindex="0" role="document" aria-label="settings.sections.release_notes_for_zettelblock_x {\"version\":\"1.3.0\"}" data-scroll="notes">
++39       <div class="md">
++40         <ul>
++41           <li>
++42             <p>
++43               "Fixes."
++44     <button type="button" class="zb-settings-button primary" data-fk="update-go">
++45       "settings.sections.restart_to_update"
+
+### the controls of "ready"
+update-mode:automatic: apply update-mode {"updateMode":"automatic"}
+update-mode:notify: apply update-mode {"updateMode":"notify"}
+update-mode:manual: apply update-mode {"updateMode":"manual"}
+link:settings.sections.privacy_notice: call openExternal {"target":"https://zettelblock.app/privacy/#updates"} | setError update-mode null
+update-check: call updateCommand {"action":"check"} | setError updates null
+update-go: call updateCommand {"action":"restart"} | setError updates null
+whatsnew: apply whatsnew {"whatsNew":false}
+
+## error unreachable
+(against "a build without the updater")
++9         "settings.sections.zettelblock_checks_at_start_and_2"
+-9         "settings.sections.not_chosen_yet_zettelblock_stays"
++17           <input type="radio" name="zb-settings-update-mode" data-fk="update-mode:notify" .value="on" .checked=true>
+-17           <input type="radio" name="zb-settings-update-mode" data-fk="update-mode:notify" .value="on" .checked=false>
++35   <div class="zb-settings-error" role="alert">
++36     "settings.sections.update_error_unreachable"
++37     " "
++38     <button type="button" class="zb-settings-link" data-fk="update-retry">
++39       "settings.sections.try_again"
+
+### the controls of "error unreachable"
+update-mode:automatic: apply update-mode {"updateMode":"automatic"}
+update-mode:notify: apply update-mode {"updateMode":"notify"}
+update-mode:manual: apply update-mode {"updateMode":"manual"}
+link:settings.sections.privacy_notice: call openExternal {"target":"https://zettelblock.app/privacy/#updates"} | setError update-mode null
+update-check: call updateCommand {"action":"check"} | setError updates null
+update-retry: call updateCommand {"action":"check"} | setError updates null
+whatsnew: apply whatsnew {"whatsNew":false}
+
+## error noUpdate
+(against "a build without the updater")
++9         "settings.sections.zettelblock_checks_at_start_and_2"
+-9         "settings.sections.not_chosen_yet_zettelblock_stays"
++17           <input type="radio" name="zb-settings-update-mode" data-fk="update-mode:notify" .value="on" .checked=true>
+-17           <input type="radio" name="zb-settings-update-mode" data-fk="update-mode:notify" .value="on" .checked=false>
++35   <div class="zb-settings-error" role="alert">
++36     "settings.sections.update_error_no_update"
++37     " "
++38     <button type="button" class="zb-settings-link" data-fk="update-retry">
++39       "settings.sections.try_again"
+## error badSignature
+(against "a build without the updater")
++9         "settings.sections.zettelblock_checks_at_start_and_2"
+-9         "settings.sections.not_chosen_yet_zettelblock_stays"
++17           <input type="radio" name="zb-settings-update-mode" data-fk="update-mode:notify" .value="on" .checked=true>
+-17           <input type="radio" name="zb-settings-update-mode" data-fk="update-mode:notify" .value="on" .checked=false>
++35   <div class="zb-settings-error" role="alert">
++36     "settings.sections.update_error_bad_signature"
++37     " "
++38     <button type="button" class="zb-settings-link" data-fk="update-retry">
++39       "settings.sections.try_again"
+## error failed
+(against "a build without the updater")
++9         "settings.sections.zettelblock_checks_at_start_and_2"
+-9         "settings.sections.not_chosen_yet_zettelblock_stays"
++17           <input type="radio" name="zb-settings-update-mode" data-fk="update-mode:notify" .value="on" .checked=true>
+-17           <input type="radio" name="zb-settings-update-mode" data-fk="update-mode:notify" .value="on" .checked=false>
++35   <div class="zb-settings-error" role="alert">
++36     "settings.sections.update_error_failed"
++37     " "
++38     <button type="button" class="zb-settings-link" data-fk="update-retry">
++39       "settings.sections.try_again"
+## error with an unknown code
+(against "a build without the updater")
++9         "settings.sections.zettelblock_checks_at_start_and_2"
+-9         "settings.sections.not_chosen_yet_zettelblock_stays"
++17           <input type="radio" name="zb-settings-update-mode" data-fk="update-mode:notify" .value="on" .checked=true>
+-17           <input type="radio" name="zb-settings-update-mode" data-fk="update-mode:notify" .value="on" .checked=false>
++35   <div class="zb-settings-error" role="alert">
++36     "The disk is full."
++37     " "
++38     <button type="button" class="zb-settings-link" data-fk="update-retry">
++39       "settings.sections.try_again"
+## error with no text
+(against "a build without the updater")
++9         "settings.sections.zettelblock_checks_at_start_and_2"
+-9         "settings.sections.not_chosen_yet_zettelblock_stays"
++17           <input type="radio" name="zb-settings-update-mode" data-fk="update-mode:notify" .value="on" .checked=true>
+-17           <input type="radio" name="zb-settings-update-mode" data-fk="update-mode:notify" .value="on" .checked=false>
++35   <div class="zb-settings-error" role="alert">
++36     "settings.sections.the_check_failed"
++37     " "
++38     <button type="button" class="zb-settings-link" data-fk="update-retry">
++39       "settings.sections.try_again"
+## the command fails
+> call updateCommand {"action":"check"}
+> setError updates "Busy."
+(against "a build without the updater")
++9         "settings.sections.zettelblock_checks_at_start_and_2"
+-9         "settings.sections.not_chosen_yet_zettelblock_stays"
++17           <input type="radio" name="zb-settings-update-mode" data-fk="update-mode:notify" .value="on" .checked=true>
+-17           <input type="radio" name="zb-settings-update-mode" data-fk="update-mode:notify" .value="on" .checked=false>
++35     <div class="zb-settings-error" role="alert">
++36       "Busy."

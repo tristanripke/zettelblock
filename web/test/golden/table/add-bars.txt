@@ -1,0 +1,28 @@
+-- start
+doc "Text above\n\n| Name | Kind | Note |\n| --- | :-: | --: |\n| one | **bold** | `code` |\n| two | [link](https://example.com) | a \\| pipe |\n| three | <b>html</b> | aVeryLongWordThatHasNoBreakAnywhereInItAtAll |\n| short |\n\nText below\n"
+main 0-0
+grid 5 rows, 3 columns
+cell closed
+selected none
+focus none
+-- press the add-row bar
+doc "Text above\n\n| Name  |            Kind             |                                         Note |\n| ----- | :-------------------------: | -------------------------------------------: |\n| one   |          **bold**           |                                       `code` |\n| two   | [link](https://example.com) |                                    a \\| pipe |\n| three |         <b>html</b>         | aVeryLongWordThatHasNoBreakAnywhereInItAtAll |\n| short |                             |                                              |\n|       |                             |                                              |\n\nText below\n"
+main 536-536
+grid 6 rows, 3 columns
+cell 5,0 "" at 0-0
+focus cell
+-- press the add-column bar
+doc "Text above\n\n| Name  |            Kind             |                                         Note |     |\n| ----- | :-------------------------: | -------------------------------------------: | --- |\n| one   |          **bold**           |                                       `code` |     |\n| two   | [link](https://example.com) |                                    a \\| pipe |     |\n| three |         <b>html</b>         | aVeryLongWordThatHasNoBreakAnywhereInItAtAll |     |\n| short |                             |                                              |     |\n|       |                             |                                              |     |\n\nText below\n"
+main 99-99
+grid 6 rows, 4 columns
+cell 0,3 "" at 0-0
+-- undo in the main view
+doc "Text above\n\n| Name  |            Kind             |                                         Note |\n| ----- | :-------------------------: | -------------------------------------------: |\n| one   |          **bold**           |                                       `code` |\n| two   | [link](https://example.com) |                                    a \\| pipe |\n| three |         <b>html</b>         | aVeryLongWordThatHasNoBreakAnywhereInItAtAll |\n| short |                             |                                              |\n|       |                             |                                              |\n\nText below\n"
+main 536-536
+grid 6 rows, 3 columns
+cell 5,0 "" at 0-0
+-- undo in the main view
+doc "Text above\n\n| Name | Kind | Note |\n| --- | :-: | --: |\n| one | **bold** | `code` |\n| two | [link](https://example.com) | a \\| pipe |\n| three | <b>html</b> | aVeryLongWordThatHasNoBreakAnywhereInItAtAll |\n| short |\n\nText below\n"
+main 206-206
+grid 5 rows, 3 columns
+cell 4,0 "short" at 0-0

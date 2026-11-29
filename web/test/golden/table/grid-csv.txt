@@ -1,0 +1,63 @@
+<div class="cm-table-widget is-csv" tabindex="-1" contenteditable="false">
+  <div class="cm-table-gutter">
+    <div class="cm-table-scroll">
+      <table class="cm-table">
+        <thead>
+          <tr>
+            <th data-row="0" data-col="0" class>
+              <div class="cm-table-cell">
+                "name"
+            <th data-row="0" data-col="1" class>
+              <div class="cm-table-cell">
+                "count"
+            <th data-row="0" data-col="2" class>
+              <div class="cm-table-cell">
+                "note"
+        <tbody>
+          <tr>
+            <td data-row="1" data-col="0" class>
+              <div class="cm-table-cell">
+                "alpha"
+            <td data-row="1" data-col="1" class>
+              <div class="cm-table-cell">
+                "1"
+            <td data-row="1" data-col="2" class>
+              <div class="cm-table-cell">
+                "with, comma"
+          <tr>
+            <td data-row="2" data-col="0" class>
+              <div class="cm-table-cell">
+                "beta"
+            <td data-row="2" data-col="1" class>
+              <div class="cm-table-cell">
+                "2"
+            <td data-row="2" data-col="2" class>
+              <div class="cm-table-cell">
+                "two\nlines"
+          <tr>
+            <td data-row="3" data-col="0" class>
+              <div class="cm-table-cell">
+                "gamma"
+            <td data-row="3" data-col="1" class>
+              <div class="cm-table-cell">
+                "3"
+            <td data-row="3" data-col="2" class>
+              <div class="cm-table-cell">
+    <div class="cm-table-handle cm-table-row-handle" title="editor.table.row_handle">
+    <div class="cm-table-handle cm-table-col-handle" title="editor.table.col_handle">
+    <div class="cm-table-insert" title="editor.table.insert_row">
+      <svg viewBox="0 0 16 16" width="10" height="10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+        <path d="M8 3v10M3 8h10">
+    <div class="cm-table-insert" title="editor.table.insert_column">
+      <svg viewBox="0 0 16 16" width="10" height="10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+        <path d="M8 3v10M3 8h10">
+    <div class="cm-table-insert-line">
+    <div class="cm-table-insert-line cm-table-drop-line">
+    <div class="cm-table-add cm-table-add-row" title="editor.table.add_row">
+      <svg viewBox="0 0 16 16" width="10" height="10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+        <path d="M8 3v10M3 8h10">
+    <div class="cm-table-add cm-table-add-col" title="editor.table.add_column">
+      <svg viewBox="0 0 16 16" width="10" height="10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+        <path d="M8 3v10M3 8h10">
+    <div class="cm-table-resize cm-table-resize-col" title="editor.table.col_resize">
+    <div class="cm-table-resize cm-table-resize-row" title="editor.table.row_resize">

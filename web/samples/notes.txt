@@ -1,0 +1,15 @@
+Meeting notes, Tuesday
+
+Plain text shows exactly what is in the file. There is no markdown styling,
+so **these stars** and # this hash stay as they are.
+
+Spell check runs on all words in a text file. It skips URLs such as
+https://zettelblock.app/download, e-mail addresses like hello@example.com, and
+paths like C:\Users\me\Documents or docs/plan.txt.
+
+This line has a deliberate error for the spell check: we keep seperate notes.
+
+Action items
+- Send the draft to the team
+- Book the room for Thursday
+- Check the numbers in preise.csv

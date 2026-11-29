@@ -1,0 +1,22 @@
+-- start
+doc "Text above\n\n| Name | Kind | Note |\n| --- | :-: | --: |\n| one | **bold** | `code` |\n| two | [link](https://example.com) | a \\| pipe |\n| three | <b>html</b> | aVeryLongWordThatHasNoBreakAnywhereInItAtAll |\n| short |\n\nText below\n"
+main 0-0
+grid 5 rows, 3 columns
+cell closed
+selected none
+focus none
+-- click 4,1
+main 213-213
+cell 4,1 "" at 0-0
+focus cell
+-- type "filled"
+doc "Text above\n\n| Name | Kind | Note |\n| --- | :-: | --: |\n| one | **bold** | `code` |\n| two | [link](https://example.com) | a \\| pipe |\n| three | <b>html</b> | aVeryLongWordThatHasNoBreakAnywhereInItAtAll |\n| short | filled |\n\nText below\n"
+main 220-220
+cell 4,1 "filled" at 6-6
+-- Tab
+main 222-222
+cell 4,2 "" at 0-0
+-- type "too"
+doc "Text above\n\n| Name | Kind | Note |\n| --- | :-: | --: |\n| one | **bold** | `code` |\n| two | [link](https://example.com) | a \\| pipe |\n| three | <b>html</b> | aVeryLongWordThatHasNoBreakAnywhereInItAtAll |\n| short | filled | too |\n\nText below\n"
+main 226-226
+cell 4,2 "too" at 3-3

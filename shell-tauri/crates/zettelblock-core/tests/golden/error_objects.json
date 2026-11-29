@@ -1,0 +1,104 @@
+{
+  "cases": [
+    {
+      "case": "permissionDenied",
+      "reply": {
+        "id": 1,
+        "error": {
+          "message": "'replace' is turned off in Zettelblock Settings, Agent permissions. Ask the user to turn it on.",
+          "code": "permissionDenied",
+          "action": "replace"
+        }
+      }
+    },
+    {
+      "case": "unknownMethod",
+      "reply": {
+        "id": 1,
+        "error": {
+          "message": "Unknown method \"nope\".",
+          "code": "unknownMethod"
+        }
+      }
+    },
+    {
+      "case": "noSuchTab",
+      "reply": {
+        "id": 1,
+        "error": {
+          "message": "No tab with id \"t9\".",
+          "code": "noSuchTab"
+        }
+      }
+    },
+    {
+      "case": "fileNotFound",
+      "reply": {
+        "id": 1,
+        "error": {
+          "message": "File not found: C:\\n\\a.md. Set create to true to make it.",
+          "code": "fileNotFound"
+        }
+      }
+    },
+    {
+      "case": "fileTooLarge",
+      "reply": {
+        "id": 1,
+        "error": {
+          "message": "big.md is 60 MB. Zettelblock opens files up to 50 MB.",
+          "code": "fileTooLarge"
+        }
+      }
+    },
+    {
+      "case": "fileNotText",
+      "reply": {
+        "id": 1,
+        "error": {
+          "message": "a.png is not a text file that Zettelblock can read, so it stays unchanged.",
+          "code": "fileNotText"
+        }
+      }
+    },
+    {
+      "case": "changedOnDisk",
+      "reply": {
+        "id": 1,
+        "error": {
+          "message": "Not saved. Another program changed this file just before your save. The tab now holds that change as well, and auto save writes the result. Read the tab again before you edit it.",
+          "code": "changedOnDisk"
+        }
+      }
+    },
+    {
+      "case": "unsavedText",
+      "reply": {
+        "id": 1,
+        "error": {
+          "message": "Untitled has unsaved text and no file, so it stays open. Save it to a path first, or ask the user to close it.",
+          "code": "unsavedText"
+        }
+      }
+    },
+    {
+      "case": "editorTimeout",
+      "reply": {
+        "id": 1,
+        "error": {
+          "message": "The editor did not load within 15 s.",
+          "code": "editorTimeout"
+        }
+      }
+    },
+    {
+      "case": "other",
+      "reply": {
+        "id": 1,
+        "error": {
+          "message": "Parameter zoom must be from 0.5 to 2.0 (50 % to 200 %)."
+        }
+      }
+    }
+  ]
+}

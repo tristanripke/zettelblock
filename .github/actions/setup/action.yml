@@ -1,0 +1,57 @@
+# The tools of a build job: Rust in the version that shell-tauri/rust-toolchain.toml
+# names, the Rust cache, and Node 22, with the npm cache of the web layer. The
+# toolchain file is the one place that names the Rust version.
+# Every action is pinned to a full commit SHA, with its tag as a comment.
+name: Build tools
+description: Rust from shell-tauri/rust-toolchain.toml, the Rust cache, and Node 22.
+
+inputs:
+  rust-targets:
+    description: More Rust targets, separated by spaces, for example the two Mac targets of a universal build.
+    required: false
+    default: ""
+  rust-cache:
+    description: "true: restore and save the Rust cache of the shell-tauri workspace."
+    required: false
+    default: "true"
+  node:
+    description: "true: set up Node 22."
+    required: false
+    default: "true"
+  npm-cache:
+    description: "true: restore and save the npm cache of web/package-lock.json. A job that runs no npm ci sets false, so it never saves a cache that holds only its own downloads under that key."
+    required: false
+    default: "true"
+
+runs:
+  using: composite
+  steps:
+    - name: Rust from shell-tauri/rust-toolchain.toml
+      shell: bash
+      env:
+        RUST_TARGETS: ${{ inputs.rust-targets }}
+      run: |
+        set -eo pipefail
+        file="$GITHUB_WORKSPACE/shell-tauri/rust-toolchain.toml"
+        channel=$(sed -n 's/^channel *= *"\([^"]*\)".*$/\1/p' "$file" | head -n 1)
+        if ! printf '%s' "$channel" | grep -Eq '^[0-9A-Za-z.-]+$'; then
+          echo "No Rust channel in $file" >&2
+          exit 1
+        fi
+        targets=""
+        for t in $RUST_TARGETS; do
+          targets="$targets --target $t"
+        done
+        echo "Rust $channel$targets"
+        rustup toolchain install "$channel" --profile minimal $targets
+        rustup default "$channel"
+    - if: ${{ inputs.rust-cache == 'true' }}
+      uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+      with:
+        workspaces: shell-tauri
+    - if: ${{ inputs.node == 'true' }}
+      uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+      with:
+        node-version: 22
+        cache: ${{ inputs.npm-cache == 'true' && 'npm' || '' }}
+        cache-dependency-path: web/package-lock.json

@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    The control channel client for the end-to-end tests (tests/shell.cs, shell-tauri/tests/web-integration.cs,
+    shell-tauri/tests/mac-check.cs): the pipe and socket names, the method names, the client, and the agent
+    permission table with its refusal texts. web/test/contracts.test.ts keeps it equal to the app.
+  -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <AssemblyName>Zettelblock.TestClient</AssemblyName>
+    <RootNamespace>Zettelblock.Protocol</RootNamespace>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+</Project>

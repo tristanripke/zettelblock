@@ -1,0 +1,27 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "bundle": {
+    "targets": ["app", "dmg"],
+    "icon": ["installer/macos/icon.icns", "icons/icon.png"],
+    "macOS": {
+      "dmg": {
+        "background": "installer/dmg/dmg-background.png",
+        "windowSize": { "width": 660, "height": 400 },
+        "appPosition": { "x": 180, "y": 170 },
+        "applicationFolderPosition": { "x": 480, "y": 170 }
+      }
+    },
+    "fileAssociations": [
+      { "ext": ["md", "markdown", "mdown", "mkd", "mkdn", "mdx"], "contentTypes": ["net.daringfireball.markdown", "app.zettelblock.mdx"], "name": "Markdown document", "role": "Editor", "rank": "Alternate" },
+      { "ext": ["txt", "text"], "contentTypes": ["public.plain-text"], "name": "Text document", "role": "Editor", "rank": "Alternate" },
+      { "ext": ["log"], "contentTypes": ["public.log"], "name": "Log file", "role": "Editor", "rank": "Alternate" },
+      { "ext": ["json", "jsonc"], "contentTypes": ["public.json", "app.zettelblock.jsonc"], "name": "JSON file", "role": "Editor", "rank": "Alternate" },
+      { "ext": ["yaml", "yml"], "contentTypes": ["public.yaml"], "name": "YAML file", "role": "Editor", "rank": "Alternate" },
+      { "ext": ["toml"], "contentTypes": ["app.zettelblock.toml"], "name": "TOML file", "role": "Editor", "rank": "Alternate" },
+      { "ext": ["ini"], "contentTypes": ["app.zettelblock.ini"], "name": "INI file", "role": "Editor", "rank": "Alternate" },
+      { "ext": ["xml"], "contentTypes": ["public.xml"], "name": "XML file", "role": "Editor", "rank": "Alternate" },
+      { "ext": ["csv"], "contentTypes": ["public.comma-separated-values-text"], "name": "CSV data", "role": "Editor", "rank": "Alternate" },
+      { "ext": ["tsv"], "contentTypes": ["public.tab-separated-values-text"], "name": "TSV data", "role": "Editor", "rank": "Alternate" }
+    ]
+  }
+}

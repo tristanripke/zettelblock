@@ -1,0 +1,68 @@
+/* The diff of two texts (diffview.ts). The class names come from the History list, which shows it first. */
+.zb-history-diff {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  overflow: hidden;
+}
+.zb-history-diff-head {
+  padding: 7px 10px;
+  border-bottom: 1px solid var(--border);
+  color: var(--text-muted);
+  font-size: var(--zb-font-ui-s);
+}
+.zb-history-lines {
+  flex: 1;
+  margin: 0;
+  padding: 8px 0;
+  overflow: auto;
+  font-family: var(--font-mono);
+  font-size: var(--zb-font-ui-s);
+  line-height: 1.5;
+}
+.zb-history-lines > span {
+  display: block;
+  padding: 0 10px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.zb-history-lines .is-add {
+  background: color-mix(in srgb, var(--accent) 12%, transparent);
+  color: var(--text);
+}
+.zb-history-lines .is-del {
+  background: color-mix(in srgb, var(--spell, #c42b1c) 12%, transparent);
+  color: var(--text);
+}
+.zb-history-gap {
+  color: var(--text-muted);
+}
+.zb-history-empty {
+  margin: 0;
+  padding: 10px;
+  color: var(--text-muted);
+}
+
+/* A diff as the body of a page dialog (dialog.ts), with any line above it. The dialog grows wider than a question, and
+   the diff scrolls, so the buttons stay in view. */
+.zb-dialog:has(.zb-dialog-diff) {
+  max-width: min(640px, 100%);
+}
+.zb-dialog-diff {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 4px 0 16px;
+}
+.zb-dialog-diff > p {
+  margin: 0;
+}
+.zb-dialog-diff .zb-history-diff {
+  max-height: min(40vh, 320px);
+}
+/* A key line such as "− In the file   + Your edits" keeps the spaces between its parts. */
+.zb-dialog-diff .zb-history-diff-head {
+  white-space: pre-wrap;
+}

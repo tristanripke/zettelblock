@@ -1,0 +1,383 @@
+## the default, keymap off
+<div class="zb-settings-group" role="group" aria-label="settings.sections.agent_permissions">
+  <h4 class="zb-settings-group-title">
+    "settings.sections.agent_permissions"
+  <div class="zb-settings-help zb-settings-group-help">
+    "settings.sections.choose_what_coding_agents_may"
+  <div class="zb-settings-help zb-settings-group-help">
+    "settings.sections.the_switches_do_not_stop"
+  <div class="zb-settings-row" data-row="perm:all">
+    <div class="zb-settings-row-text">
+      <div class="zb-settings-label" id="zb-settings-l-perm:all">
+        "settings.sections.x_of_y_actions_are_off#1 {\"count\":1,\"total\":24}"
+      <div class="zb-settings-help">
+        "settings.sections.off_x {\"actions\":\"set keymap\"}"
+    <div class="zb-settings-row-control">
+      <span class="zb-settings-key-buttons">
+        <button type="button" class="zb-settings-button" data-fk="perm:all-on">
+          "settings.sections.turn_all_on"
+        <button type="button" class="zb-settings-button" data-fk="perm:all-off">
+          "settings.sections.turn_all_off"
+<div class="zb-settings-group" role="group" aria-label="settings.model.read">
+  <h4 class="zb-settings-group-title">
+    "settings.model.read"
+  <div class="zb-settings-row" data-row="perm:tabs">
+    <div class="zb-settings-row-text">
+      <div class="zb-settings-label" id="zb-settings-l-perm:tabs">
+        "settings.model.list_the_open_tabs"
+      <div class="zb-settings-help">
+        "zblock tabs"
+    <div class="zb-settings-row-control">
+      <button type="button" role="switch" class="zb-settings-switch" aria-checked="true" aria-labelledby="zb-settings-l-perm:tabs" data-fk="perm:tabs">
+        <span class="zb-settings-switch-knob">
+  <div class="zb-settings-row" data-row="perm:read">
+    <div class="zb-settings-row-text">
+      <div class="zb-settings-label" id="zb-settings-l-perm:read">
+        "settings.model.read_the_text_of_a"
+      <div class="zb-settings-help">
+        "zblock read"
+    <div class="zb-settings-row-control">
+      <button type="button" role="switch" class="zb-settings-switch" aria-checked="true" aria-labelledby="zb-settings-l-perm:read" data-fk="perm:read">
+        <span class="zb-settings-switch-knob">
+  <div class="zb-settings-row" data-row="perm:outline">
+    <div class="zb-settings-row-text">
+      <div class="zb-settings-label" id="zb-settings-l-perm:outline">
+        "settings.model.read_the_headings"
+      <div class="zb-settings-help">
+        "zblock outline"
+    <div class="zb-settings-row-control">
+      <button type="button" role="switch" class="zb-settings-switch" aria-checked="true" aria-labelledby="zb-settings-l-perm:outline" data-fk="perm:outline">
+        <span class="zb-settings-switch-knob">
+  <div class="zb-settings-row" data-row="perm:selection">
+    <div class="zb-settings-row-text">
+      <div class="zb-settings-label" id="zb-settings-l-perm:selection">
+        "settings.model.read_the_selection"
+      <div class="zb-settings-help">
+        "zblock selection"
+    <div class="zb-settings-row-control">
+      <button type="button" role="switch" class="zb-settings-switch" aria-checked="true" aria-labelledby="zb-settings-l-perm:selection" data-fk="perm:selection">
+        <span class="zb-settings-switch-knob">
+  <div class="zb-settings-row" data-row="perm:settings">
+    <div class="zb-settings-row-text">
+      <div class="zb-settings-label" id="zb-settings-l-perm:settings">
+        "settings.model.read_the_settings"
+      <div class="zb-settings-help">
+        "zblock settings"
+    <div class="zb-settings-row-control">
+      <button type="button" role="switch" class="zb-settings-switch" aria-checked="true" aria-labelledby="zb-settings-l-perm:settings" data-fk="perm:settings">
+        <span class="zb-settings-switch-knob">
+<div class="zb-settings-group" role="group" aria-label="settings.model.edit">
+  <h4 class="zb-settings-group-title">
+    "settings.model.edit"
+  <div class="zb-settings-row" data-row="perm:replace">
+    <div class="zb-settings-row-text">
+      <div class="zb-settings-label" id="zb-settings-l-perm:replace">
+        "settings.model.replace_text"
+      <div class="zb-settings-help">
+        "zblock replace"
+    <div class="zb-settings-row-control">
+      <button type="button" role="switch" class="zb-settings-switch" aria-checked="true" aria-labelledby="zb-settings-l-perm:replace" data-fk="perm:replace">
+        <span class="zb-settings-switch-knob">
+  <div class="zb-settings-row" data-row="perm:insert">
+    <div class="zb-settings-row-text">
+      <div class="zb-settings-label" id="zb-settings-l-perm:insert">
+        "settings.model.insert_text"
+      <div class="zb-settings-help">
+        "zblock insert"
+    <div class="zb-settings-row-control">
+      <button type="button" role="switch" class="zb-settings-switch" aria-checked="true" aria-labelledby="zb-settings-l-perm:insert" data-fk="perm:insert">
+        <span class="zb-settings-switch-knob">
+  <div class="zb-settings-row" data-row="perm:setText">
+    <div class="zb-settings-row-text">
+      <div class="zb-settings-label" id="zb-settings-l-perm:setText">
+        "settings.model.replace_the_whole_text"
+      <div class="zb-settings-help">
+        "zblock set-text"
+    <div class="zb-settings-row-control">
+      <button type="button" role="switch" class="zb-settings-switch" aria-checked="true" aria-labelledby="zb-settings-l-perm:setText" data-fk="perm:setText">
+        <span class="zb-settings-switch-knob">
+<div class="zb-settings-group" role="group" aria-label="settings.model.navigate">
+  <h4 class="zb-settings-group-title">
+    "settings.model.navigate"
+  <div class="zb-settings-row" data-row="perm:open">
+    <div class="zb-settings-row-text">
+      <div class="zb-settings-label" id="zb-settings-l-perm:open">
+        "settings.model.open_files"
+      <div class="zb-settings-help">
+        "zblock open"
+    <div class="zb-settings-row-control">
+      <button type="button" role="switch" class="zb-settings-switch" aria-checked="true" aria-labelledby="zb-settings-l-perm:open" data-fk="perm:open">
+        <span class="zb-settings-switch-knob">
+  <div class="zb-settings-row" data-row="perm:focus">
+    <div class="zb-settings-row-text">
+      <div class="zb-settings-label" id="zb-settings-l-perm:focus">
+        "settings.model.show_a_tab"
+      <div class="zb-settings-help">
+        "zblock focus"
+    <div class="zb-settings-row-control">
+      <button type="button" role="switch" class="zb-settings-switch" aria-checked="true" aria-labelledby="zb-settings-l-perm:focus" data-fk="perm:focus">
+        <span class="zb-settings-switch-knob">
+  <div class="zb-settings-row" data-row="perm:scroll">
+    <div class="zb-settings-row-text">
+      <div class="zb-settings-label" id="zb-settings-l-perm:scroll">
+        "settings.model.scroll"
+      <div class="zb-settings-help">
+        "zblock scroll"
+    <div class="zb-settings-row-control">
+      <button type="button" role="switch" class="zb-settings-switch" aria-checked="true" aria-labelledby="zb-settings-l-perm:scroll" data-fk="perm:scroll">
+        <span class="zb-settings-switch-knob">
+  <div class="zb-settings-row" data-row="perm:select">
+    <div class="zb-settings-row-text">
+      <div class="zb-settings-label" id="zb-settings-l-perm:select">
+        "settings.model.move_the_cursor_or_select"
+      <div class="zb-settings-help">
+        "zblock select"
+    <div class="zb-settings-row-control">
+      <button type="button" role="switch" class="zb-settings-switch" aria-checked="true" aria-labelledby="zb-settings-l-perm:select" data-fk="perm:select">
+        <span class="zb-settings-switch-knob">
+  <div class="zb-settings-row" data-row="perm:arrange">
+    <div class="zb-settings-row-text">
+      <div class="zb-settings-label" id="zb-settings-l-perm:arrange">
+        "settings.model.arrange_panes"
+      <div class="zb-settings-help">
+        "zblock open --right"
+    <div class="zb-settings-row-control">
+      <button type="button" role="switch" class="zb-settings-switch" aria-checked="true" aria-labelledby="zb-settings-l-perm:arrange" data-fk="perm:arrange">
+        <span class="zb-settings-switch-knob">
+<div class="zb-settings-group" role="group" aria-label="settings.model.files">
+  <h4 class="zb-settings-group-title">
+    "settings.model.files"
+  <div class="zb-settings-row" data-row="perm:save">
+    <div class="zb-settings-row-text">
+      <div class="zb-settings-label" id="zb-settings-l-perm:save">
+        "settings.model.save_a_tab"
+      <div class="zb-settings-help">
+        "zblock save"
+    <div class="zb-settings-row-control">
+      <button type="button" role="switch" class="zb-settings-switch" aria-checked="true" aria-labelledby="zb-settings-l-perm:save" data-fk="perm:save">
+        <span class="zb-settings-switch-knob">
+  <div class="zb-settings-row" data-row="perm:close">
+    <div class="zb-settings-row-text">
+      <div class="zb-settings-label" id="zb-settings-l-perm:close">
+        "settings.model.close_a_tab"
+      <div class="zb-settings-help">
+        "zblock close"
+    <div class="zb-settings-row-control">
+      <button type="button" role="switch" class="zb-settings-switch" aria-checked="true" aria-labelledby="zb-settings-l-perm:close" data-fk="perm:close">
+        <span class="zb-settings-switch-knob">
+  <div class="zb-settings-row" data-row="perm:rename">
+    <div class="zb-settings-row-text">
+      <div class="zb-settings-label" id="zb-settings-l-perm:rename">
+        "settings.model.rename_a_file"
+      <div class="zb-settings-help">
+        "zblock rename"
+    <div class="zb-settings-row-control">
+      <button type="button" role="switch" class="zb-settings-switch" aria-checked="true" aria-labelledby="zb-settings-l-perm:rename" data-fk="perm:rename">
+        <span class="zb-settings-switch-knob">
+  <div class="zb-settings-row" data-row="perm:new">
+    <div class="zb-settings-row-text">
+      <div class="zb-settings-label" id="zb-settings-l-perm:new">
+        "settings.model.make_a_new_sheet"
+      <div class="zb-settings-help">
+        "zblock new"
+    <div class="zb-settings-row-control">
+      <button type="button" role="switch" class="zb-settings-switch" aria-checked="true" aria-labelledby="zb-settings-l-perm:new" data-fk="perm:new">
+        <span class="zb-settings-switch-knob">
+<div class="zb-settings-group" role="group" aria-label="settings.model.app">
+  <h4 class="zb-settings-group-title">
+    "settings.model.app"
+  <div class="zb-settings-row" data-row="perm:set">
+    <div class="zb-settings-row-text">
+      <div class="zb-settings-label" id="zb-settings-l-perm:set">
+        "settings.model.change_settings"
+      <div class="zb-settings-help">
+        "zblock set"
+    <div class="zb-settings-row-control">
+      <button type="button" role="switch" class="zb-settings-switch" aria-checked="true" aria-labelledby="zb-settings-l-perm:set" data-fk="perm:set">
+        <span class="zb-settings-switch-knob">
+  <div class="zb-settings-row" data-row="perm:keymap">
+    <div class="zb-settings-row-text">
+      <div class="zb-settings-label" id="zb-settings-l-perm:keymap">
+        "settings.model.change_keyboard_shortcuts"
+      <div class="zb-settings-help">
+        "settings.sections.zblock_x_off_by_default {\"command\":\"set keymap\"}"
+    <div class="zb-settings-row-control">
+      <button type="button" role="switch" class="zb-settings-switch" aria-checked="false" aria-labelledby="zb-settings-l-perm:keymap" data-fk="perm:keymap">
+        <span class="zb-settings-switch-knob">
+  <div class="zb-settings-row" data-row="perm:theme">
+    <div class="zb-settings-row-text">
+      <div class="zb-settings-label" id="zb-settings-l-perm:theme">
+        "settings.model.change_the_theme"
+      <div class="zb-settings-help">
+        "zblock theme"
+    <div class="zb-settings-row-control">
+      <button type="button" role="switch" class="zb-settings-switch" aria-checked="true" aria-labelledby="zb-settings-l-perm:theme" data-fk="perm:theme">
+        <span class="zb-settings-switch-knob">
+  <div class="zb-settings-row" data-row="perm:width">
+    <div class="zb-settings-row-text">
+      <div class="zb-settings-label" id="zb-settings-l-perm:width">
+        "settings.model.change_the_text_column_width"
+      <div class="zb-settings-help">
+        "zblock width"
+    <div class="zb-settings-row-control">
+      <button type="button" role="switch" class="zb-settings-switch" aria-checked="true" aria-labelledby="zb-settings-l-perm:width" data-fk="perm:width">
+        <span class="zb-settings-switch-knob">
+  <div class="zb-settings-row" data-row="perm:zoom">
+    <div class="zb-settings-row-text">
+      <div class="zb-settings-label" id="zb-settings-l-perm:zoom">
+        "settings.model.change_the_zoom"
+      <div class="zb-settings-help">
+        "zblock zoom"
+    <div class="zb-settings-row-control">
+      <button type="button" role="switch" class="zb-settings-switch" aria-checked="true" aria-labelledby="zb-settings-l-perm:zoom" data-fk="perm:zoom">
+        <span class="zb-settings-switch-knob">
+  <div class="zb-settings-row" data-row="perm:mode">
+    <div class="zb-settings-row-text">
+      <div class="zb-settings-label" id="zb-settings-l-perm:mode">
+        "settings.model.change_the_view_mode_of"
+      <div class="zb-settings-help">
+        "zblock mode"
+    <div class="zb-settings-row-control">
+      <button type="button" role="switch" class="zb-settings-switch" aria-checked="true" aria-labelledby="zb-settings-l-perm:mode" data-fk="perm:mode">
+        <span class="zb-settings-switch-knob">
+  <div class="zb-settings-row" data-row="perm:window">
+    <div class="zb-settings-row-text">
+      <div class="zb-settings-label" id="zb-settings-l-perm:window">
+        "settings.model.show_minimize_or_maximize_the"
+      <div class="zb-settings-help">
+        "zblock window"
+    <div class="zb-settings-row-control">
+      <button type="button" role="switch" class="zb-settings-switch" aria-checked="true" aria-labelledby="zb-settings-l-perm:window" data-fk="perm:window">
+        <span class="zb-settings-switch-knob">
+
+### the controls of "the default, keymap off"
+perm:all-on: setPermissions perm:all {"tabs":true,"read":true,"outline":true,"selection":true,"settings":true,"replace":true,"insert":true,"setText":true,"open":true,"focus":true,"scroll":true,"select":true,"arrange":true,"save":true,"close":true,"rename":true,"new":true,"set":true,"keymap":true,"theme":true,"width":true,"zoom":true,"mode":true,"window":true}
+perm:all-off: setPermissions perm:all {"tabs":false,"read":false,"outline":false,"selection":false,"settings":false,"replace":false,"insert":false,"setText":false,"open":false,"focus":false,"scroll":false,"select":false,"arrange":false,"save":false,"close":false,"rename":false,"new":false,"set":false,"keymap":false,"theme":false,"width":false,"zoom":false,"mode":false,"window":false}
+perm:tabs: setPermissions perm:tabs {"tabs":false}
+perm:read: setPermissions perm:read {"read":false}
+perm:outline: setPermissions perm:outline {"outline":false}
+perm:selection: setPermissions perm:selection {"selection":false}
+perm:settings: setPermissions perm:settings {"settings":false}
+perm:replace: setPermissions perm:replace {"replace":false}
+perm:insert: setPermissions perm:insert {"insert":false}
+perm:setText: setPermissions perm:setText {"setText":false}
+perm:open: setPermissions perm:open {"open":false}
+perm:focus: setPermissions perm:focus {"focus":false}
+perm:scroll: setPermissions perm:scroll {"scroll":false}
+perm:select: setPermissions perm:select {"select":false}
+perm:arrange: setPermissions perm:arrange {"arrange":false}
+perm:save: setPermissions perm:save {"save":false}
+perm:close: setPermissions perm:close {"close":false}
+perm:rename: setPermissions perm:rename {"rename":false}
+perm:new: setPermissions perm:new {"new":false}
+perm:set: setPermissions perm:set {"set":false}
+perm:keymap: setPermissions perm:keymap {"keymap":true}
+perm:theme: setPermissions perm:theme {"theme":false}
+perm:width: setPermissions perm:width {"width":false}
+perm:zoom: setPermissions perm:zoom {"zoom":false}
+perm:mode: setPermissions perm:mode {"mode":false}
+perm:window: setPermissions perm:window {"window":false}
+
+## all on
+(against "the default, keymap off")
++11         "settings.sections.all_actions_are_on"
+-11         "settings.sections.x_of_y_actions_are_off#1 {\"count\":1,\"total\":24}"
+-12       <div class="zb-settings-help">
+-13         "settings.sections.off_x {\"actions\":\"set keymap\"}"
++14         <button type="button" class="zb-settings-button" data-fk="perm:all-on" disabled>
+-16         <button type="button" class="zb-settings-button" data-fk="perm:all-on">
++202       <button type="button" role="switch" class="zb-settings-switch" aria-checked="true" aria-labelledby="zb-settings-l-perm:keymap" data-fk="perm:keymap">
+-204       <button type="button" role="switch" class="zb-settings-switch" aria-checked="false" aria-labelledby="zb-settings-l-perm:keymap" data-fk="perm:keymap">
+## all off
+(against "the default, keymap off")
++11         "settings.sections.x_of_y_actions_are_off#24 {\"count\":24,\"total\":24}"
+-11         "settings.sections.x_of_y_actions_are_off#1 {\"count\":1,\"total\":24}"
++13         "settings.sections.off_x {\"actions\":\"tabs, read, outline, selection, settings, replace, insert, set-text, open, focus, scroll, select, open --right, save, close, rename, new, set, set keymap, theme, width, zoom, mode, window\"}"
+-13         "settings.sections.off_x {\"actions\":\"set keymap\"}"
++18         <button type="button" class="zb-settings-button" data-fk="perm:all-off" disabled>
+-18         <button type="button" class="zb-settings-button" data-fk="perm:all-off">
++30       <button type="button" role="switch" class="zb-settings-switch" aria-checked="false" aria-labelledby="zb-settings-l-perm:tabs" data-fk="perm:tabs">
+-30       <button type="button" role="switch" class="zb-settings-switch" aria-checked="true" aria-labelledby="zb-settings-l-perm:tabs" data-fk="perm:tabs">
++39       <button type="button" role="switch" class="zb-settings-switch" aria-checked="false" aria-labelledby="zb-settings-l-perm:read" data-fk="perm:read">
+-39       <button type="button" role="switch" class="zb-settings-switch" aria-checked="true" aria-labelledby="zb-settings-l-perm:read" data-fk="perm:read">
++48       <button type="button" role="switch" class="zb-settings-switch" aria-checked="false" aria-labelledby="zb-settings-l-perm:outline" data-fk="perm:outline">
+-48       <button type="button" role="switch" class="zb-settings-switch" aria-checked="true" aria-labelledby="zb-settings-l-perm:outline" data-fk="perm:outline">
++57       <button type="button" role="switch" class="zb-settings-switch" aria-checked="false" aria-labelledby="zb-settings-l-perm:selection" data-fk="perm:selection">
+-57       <button type="button" role="switch" class="zb-settings-switch" aria-checked="true" aria-labelledby="zb-settings-l-perm:selection" data-fk="perm:selection">
++66       <button type="button" role="switch" class="zb-settings-switch" aria-checked="false" aria-labelledby="zb-settings-l-perm:settings" data-fk="perm:settings">
+-66       <button type="button" role="switch" class="zb-settings-switch" aria-checked="true" aria-labelledby="zb-settings-l-perm:settings" data-fk="perm:settings">
++78       <button type="button" role="switch" class="zb-settings-switch" aria-checked="false" aria-labelledby="zb-settings-l-perm:replace" data-fk="perm:replace">
+-78       <button type="button" role="switch" class="zb-settings-switch" aria-checked="true" aria-labelledby="zb-settings-l-perm:replace" data-fk="perm:replace">
++87       <button type="button" role="switch" class="zb-settings-switch" aria-checked="false" aria-labelledby="zb-settings-l-perm:insert" data-fk="perm:insert">
+-87       <button type="button" role="switch" class="zb-settings-switch" aria-checked="true" aria-labelledby="zb-settings-l-perm:insert" data-fk="perm:insert">
++96       <button type="button" role="switch" class="zb-settings-switch" aria-checked="false" aria-labelledby="zb-settings-l-perm:setText" data-fk="perm:setText">
+-96       <button type="button" role="switch" class="zb-settings-switch" aria-checked="true" aria-labelledby="zb-settings-l-perm:setText" data-fk="perm:setText">
++108       <button type="button" role="switch" class="zb-settings-switch" aria-checked="false" aria-labelledby="zb-settings-l-perm:open" data-fk="perm:open">
+-108       <button type="button" role="switch" class="zb-settings-switch" aria-checked="true" aria-labelledby="zb-settings-l-perm:open" data-fk="perm:open">
++117       <button type="button" role="switch" class="zb-settings-switch" aria-checked="false" aria-labelledby="zb-settings-l-perm:focus" data-fk="perm:focus">
+-117       <button type="button" role="switch" class="zb-settings-switch" aria-checked="true" aria-labelledby="zb-settings-l-perm:focus" data-fk="perm:focus">
++126       <button type="button" role="switch" class="zb-settings-switch" aria-checked="false" aria-labelledby="zb-settings-l-perm:scroll" data-fk="perm:scroll">
+-126       <button type="button" role="switch" class="zb-settings-switch" aria-checked="true" aria-labelledby="zb-settings-l-perm:scroll" data-fk="perm:scroll">
++135       <button type="button" role="switch" class="zb-settings-switch" aria-checked="false" aria-labelledby="zb-settings-l-perm:select" data-fk="perm:select">
+-135       <button type="button" role="switch" class="zb-settings-switch" aria-checked="true" aria-labelledby="zb-settings-l-perm:select" data-fk="perm:select">
++144       <button type="button" role="switch" class="zb-settings-switch" aria-checked="false" aria-labelledby="zb-settings-l-perm:arrange" data-fk="perm:arrange">
+-144       <button type="button" role="switch" class="zb-settings-switch" aria-checked="true" aria-labelledby="zb-settings-l-perm:arrange" data-fk="perm:arrange">
++156       <button type="button" role="switch" class="zb-settings-switch" aria-checked="false" aria-labelledby="zb-settings-l-perm:save" data-fk="perm:save">
+-156       <button type="button" role="switch" class="zb-settings-switch" aria-checked="true" aria-labelledby="zb-settings-l-perm:save" data-fk="perm:save">
++165       <button type="button" role="switch" class="zb-settings-switch" aria-checked="false" aria-labelledby="zb-settings-l-perm:close" data-fk="perm:close">
+-165       <button type="button" role="switch" class="zb-settings-switch" aria-checked="true" aria-labelledby="zb-settings-l-perm:close" data-fk="perm:close">
++174       <button type="button" role="switch" class="zb-settings-switch" aria-checked="false" aria-labelledby="zb-settings-l-perm:rename" data-fk="perm:rename">
+-174       <button type="button" role="switch" class="zb-settings-switch" aria-checked="true" aria-labelledby="zb-settings-l-perm:rename" data-fk="perm:rename">
++183       <button type="button" role="switch" class="zb-settings-switch" aria-checked="false" aria-labelledby="zb-settings-l-perm:new" data-fk="perm:new">
+-183       <button type="button" role="switch" class="zb-settings-switch" aria-checked="true" aria-labelledby="zb-settings-l-perm:new" data-fk="perm:new">
++195       <button type="button" role="switch" class="zb-settings-switch" aria-checked="false" aria-labelledby="zb-settings-l-perm:set" data-fk="perm:set">
+-195       <button type="button" role="switch" class="zb-settings-switch" aria-checked="true" aria-labelledby="zb-settings-l-perm:set" data-fk="perm:set">
++213       <button type="button" role="switch" class="zb-settings-switch" aria-checked="false" aria-labelledby="zb-settings-l-perm:theme" data-fk="perm:theme">
+-213       <button type="button" role="switch" class="zb-settings-switch" aria-checked="true" aria-labelledby="zb-settings-l-perm:theme" data-fk="perm:theme">
++222       <button type="button" role="switch" class="zb-settings-switch" aria-checked="false" aria-labelledby="zb-settings-l-perm:width" data-fk="perm:width">
+-222       <button type="button" role="switch" class="zb-settings-switch" aria-checked="true" aria-labelledby="zb-settings-l-perm:width" data-fk="perm:width">
++231       <button type="button" role="switch" class="zb-settings-switch" aria-checked="false" aria-labelledby="zb-settings-l-perm:zoom" data-fk="perm:zoom">
+-231       <button type="button" role="switch" class="zb-settings-switch" aria-checked="true" aria-labelledby="zb-settings-l-perm:zoom" data-fk="perm:zoom">
++240       <button type="button" role="switch" class="zb-settings-switch" aria-checked="false" aria-labelledby="zb-settings-l-perm:mode" data-fk="perm:mode">
+-240       <button type="button" role="switch" class="zb-settings-switch" aria-checked="true" aria-labelledby="zb-settings-l-perm:mode" data-fk="perm:mode">
++249       <button type="button" role="switch" class="zb-settings-switch" aria-checked="false" aria-labelledby="zb-settings-l-perm:window" data-fk="perm:window">
+-249       <button type="button" role="switch" class="zb-settings-switch" aria-checked="true" aria-labelledby="zb-settings-l-perm:window" data-fk="perm:window">
+
+### the controls of "all off"
+perm:all-on: setPermissions perm:all {"tabs":true,"read":true,"outline":true,"selection":true,"settings":true,"replace":true,"insert":true,"setText":true,"open":true,"focus":true,"scroll":true,"select":true,"arrange":true,"save":true,"close":true,"rename":true,"new":true,"set":true,"keymap":true,"theme":true,"width":true,"zoom":true,"mode":true,"window":true}
+perm:all-off: disabled
+perm:tabs: setPermissions perm:tabs {"tabs":true}
+perm:read: setPermissions perm:read {"read":true}
+perm:outline: setPermissions perm:outline {"outline":true}
+perm:selection: setPermissions perm:selection {"selection":true}
+perm:settings: setPermissions perm:settings {"settings":true}
+perm:replace: setPermissions perm:replace {"replace":true}
+perm:insert: setPermissions perm:insert {"insert":true}
+perm:setText: setPermissions perm:setText {"setText":true}
+perm:open: setPermissions perm:open {"open":true}
+perm:focus: setPermissions perm:focus {"focus":true}
+perm:scroll: setPermissions perm:scroll {"scroll":true}
+perm:select: setPermissions perm:select {"select":true}
+perm:arrange: setPermissions perm:arrange {"arrange":true}
+perm:save: setPermissions perm:save {"save":true}
+perm:close: setPermissions perm:close {"close":true}
+perm:rename: setPermissions perm:rename {"rename":true}
+perm:new: setPermissions perm:new {"new":true}
+perm:set: setPermissions perm:set {"set":true}
+perm:keymap: setPermissions perm:keymap {"keymap":true}
+perm:theme: setPermissions perm:theme {"theme":true}
+perm:width: setPermissions perm:width {"width":true}
+perm:zoom: setPermissions perm:zoom {"zoom":true}
+perm:mode: setPermissions perm:mode {"mode":true}
+perm:window: setPermissions perm:window {"window":true}
+
+## a Shell without permissions
+<div class="zb-settings-group is-only" role="group" aria-label="settings.sections.agent_permissions">
+  <h4 class="zb-settings-group-title">
+    "settings.sections.agent_permissions"
+  <div class="zb-settings-help zb-settings-group-help">
+    "settings.sections.choose_what_coding_agents_may"
+  <div class="zb-settings-help zb-settings-group-help">
+    "settings.sections.the_switches_do_not_stop"
+  <div class="zb-settings-muted">
+    "settings.sections.this_version_of_the_app"

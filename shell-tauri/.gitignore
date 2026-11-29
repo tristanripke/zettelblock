@@ -1,0 +1,7 @@
+target/
+node_modules/
+app/gen/
+# zblock, staged for the bundle builds by scripts/stage-zblock.sh.
+app/binaries/
+# Python caches of the test scripts.
+__pycache__/

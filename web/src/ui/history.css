@@ -1,0 +1,212 @@
+/* The History list of a tab (ARCHITECTURE.md 3.5) and the edit bar at the top of a view. */
+
+.zb-history-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: var(--zb-layer-history);
+  display: grid;
+  /* One row and one column the size of the window: the dialog's height: 100% needs a definite row, or the
+     row grows with a long diff and the centered dialog moves far below the window. */
+  grid-template-rows: minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr);
+  place-items: center;
+  padding: 16px;
+  background: rgba(0, 0, 0, 0.28);
+}
+.zb-history-backdrop[hidden] {
+  display: none;
+}
+
+/* A column: the title, the note (only after a conflict), the help, the body, the buttons. Only the body
+   grows and scrolls inside, so the buttons always stay in the dialog (a fixed grid row list had let the buttons drop out below the dialog when the note was missing). */
+.zb-history {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  width: min(820px, 100%);
+  height: min(600px, 100%);
+  padding: 18px 20px 16px;
+  border: 1px solid var(--border-strong, var(--border));
+  border-radius: 8px;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-ui);
+  font-size: var(--zb-font-ui-l);
+  line-height: 1.45;
+  box-shadow:
+    0 18px 48px rgba(0, 0, 0, 0.22),
+    0 2px 8px rgba(0, 0, 0, 0.1);
+}
+.zb-history-title {
+  margin: 0 0 4px;
+  font-size: 15px;
+  font-weight: 600;
+}
+.zb-history-help,
+.zb-history-note {
+  margin: 0 0 12px;
+  color: var(--text-muted);
+}
+.zb-history-note {
+  color: var(--text);
+  padding: 8px 10px;
+  border-radius: 6px;
+  background: var(--bg-hover);
+}
+
+.zb-history > * {
+  flex: none;
+}
+.zb-history > .zb-history-body {
+  flex: 1 1 auto;
+}
+.zb-history-body {
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
+  gap: 14px;
+  min-height: 0;
+}
+.zb-history-list {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-height: 0;
+  overflow-y: auto;
+}
+.zb-history-item {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 2px 10px;
+  padding: 7px 9px;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.zb-history-item:hover {
+  background: var(--bg-hover);
+}
+.zb-history-item[aria-current='true'] {
+  background: color-mix(in srgb, var(--accent) 16%, transparent);
+}
+.zb-history-time {
+  font-weight: 600;
+}
+.zb-history-who {
+  color: var(--text-muted);
+}
+.zb-history-stats {
+  grid-column: 2;
+  font-size: var(--zb-font-ui-s);
+}
+.zb-history-stats .is-add {
+  color: var(--accent);
+}
+.zb-history-stats .is-del {
+  color: var(--spell, #c42b1c);
+}
+
+.zb-history-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 14px;
+}
+.zb-history-button {
+  height: 30px;
+  padding: 0 14px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--bg);
+  color: var(--text);
+  font: inherit;
+  cursor: pointer;
+}
+.zb-history-button:hover {
+  background: var(--bg-hover);
+}
+.zb-history-button.primary {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--on-accent, #fff);
+  font-weight: 600;
+}
+.zb-keynav .zb-history :focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+@container (max-width: 600px) {
+  .zb-history-body {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 600px) {
+  .zb-history-body {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto minmax(0, 1fr);
+  }
+  .zb-history-list {
+    max-height: 140px;
+  }
+}
+
+/* The edit bar: who changed the file and when, with Undo and History. */
+.zb-agentbar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 8px 5px 14px;
+  border-bottom: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--text-muted);
+  font-family: var(--font-ui);
+  font-size: var(--zb-font-ui-m);
+}
+.zb-agentbar[hidden] {
+  display: none;
+}
+/* One row at every width, so a narrow pane keeps the bar as low as a wide one. The message takes only the room that
+   the buttons leave and ends with an ellipsis. Only when even that is not enough do the buttons shrink, also with an
+   ellipsis, and the close button keeps its size. Screen readers get the full texts, and a hover shows them (title). */
+.zb-agentbar-text {
+  flex: 1 1 0;
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.zb-agentbar-button {
+  flex: 0 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  height: 24px;
+  padding: 0 9px;
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  background: var(--bg);
+  color: var(--text);
+  font: inherit;
+  cursor: pointer;
+}
+.zb-agentbar-button:hover {
+  background: var(--bg-hover);
+}
+.zb-agentbar-close {
+  flex: none;
+  width: 24px;
+  padding: 0;
+  border-color: transparent;
+  color: var(--text-muted);
+}
+.zb-keynav .zb-agentbar :focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}

@@ -1,0 +1,86 @@
+/* The one context menu of the page (ARCHITECTURE.md 19.6): tabs, tables,
+   spelling, and the editor. Colors come from the theme variables. */
+
+.zb-menu {
+  position: fixed;
+  z-index: var(--zb-layer-menu);
+  min-width: 200px;
+  /* Wide enough for the German texts with a macOS hint, and a longer label wraps. */
+  max-width: min(440px, calc(100vw - 8px));
+  padding: 4px;
+  border: 1px solid var(--border-strong, var(--border));
+  border-radius: 8px;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-ui);
+  font-size: var(--zb-font-ui-l);
+  user-select: none;
+  box-shadow:
+    0 10px 30px rgba(0, 0, 0, 0.16),
+    0 2px 6px rgba(0, 0, 0, 0.08);
+}
+.zb-menu-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+  min-height: 30px;
+  padding: 0 12px 0 6px;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: default;
+}
+.zb-menu-item:hover:not(:disabled),
+.zb-keynav .zb-menu-item:focus-visible {
+  background: var(--bg-hover);
+  outline: none;
+}
+.zb-menu-item:disabled {
+  color: var(--text-faint);
+}
+.zb-menu-item.is-strong .zb-menu-label {
+  font-weight: 600;
+}
+.zb-menu-check {
+  display: inline-flex;
+  flex: none;
+  justify-content: center;
+  width: 16px;
+  color: var(--accent);
+}
+.zb-menu-check svg {
+  width: 12px;
+  height: 12px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+/* A label never gets cut off: a long one wraps to a second line. */
+.zb-menu-label {
+  flex: 1;
+  min-width: 0;
+  padding: 6px 0;
+  overflow-wrap: anywhere;
+}
+.zb-menu-hint {
+  flex: none;
+  margin-left: 18px;
+  color: var(--text-muted);
+  font-size: var(--zb-font-ui-s);
+}
+.zb-menu-header {
+  padding: 6px 12px 2px 28px;
+  color: var(--text-muted);
+  font-size: var(--zb-font-ui-xs);
+}
+.zb-menu-sep {
+  height: 1px;
+  margin: 4px 6px;
+  background: var(--border);
+}

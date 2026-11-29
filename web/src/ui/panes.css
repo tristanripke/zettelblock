@@ -1,0 +1,193 @@
+/* The panes of the window. With one pane nothing here shows: the pane fills the page. */
+
+.zb-panes {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+}
+.zb-split {
+  display: flex;
+  flex: 1 1 0;
+  min-width: 0;
+  min-height: 0;
+}
+.zb-split.is-row {
+  flex-direction: row;
+}
+.zb-split.is-column {
+  flex-direction: column;
+}
+.zb-pane {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 0;
+  min-width: 0;
+  min-height: 0;
+}
+.zb-pane-body {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  background: var(--bg);
+}
+
+/* The tab bar of a lower pane. */
+.zb-pane-bar {
+  display: flex;
+  align-items: stretch;
+  flex: none;
+  min-width: 0;
+  border-top: 1px solid var(--border);
+  background: var(--strip);
+  color: var(--text-muted);
+  font-family: var(--font-ui);
+  font-size: var(--zb-font-ui-m);
+  user-select: none;
+  -webkit-user-select: none;
+}
+.zb-pane-bar[hidden] {
+  display: none;
+}
+.zb-pane-bar .zb-strip {
+  padding-top: 2px;
+}
+.zb-pane-bar .zb-new {
+  align-self: center;
+}
+
+/* The dividers: a thin line, with a wider place to take it. */
+.zb-divider {
+  position: relative;
+  flex: none;
+  z-index: 3;
+  touch-action: none;
+}
+.is-row > .zb-divider {
+  width: 7px;
+  margin: 0 -3px;
+  cursor: col-resize;
+}
+.is-column > .zb-divider {
+  height: 7px;
+  margin: -3px 0;
+  cursor: row-resize;
+}
+.zb-divider::after,
+.zb-row-divider::after {
+  content: '';
+  position: absolute;
+  background: var(--border);
+}
+.is-row > .zb-divider::after,
+.zb-row-divider::after {
+  top: 0;
+  bottom: 0;
+  left: 3px;
+  width: 1px;
+}
+.is-column > .zb-divider::after {
+  top: 3px;
+  left: 0;
+  right: 0;
+  height: 1px;
+}
+.zb-divider:hover::after,
+.zb-row-divider:hover::after {
+  background: var(--border-strong);
+}
+/* The divider goes on through the title row. */
+.zb-row-divider {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 7px;
+  margin-left: -3px;
+  z-index: 3;
+  cursor: col-resize;
+  touch-action: none;
+}
+.zb-pane-resizing-row,
+.zb-pane-resizing-row * {
+  cursor: col-resize !important;
+}
+.zb-pane-resizing-column,
+.zb-pane-resizing-column * {
+  cursor: row-resize !important;
+}
+
+/* A narrow window: only the active pane shows. The others keep their layout, so each keeps its scroll place. */
+.zb-panes.is-collapsed .zb-divider {
+  visibility: hidden;
+}
+.zb-panes.is-collapsed .zb-pane:not(.is-solo),
+.zb-panes.is-collapsed .zb-pane:not(.is-solo) .zb-view {
+  visibility: hidden;
+}
+.zb-panes.is-collapsed .zb-pane.is-solo {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+}
+
+/* A tab or a file on its way. The highlight shows where the new pane goes, in the accent of the theme. It appears
+   at its final size and place and only fades in. For another zone, the old one fades out where it is. No movement, no bounce, no loop. */
+.zb-drop-zone {
+  position: fixed;
+  z-index: var(--zb-layer-drop);
+  box-sizing: border-box;
+  border: 1.5px solid var(--accent);
+  border-radius: var(--radius-m, 6px);
+  background: color-mix(in srgb, var(--accent) 20%, transparent);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--zb-duration-m) ease-out;
+}
+.zb-drop-mark {
+  position: fixed;
+  z-index: var(--zb-layer-drop);
+  width: 2px;
+  border-radius: 1px;
+  background: var(--accent);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--zb-duration-m) ease-out;
+}
+.zb-drop-zone.is-on,
+.zb-drop-mark.is-on {
+  opacity: 1;
+}
+@media (prefers-reduced-motion: reduce) {
+  .zb-drop-zone,
+  .zb-drop-mark {
+    transition: none;
+  }
+}
+.zb-drag-ghost {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: var(--zb-layer-drag);
+  max-width: 220px;
+  padding: 3px 9px;
+  overflow: hidden;
+  border: 1px solid var(--border-strong);
+  border-radius: 6px;
+  background: var(--bg-secondary);
+  color: var(--text);
+  font-family: var(--font-ui);
+  font-size: var(--zb-font-ui-m);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  pointer-events: none;
+}
+.zb-drag-ghost[hidden] {
+  display: none;
+}
+body.zb-tab-dragging,
+body.zb-tab-dragging * {
+  cursor: grabbing !important;
+}

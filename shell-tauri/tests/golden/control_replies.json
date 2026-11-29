@@ -1,0 +1,1203 @@
+[
+  {
+    "label": "ping",
+    "request": {
+      "method": "ping",
+      "params": null
+    },
+    "reply": {
+      "result": {
+        "version": "0.0.0",
+        "pid": 0,
+        "contentWidth": 750.0,
+        "shell": "tauri"
+      }
+    }
+  },
+  {
+    "label": "open three files",
+    "request": {
+      "method": "open",
+      "params": {
+        "paths": [
+          "<work>/a.md",
+          "<work>/b.txt",
+          "<work>/c.csv"
+        ]
+      }
+    },
+    "reply": {
+      "result": {
+        "tabs": [
+          {
+            "tabId": "<tab1>",
+            "path": "<work>/a.md",
+            "title": "a.md",
+            "dirty": false,
+            "active": false,
+            "deletedOnDisk": false,
+            "mode": "markdown",
+            "tooLarge": false
+          },
+          {
+            "tabId": "<tab2>",
+            "path": "<work>/b.txt",
+            "title": "b.txt",
+            "dirty": false,
+            "active": false,
+            "deletedOnDisk": false,
+            "mode": "plain",
+            "tooLarge": false
+          },
+          {
+            "tabId": "<tab3>",
+            "path": "<work>/c.csv",
+            "title": "c.csv",
+            "dirty": false,
+            "active": true,
+            "deletedOnDisk": false,
+            "mode": "table",
+            "tooLarge": false
+          }
+        ]
+      }
+    }
+  },
+  {
+    "label": "list the tabs",
+    "request": {
+      "method": "listTabs",
+      "params": null
+    },
+    "reply": {
+      "result": {
+        "tabs": [
+          {
+            "tabId": "<tab4>",
+            "path": null,
+            "title": "Untitled",
+            "dirty": false,
+            "active": false,
+            "deletedOnDisk": false,
+            "mode": "markdown",
+            "tooLarge": false,
+            "pane": "whole window",
+            "showing": false
+          },
+          {
+            "tabId": "<tab1>",
+            "path": "<work>/a.md",
+            "title": "a.md",
+            "dirty": false,
+            "active": false,
+            "deletedOnDisk": false,
+            "mode": "markdown",
+            "tooLarge": false,
+            "pane": "whole window",
+            "showing": false
+          },
+          {
+            "tabId": "<tab2>",
+            "path": "<work>/b.txt",
+            "title": "b.txt",
+            "dirty": false,
+            "active": false,
+            "deletedOnDisk": false,
+            "mode": "plain",
+            "tooLarge": false,
+            "pane": "whole window",
+            "showing": false
+          },
+          {
+            "tabId": "<tab3>",
+            "path": "<work>/c.csv",
+            "title": "c.csv",
+            "dirty": false,
+            "active": true,
+            "deletedOnDisk": false,
+            "mode": "table",
+            "tooLarge": false,
+            "pane": "whole window",
+            "showing": true
+          }
+        ],
+        "activeTabId": "<tab3>",
+        "panes": [
+          {
+            "position": "whole window",
+            "active": true,
+            "showingTabId": "<tab3>",
+            "tabIds": [
+              "<tab4>",
+              "<tab1>",
+              "<tab2>",
+              "<tab3>"
+            ]
+          }
+        ],
+        "collapsed": false
+      }
+    }
+  },
+  {
+    "label": "resolve a path",
+    "request": {
+      "method": "resolveTab",
+      "params": {
+        "path": "<work>/a.md"
+      }
+    },
+    "reply": {
+      "result": {
+        "tabId": "<tab1>",
+        "path": "<work>/a.md",
+        "title": "a.md"
+      }
+    }
+  },
+  {
+    "label": "resolve the focused tab",
+    "request": {
+      "method": "resolveTab",
+      "params": {}
+    },
+    "reply": {
+      "result": {
+        "tabId": "<tab3>",
+        "path": "<work>/c.csv",
+        "title": "c.csv"
+      }
+    }
+  },
+  {
+    "label": "focus a tab",
+    "request": {
+      "method": "focusTab",
+      "params": {
+        "tabId": "<tab1>"
+      }
+    },
+    "reply": {
+      "result": {
+        "ok": true
+      }
+    }
+  },
+  {
+    "label": "read",
+    "request": {
+      "method": "editor",
+      "params": {
+        "tabId": "<tab1>",
+        "op": "read"
+      }
+    },
+    "reply": {
+      "result": {
+        "text": "# Title\n\nSome text.\n\n## Second\n\nMore text.\n",
+        "selection": {
+          "anchor": {
+            "line": 1,
+            "column": 1
+          },
+          "head": {
+            "line": 1,
+            "column": 1
+          }
+        },
+        "dirty": false
+      }
+    }
+  },
+  {
+    "label": "outline",
+    "request": {
+      "method": "editor",
+      "params": {
+        "tabId": "<tab1>",
+        "op": "outline"
+      }
+    },
+    "reply": {
+      "result": {
+        "headings": [
+          {
+            "level": 1,
+            "text": "Title",
+            "line": 1
+          },
+          {
+            "level": 2,
+            "text": "Second",
+            "line": 5
+          }
+        ]
+      }
+    }
+  },
+  {
+    "label": "set the selection",
+    "request": {
+      "method": "editor",
+      "params": {
+        "tabId": "<tab1>",
+        "op": "setSelection",
+        "args": {
+          "anchor": {
+            "line": 3,
+            "column": 1
+          },
+          "head": {
+            "line": 3,
+            "column": 5
+          }
+        }
+      }
+    },
+    "reply": {
+      "result": {
+        "ok": true
+      }
+    }
+  },
+  {
+    "label": "get the selection",
+    "request": {
+      "method": "editor",
+      "params": {
+        "tabId": "<tab1>",
+        "op": "getSelection"
+      }
+    },
+    "reply": {
+      "result": {
+        "anchor": {
+          "line": 3,
+          "column": 1
+        },
+        "head": {
+          "line": 3,
+          "column": 5
+        },
+        "text": "Some"
+      }
+    }
+  },
+  {
+    "label": "scroll to a heading",
+    "request": {
+      "method": "editor",
+      "params": {
+        "tabId": "<tab1>",
+        "op": "scrollTo",
+        "args": {
+          "heading": "Second"
+        }
+      }
+    },
+    "reply": {
+      "result": {
+        "line": 5
+      }
+    }
+  },
+  {
+    "label": "insert at the end",
+    "request": {
+      "method": "editor",
+      "params": {
+        "tabId": "<tab1>",
+        "op": "insert",
+        "args": {
+          "text": "Added.\n",
+          "at": "end"
+        }
+      }
+    },
+    "reply": {
+      "result": {
+        "ok": true
+      }
+    }
+  },
+  {
+    "label": "replace",
+    "request": {
+      "method": "editor",
+      "params": {
+        "tabId": "<tab1>",
+        "op": "replace",
+        "args": {
+          "oldText": "Some text.",
+          "newText": "Other text."
+        }
+      }
+    },
+    "reply": {
+      "result": {
+        "replacements": 1
+      }
+    }
+  },
+  {
+    "label": "save",
+    "request": {
+      "method": "save",
+      "params": {
+        "tabId": "<tab1>"
+      }
+    },
+    "reply": {
+      "result": {
+        "ok": true,
+        "path": "<work>/a.md"
+      }
+    }
+  },
+  {
+    "label": "set the view mode",
+    "request": {
+      "method": "setViewMode",
+      "params": {
+        "tabId": "<tab2>",
+        "mode": "plain"
+      }
+    },
+    "reply": {
+      "result": {
+        "tab": {
+          "tabId": "<tab2>",
+          "path": "<work>/b.txt",
+          "title": "b.txt",
+          "dirty": false,
+          "active": false,
+          "deletedOnDisk": false,
+          "mode": "plain",
+          "tooLarge": false
+        }
+      }
+    }
+  },
+  {
+    "label": "set the theme",
+    "request": {
+      "method": "setTheme",
+      "params": {
+        "mode": "light",
+        "name": "moos"
+      }
+    },
+    "reply": {
+      "result": {
+        "mode": "light",
+        "name": "moos"
+      }
+    }
+  },
+  {
+    "label": "set the content width",
+    "request": {
+      "method": "setContentWidth",
+      "params": {
+        "width": 900
+      }
+    },
+    "reply": {
+      "result": {
+        "width": 900.0
+      }
+    }
+  },
+  {
+    "label": "get the settings",
+    "request": {
+      "method": "getSettings",
+      "params": null
+    },
+    "reply": {
+      "result": {
+        "mode": "light",
+        "name": "moos",
+        "colors": {
+          "links": null,
+          "headings": null,
+          "bold": null,
+          "italic": null,
+          "highlight": null,
+          "code": null,
+          "flash": null
+        },
+        "zoom": 1.0,
+        "spellcheck": {
+          "enabled": true,
+          "languages": [
+            "en-GB",
+            "en-US",
+            "de-DE"
+          ],
+          "words": []
+        },
+        "showLogo": true,
+        "flashSeconds": 2,
+        "formatToolbar": true,
+        "lineNumbers": false,
+        "wordCount": false,
+        "renderHtml": true,
+        "whatsNew": true,
+        "language": "system",
+        "contentWidth": 900.0,
+        "keymap": {
+          "newTab": "ctrl+n",
+          "openFiles": "ctrl+o",
+          "save": "ctrl+s",
+          "saveAs": "ctrl+shift+s",
+          "closeTab": "ctrl+w",
+          "reopenClosedTab": "ctrl+shift+t",
+          "nextTab": "ctrl+tab",
+          "previousTab": "ctrl+shift+tab",
+          "settings": "ctrl+comma",
+          "zoomIn": "ctrl+plus",
+          "zoomOut": "ctrl+minus",
+          "zoomReset": "ctrl+0",
+          "find": "ctrl+f",
+          "findReplace": "ctrl+h",
+          "widthNarrower": "ctrl+alt+arrowleft",
+          "widthWider": "ctrl+alt+arrowright",
+          "widthFull": "ctrl+alt+f",
+          "undoAgentChange": "ctrl+alt+z",
+          "redoAgentChange": "ctrl+alt+shift+z",
+          "agentHistory": null,
+          "bold": "ctrl+b",
+          "italic": "ctrl+i",
+          "strikethrough": "ctrl+shift+x",
+          "highlight": "ctrl+shift+h",
+          "inlineCode": "ctrl+e",
+          "link": "ctrl+k",
+          "heading1": "ctrl+shift+1",
+          "heading2": "ctrl+shift+2",
+          "heading3": "ctrl+shift+3",
+          "heading4": "ctrl+shift+4",
+          "heading5": "ctrl+shift+5",
+          "heading6": "ctrl+shift+6",
+          "normalText": "ctrl+shift+0",
+          "bulletList": "ctrl+shift+8",
+          "numberedList": "ctrl+shift+7",
+          "taskList": "ctrl+shift+9",
+          "quote": "ctrl+shift+period",
+          "pastePlainText": "ctrl+shift+v",
+          "toggleLineNumbers": null,
+          "toggleWordCount": null
+        },
+        "newSheet": {
+          "location": "ask",
+          "folder": "<home>/Documents/Zettelblock"
+        },
+        "systemTitleBar": false,
+        "updateMode": null,
+        "version": "0.0.0",
+        "update": {
+          "state": "idle",
+          "available": null
+        },
+        "agentPermissions": {
+          "tabs": true,
+          "read": true,
+          "outline": true,
+          "selection": true,
+          "settings": true,
+          "replace": true,
+          "insert": true,
+          "setText": true,
+          "open": true,
+          "focus": true,
+          "scroll": true,
+          "select": true,
+          "arrange": true,
+          "save": true,
+          "close": true,
+          "rename": true,
+          "new": true,
+          "set": true,
+          "keymap": false,
+          "theme": true,
+          "width": true,
+          "zoom": true,
+          "mode": true,
+          "window": true
+        }
+      }
+    }
+  },
+  {
+    "label": "update the zoom",
+    "request": {
+      "method": "updateSettings",
+      "params": {
+        "zoom": 1.1
+      }
+    },
+    "reply": {
+      "result": {
+        "mode": "light",
+        "name": "moos",
+        "colors": {
+          "links": null,
+          "headings": null,
+          "bold": null,
+          "italic": null,
+          "highlight": null,
+          "code": null,
+          "flash": null
+        },
+        "zoom": 1.1,
+        "spellcheck": {
+          "enabled": true,
+          "languages": [
+            "en-GB",
+            "en-US",
+            "de-DE"
+          ],
+          "words": []
+        },
+        "showLogo": true,
+        "flashSeconds": 2,
+        "formatToolbar": true,
+        "lineNumbers": false,
+        "wordCount": false,
+        "renderHtml": true,
+        "whatsNew": true,
+        "language": "system",
+        "contentWidth": 900.0,
+        "keymap": {
+          "newTab": "ctrl+n",
+          "openFiles": "ctrl+o",
+          "save": "ctrl+s",
+          "saveAs": "ctrl+shift+s",
+          "closeTab": "ctrl+w",
+          "reopenClosedTab": "ctrl+shift+t",
+          "nextTab": "ctrl+tab",
+          "previousTab": "ctrl+shift+tab",
+          "settings": "ctrl+comma",
+          "zoomIn": "ctrl+plus",
+          "zoomOut": "ctrl+minus",
+          "zoomReset": "ctrl+0",
+          "find": "ctrl+f",
+          "findReplace": "ctrl+h",
+          "widthNarrower": "ctrl+alt+arrowleft",
+          "widthWider": "ctrl+alt+arrowright",
+          "widthFull": "ctrl+alt+f",
+          "undoAgentChange": "ctrl+alt+z",
+          "redoAgentChange": "ctrl+alt+shift+z",
+          "agentHistory": null,
+          "bold": "ctrl+b",
+          "italic": "ctrl+i",
+          "strikethrough": "ctrl+shift+x",
+          "highlight": "ctrl+shift+h",
+          "inlineCode": "ctrl+e",
+          "link": "ctrl+k",
+          "heading1": "ctrl+shift+1",
+          "heading2": "ctrl+shift+2",
+          "heading3": "ctrl+shift+3",
+          "heading4": "ctrl+shift+4",
+          "heading5": "ctrl+shift+5",
+          "heading6": "ctrl+shift+6",
+          "normalText": "ctrl+shift+0",
+          "bulletList": "ctrl+shift+8",
+          "numberedList": "ctrl+shift+7",
+          "taskList": "ctrl+shift+9",
+          "quote": "ctrl+shift+period",
+          "pastePlainText": "ctrl+shift+v",
+          "toggleLineNumbers": null,
+          "toggleWordCount": null
+        },
+        "newSheet": {
+          "location": "ask",
+          "folder": "<home>/Documents/Zettelblock"
+        },
+        "systemTitleBar": false,
+        "updateMode": null,
+        "version": "0.0.0",
+        "update": {
+          "state": "idle",
+          "available": null
+        },
+        "agentPermissions": {
+          "tabs": true,
+          "read": true,
+          "outline": true,
+          "selection": true,
+          "settings": true,
+          "replace": true,
+          "insert": true,
+          "setText": true,
+          "open": true,
+          "focus": true,
+          "scroll": true,
+          "select": true,
+          "arrange": true,
+          "save": true,
+          "close": true,
+          "rename": true,
+          "new": true,
+          "set": true,
+          "keymap": false,
+          "theme": true,
+          "width": true,
+          "zoom": true,
+          "mode": true,
+          "window": true
+        }
+      }
+    }
+  },
+  {
+    "label": "new sheet",
+    "request": {
+      "method": "new",
+      "params": {
+        "path": "<work>/new.md"
+      }
+    },
+    "reply": {
+      "result": {
+        "tab": {
+          "tabId": "<tab5>",
+          "path": "<work>/new.md",
+          "title": "new.md",
+          "dirty": false,
+          "active": true,
+          "deletedOnDisk": false,
+          "mode": "markdown",
+          "tooLarge": false
+        }
+      }
+    }
+  },
+  {
+    "label": "rename",
+    "request": {
+      "method": "rename",
+      "params": {
+        "tabId": "<tab3>",
+        "name": "d.csv"
+      }
+    },
+    "reply": {
+      "result": {
+        "tab": {
+          "tabId": "<tab3>",
+          "path": "<work>/d.csv",
+          "title": "d.csv",
+          "dirty": false,
+          "active": false,
+          "deletedOnDisk": false,
+          "mode": "table",
+          "tooLarge": false
+        }
+      }
+    }
+  },
+  {
+    "label": "open beside a tab",
+    "request": {
+      "method": "open",
+      "params": {
+        "paths": [
+          "<work>/e.md"
+        ],
+        "create": true,
+        "place": {
+          "side": "right",
+          "tabId": "<tab1>"
+        }
+      }
+    },
+    "reply": {
+      "result": {
+        "tabs": [
+          {
+            "tabId": "<tab6>",
+            "path": "<work>/e.md",
+            "title": "e.md",
+            "dirty": false,
+            "active": true,
+            "deletedOnDisk": false,
+            "mode": "markdown",
+            "tooLarge": false
+          }
+        ]
+      }
+    }
+  },
+  {
+    "label": "list the panes",
+    "request": {
+      "method": "listTabs",
+      "params": null
+    },
+    "reply": {
+      "result": {
+        "tabs": [
+          {
+            "tabId": "<tab4>",
+            "path": null,
+            "title": "Untitled",
+            "dirty": false,
+            "active": false,
+            "deletedOnDisk": false,
+            "mode": "markdown",
+            "tooLarge": false,
+            "pane": "left",
+            "showing": false
+          },
+          {
+            "tabId": "<tab1>",
+            "path": "<work>/a.md",
+            "title": "a.md",
+            "dirty": false,
+            "active": false,
+            "deletedOnDisk": false,
+            "mode": "markdown",
+            "tooLarge": false,
+            "pane": "left",
+            "showing": false
+          },
+          {
+            "tabId": "<tab2>",
+            "path": "<work>/b.txt",
+            "title": "b.txt",
+            "dirty": false,
+            "active": false,
+            "deletedOnDisk": false,
+            "mode": "plain",
+            "tooLarge": false,
+            "pane": "left",
+            "showing": false
+          },
+          {
+            "tabId": "<tab3>",
+            "path": "<work>/d.csv",
+            "title": "d.csv",
+            "dirty": false,
+            "active": false,
+            "deletedOnDisk": false,
+            "mode": "table",
+            "tooLarge": false,
+            "pane": "left",
+            "showing": false
+          },
+          {
+            "tabId": "<tab5>",
+            "path": "<work>/new.md",
+            "title": "new.md",
+            "dirty": false,
+            "active": false,
+            "deletedOnDisk": false,
+            "mode": "markdown",
+            "tooLarge": false,
+            "pane": "left",
+            "showing": true
+          },
+          {
+            "tabId": "<tab6>",
+            "path": "<work>/e.md",
+            "title": "e.md",
+            "dirty": false,
+            "active": true,
+            "deletedOnDisk": false,
+            "mode": "markdown",
+            "tooLarge": false,
+            "pane": "right",
+            "showing": true
+          }
+        ],
+        "activeTabId": "<tab6>",
+        "panes": [
+          {
+            "position": "left",
+            "active": false,
+            "showingTabId": "<tab5>",
+            "tabIds": [
+              "<tab4>",
+              "<tab1>",
+              "<tab2>",
+              "<tab3>",
+              "<tab5>"
+            ]
+          },
+          {
+            "position": "right",
+            "active": true,
+            "showingTabId": "<tab6>",
+            "tabIds": [
+              "<tab6>"
+            ]
+          }
+        ],
+        "collapsed": false
+      }
+    }
+  },
+  {
+    "label": "window show",
+    "request": {
+      "method": "window",
+      "params": {
+        "action": "show"
+      }
+    },
+    "reply": {
+      "result": {
+        "ok": true
+      }
+    }
+  },
+  {
+    "label": "an unknown method",
+    "request": {
+      "method": "noSuchMethod",
+      "params": null
+    },
+    "reply": {
+      "error": {
+        "message": "Unknown method \"noSuchMethod\".",
+        "code": "unknownMethod"
+      }
+    }
+  },
+  {
+    "label": "an unknown editor op",
+    "request": {
+      "method": "editor",
+      "params": {
+        "tabId": "<tab1>",
+        "op": "noSuchOp"
+      }
+    },
+    "reply": {
+      "error": {
+        "message": "Unknown op \"noSuchOp\"."
+      }
+    }
+  },
+  {
+    "label": "no such tab",
+    "request": {
+      "method": "focusTab",
+      "params": {
+        "tabId": "<tab7>"
+      }
+    },
+    "reply": {
+      "error": {
+        "message": "No tab with id \"no-such-tab\".",
+        "code": "noSuchTab"
+      }
+    }
+  },
+  {
+    "label": "a missing tabId",
+    "request": {
+      "method": "focusTab",
+      "params": {}
+    },
+    "reply": {
+      "error": {
+        "message": "Parameter tabId is required."
+      }
+    }
+  },
+  {
+    "label": "a missing file",
+    "request": {
+      "method": "open",
+      "params": {
+        "paths": [
+          "<work>/missing.md"
+        ]
+      }
+    },
+    "reply": {
+      "error": {
+        "message": "File not found: <work>/missing.md. Set create to true to make it.",
+        "code": "fileNotFound"
+      }
+    }
+  },
+  {
+    "label": "a folder",
+    "request": {
+      "method": "open",
+      "params": {
+        "paths": [
+          "<work>"
+        ]
+      }
+    },
+    "reply": {
+      "error": {
+        "message": "The path is a folder: \"<work>\"."
+      }
+    }
+  },
+  {
+    "label": "a file that is not text",
+    "request": {
+      "method": "open",
+      "params": {
+        "paths": [
+          "<work>/x.bin"
+        ]
+      }
+    },
+    "reply": {
+      "error": {
+        "message": "x.bin is not a text file that Zettelblock can read, so it stays unchanged.",
+        "code": "fileNotText"
+      }
+    }
+  },
+  {
+    "label": "a file over the limit",
+    "request": {
+      "method": "open",
+      "params": {
+        "paths": [
+          "<work>/big.log"
+        ]
+      }
+    },
+    "reply": {
+      "error": {
+        "message": "big.log is 51 MB. Zettelblock opens files up to 50 MB.",
+        "code": "fileTooLarge"
+      }
+    }
+  },
+  {
+    "label": "a bad view mode",
+    "request": {
+      "method": "setViewMode",
+      "params": {
+        "tabId": "<tab1>",
+        "mode": "source"
+      }
+    },
+    "reply": {
+      "error": {
+        "message": "Unknown view mode \"source\". Use markdown, plain, or table."
+      }
+    }
+  },
+  {
+    "label": "a table view for markdown",
+    "request": {
+      "method": "setViewMode",
+      "params": {
+        "tabId": "<tab1>",
+        "mode": "table"
+      }
+    },
+    "reply": {
+      "error": {
+        "message": "a.md cannot show as a table. The table view is only for .csv and .tsv files."
+      }
+    }
+  },
+  {
+    "label": "a bad theme",
+    "request": {
+      "method": "setTheme",
+      "params": {
+        "name": "neon"
+      }
+    },
+    "reply": {
+      "error": {
+        "message": "Parameter name must be one of blatt, papier, moos, tinte."
+      }
+    }
+  },
+  {
+    "label": "a narrow width",
+    "request": {
+      "method": "setContentWidth",
+      "params": {
+        "width": 100
+      }
+    },
+    "reply": {
+      "result": {
+        "width": 400.0
+      }
+    }
+  },
+  {
+    "label": "an unknown setting",
+    "request": {
+      "method": "updateSettings",
+      "params": {
+        "noSuchKey": 1
+      }
+    },
+    "reply": {
+      "error": {
+        "message": "Unknown setting \"noSuchKey\". Known settings: mode, name, colors, zoom, spellcheck, contentWidth, keymap, newSheet, showLogo, flashSeconds, formatToolbar, lineNumbers, wordCount, renderHtml, whatsNew, language, systemTitleBar, updateMode."
+      }
+    }
+  },
+  {
+    "label": "the agent switches",
+    "request": {
+      "method": "updateSettings",
+      "params": {
+        "agentPermissions": {
+          "read": false
+        }
+      }
+    },
+    "reply": {
+      "error": {
+        "message": "Only the user can change what agents may do. Ask the user to open Zettelblock Settings, Agent permissions."
+      }
+    }
+  },
+  {
+    "label": "the update mode",
+    "request": {
+      "method": "updateSettings",
+      "params": {
+        "updateMode": "off"
+      }
+    },
+    "reply": {
+      "error": {
+        "message": "Only the user can change how Zettelblock updates. Ask the user to open Zettelblock Settings, Updates."
+      }
+    }
+  },
+  {
+    "label": "the highlight off",
+    "request": {
+      "method": "updateSettings",
+      "params": {
+        "flashSeconds": 0
+      }
+    },
+    "reply": {
+      "error": {
+        "message": "Only the user can turn off the highlight of agent changes. Ask the user to open Zettelblock Settings, Appearance, Advanced."
+      }
+    }
+  },
+  {
+    "label": "a replace with no match",
+    "request": {
+      "method": "editor",
+      "params": {
+        "tabId": "<tab1>",
+        "op": "replace",
+        "args": {
+          "oldText": "not in the text",
+          "newText": "x"
+        }
+      }
+    },
+    "reply": {
+      "error": {
+        "message": "oldText was not found."
+      }
+    }
+  },
+  {
+    "label": "a rename to a path",
+    "request": {
+      "method": "rename",
+      "params": {
+        "tabId": "<tab1>",
+        "name": "sub/x.md"
+      }
+    },
+    "reply": {
+      "error": {
+        "message": "Give a file name, not a path."
+      }
+    }
+  },
+  {
+    "label": "a bad window action",
+    "request": {
+      "method": "window",
+      "params": {
+        "action": "fly"
+      }
+    },
+    "reply": {
+      "error": {
+        "message": "Parameter action must be show, activate, minimize, maximize, or restore."
+      }
+    }
+  },
+  {
+    "label": "a switch that is off",
+    "request": {
+      "method": "editor",
+      "params": {
+        "tabId": "<tab1>",
+        "op": "read"
+      }
+    },
+    "reply": {
+      "error": {
+        "message": "'read' is turned off in Zettelblock Settings, Agent permissions. Ask the user to turn it on.",
+        "code": "permissionDenied",
+        "action": "read"
+      }
+    }
+  },
+  {
+    "label": "an agent's close of an untitled tab with text",
+    "request": {
+      "method": "closeTab",
+      "params": {
+        "tabId": "<tab8>"
+      }
+    },
+    "reply": {
+      "error": {
+        "message": "Untitled 2 has unsaved text and no file, so it stays open. Save it to a path first, or ask the user to close it.",
+        "code": "unsavedText"
+      }
+    }
+  },
+  {
+    "label": "a save after a change on disk",
+    "request": {
+      "method": "save",
+      "params": {
+        "tabId": "<tab10>"
+      }
+    },
+    "reply": {
+      "error": {
+        "message": "Not saved. Another program changed this file just before your save. The tab now holds that change as well, and auto save writes the result. Read the tab again before you edit it.",
+        "code": "changedOnDisk"
+      }
+    }
+  },
+  {
+    "label": "a close after a change on disk",
+    "request": {
+      "method": "closeTab",
+      "params": {
+        "tabId": "<tab10>"
+      }
+    },
+    "reply": {
+      "error": {
+        "message": "Not closed. Another program changed this file just before your close. The tab now holds that change as well. Read the tab again, then close it.",
+        "code": "changedOnDisk"
+      }
+    }
+  }
+]

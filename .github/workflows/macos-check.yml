@@ -1,0 +1,104 @@
+# The macOS check: builds and runs the checks of the Tauri shell on a macOS runner.
+# Start by hand only. No secrets: the job reads the code and nothing else.
+# Expected: about 21 macOS runner minutes, and the job stops at 40.
+# Every action is pinned to a full commit SHA, with its tag as a comment. To
+# update a pin: look up the commit of the new tag (gh api repos/<owner>/<repo>/tags),
+# read the changes between the two tags, then replace the SHA and the comment.
+name: macOS check
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: macos-check
+  cancel-in-progress: false
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  macos:
+    runs-on: macos-15
+    timeout-minutes: 40
+    permissions:
+      contents: read
+    env:
+      CARGO_TERM_COLOR: never
+      OUT: ${{ github.workspace }}/mac-run
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+
+      - name: Output folder and versions
+        run: |
+          mkdir -p "$OUT"
+          { sw_vers; uname -m; } > "$OUT/versions.txt"
+
+      - name: Rust (the version of the other systems) and Node
+        uses: ./.github/actions/setup
+
+      - name: Rust version
+        run: rustc --version >> "$OUT/versions.txt"
+
+      - name: .NET 10 (for the test scripts)
+        uses: actions/setup-dotnet@67a3573c9a986a3f9c594539f4ab511d57bb3ce9 # v4.3.1
+        with:
+          dotnet-version: 10.0.x
+
+      - name: Web layer
+        working-directory: web
+        timeout-minutes: 5
+        run: |
+          npm ci --no-audit --no-fund
+          npm run build 2>&1 | tee "$OUT/web-build.log"
+
+      - name: Core tests
+        working-directory: shell-tauri
+        timeout-minutes: 10
+        run: cargo test --locked -p zettelblock-core 2>&1 | tee "$OUT/core-tests.log"
+
+      - name: App bundle (debug, not signed)
+        id: bundle
+        working-directory: shell-tauri/app
+        timeout-minutes: 15
+        run: |
+          npx --yes @tauri-apps/cli@2.12.4 build --debug --bundles app 2>&1 | tee "$OUT/bundle.log"
+          cp ../target/debug/bundle/macos/Zettelblock.app/Contents/Info.plist "$OUT/Info.plist"
+
+      - name: control_call (the test client for the Unix socket)
+        working-directory: shell-tauri
+        timeout-minutes: 3
+        run: cargo build --locked -p zettelblock-core --example control_call
+
+      - name: Mac check
+        timeout-minutes: 8
+        run: >
+          dotnet run shell-tauri/tests/mac-check.cs --
+          shell-tauri/target/debug/bundle/macos/Zettelblock.app/Contents/MacOS/Zettelblock
+          shell-tauri/target/debug/examples/control_call
+          "$OUT/mac-check"
+          shell-tauri/target/debug/bundle/macos/Zettelblock.app
+          2>&1 | tee "$OUT/mac-check.log"
+
+      - name: Web integration
+        if: ${{ !cancelled() && steps.bundle.outcome == 'success' }}
+        timeout-minutes: 6
+        env:
+          ZB_CONTROL_CALL: ${{ github.workspace }}/shell-tauri/target/debug/examples/control_call
+        run: >
+          dotnet run shell-tauri/tests/web-integration.cs --
+          shell-tauri/target/debug/bundle/macos/Zettelblock.app/Contents/MacOS/Zettelblock
+          2>&1 | tee "$OUT/web-integration.log"
+
+      - name: Logs and screenshots
+        if: ${{ always() }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: mac-run
+          path: mac-run
+          retention-days: 7
+          if-no-files-found: warn

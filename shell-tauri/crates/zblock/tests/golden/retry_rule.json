@@ -1,0 +1,29 @@
+{
+  "sentAgain": {
+    "ping": true,
+    "resolveTab": true,
+    "listTabs": true,
+    "getSettings": true,
+    "open": false,
+    "new": false,
+    "focusTab": false,
+    "save": false,
+    "closeTab": false,
+    "rename": false,
+    "setTheme": false,
+    "setContentWidth": false,
+    "setViewMode": false,
+    "window": false,
+    "updateSettings": false,
+    "editor read": true,
+    "editor outline": true,
+    "editor getSelection": true,
+    "editor replace": false,
+    "editor insert": false,
+    "editor setText": false,
+    "editor scrollTo": false,
+    "editor setSelection": false,
+    "editor flush": false
+  },
+  "lostText": "Zettelblock closed the connection during editor insert, so it may have run. Check the result before you try again."
+}

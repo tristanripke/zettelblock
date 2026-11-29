@@ -1,0 +1,42 @@
+-- start
+doc "name,count,note\nalpha,1,\"with, comma\"\nbeta,2,\"two\nlines\"\ngamma,3,\n"
+main 0-0
+grid 4 rows, 3 columns
+cell closed
+selected none
+focus none
+-- click 1,2
+main 25-25
+cell 1,2 "with, comma" at 0-0
+focus cell
+-- type "!"
+doc "name,count,note\nalpha,1,\"!with, comma\"\nbeta,2,\"two\nlines\"\ngamma,3,\n"
+main 26-26
+cell 1,2 "!with, comma" at 1-1
+-- Enter with Alt
+doc "name,count,note\nalpha,1,\"!\nwith, comma\"\nbeta,2,\"two\nlines\"\ngamma,3,\n"
+main 27-27
+cell 1,2 "!\nwith, comma" at 2-2
+-- Tab
+main 44-44
+cell 2,0 "beta" at 4-4
+-- Tab
+main 46-46
+cell 2,1 "2" at 1-1
+-- Tab
+main 57-57
+cell 2,2 "two\nlines" at 9-9
+-- type "delta"
+doc "name,count,note\nalpha,1,\"!\nwith, comma\"\nbeta,2,\"two\nlinesdelta\"\ngamma,3,\n"
+main 62-62
+cell 2,2 "two\nlinesdelta" at 14-14
+-- Escape
+cell closed
+selected rows 2-2, columns 2-2
+focus table
+-- Delete on the cells
+doc "name,count,note\nalpha,1,\"!\nwith, comma\"\nbeta,2,\ngamma,3,\n"
+main 47-47
+-- menu on 2,1
+focus zb-menu-item
+menu editor.table.insert_row_above | editor.table.insert_row_below | editor.table.insert_column_left | editor.table.insert_column_right | editor.table.delete_rows#1 | editor.table.delete_columns#1 | editor.table.reset_sizes (disabled)

@@ -1,0 +1,294 @@
+[
+  {
+    "label": "settings",
+    "method": "getSettings",
+    "params": {},
+    "reply": {
+      "result": {
+        "mode": "light",
+        "name": "moos",
+        "colors": {
+          "links": null,
+          "headings": null,
+          "bold": null,
+          "italic": null,
+          "highlight": null,
+          "code": null,
+          "flash": null
+        },
+        "zoom": 1.1,
+        "spellcheck": {
+          "enabled": true,
+          "languages": [
+            "en-GB",
+            "en-US",
+            "de-DE"
+          ],
+          "words": []
+        },
+        "showLogo": true,
+        "flashSeconds": 2,
+        "formatToolbar": true,
+        "lineNumbers": false,
+        "wordCount": false,
+        "renderHtml": true,
+        "whatsNew": true,
+        "language": "system",
+        "contentWidth": 400,
+        "keymap": {
+          "newTab": "ctrl+n",
+          "openFiles": "ctrl+o",
+          "save": "ctrl+s",
+          "saveAs": "ctrl+shift+s",
+          "closeTab": "ctrl+w",
+          "reopenClosedTab": "ctrl+shift+t",
+          "nextTab": "ctrl+tab",
+          "previousTab": "ctrl+shift+tab",
+          "settings": "ctrl+comma",
+          "zoomIn": "ctrl+plus",
+          "zoomOut": "ctrl+minus",
+          "zoomReset": "ctrl+0",
+          "find": "ctrl+f",
+          "findReplace": "ctrl+h",
+          "widthNarrower": "ctrl+alt+arrowleft",
+          "widthWider": "ctrl+alt+arrowright",
+          "widthFull": "ctrl+alt+f",
+          "undoAgentChange": "ctrl+alt+z",
+          "redoAgentChange": "ctrl+alt+shift+z",
+          "agentHistory": null,
+          "bold": "ctrl+b",
+          "italic": "ctrl+i",
+          "strikethrough": "ctrl+shift+x",
+          "highlight": "ctrl+shift+h",
+          "inlineCode": "ctrl+e",
+          "link": "ctrl+k",
+          "heading1": "ctrl+shift+1",
+          "heading2": "ctrl+shift+2",
+          "heading3": "ctrl+shift+3",
+          "heading4": "ctrl+shift+4",
+          "heading5": "ctrl+shift+5",
+          "heading6": "ctrl+shift+6",
+          "normalText": "ctrl+shift+0",
+          "bulletList": "ctrl+shift+8",
+          "numberedList": "ctrl+shift+7",
+          "taskList": "ctrl+shift+9",
+          "quote": "ctrl+shift+period",
+          "pastePlainText": "ctrl+shift+v",
+          "toggleLineNumbers": null,
+          "toggleWordCount": null
+        },
+        "newSheet": {
+          "location": "ask",
+          "folder": "<home>/Documents/Zettelblock"
+        },
+        "systemTitleBar": false,
+        "updateMode": null,
+        "version": "0.0.0",
+        "update": {
+          "state": "idle",
+          "available": null
+        },
+        "agentPermissions": {
+          "tabs": true,
+          "read": true,
+          "outline": true,
+          "selection": true,
+          "settings": true,
+          "replace": true,
+          "insert": true,
+          "setText": true,
+          "open": true,
+          "focus": true,
+          "scroll": true,
+          "select": true,
+          "arrange": true,
+          "save": true,
+          "close": true,
+          "rename": true,
+          "new": true,
+          "set": true,
+          "keymap": false,
+          "theme": true,
+          "width": true,
+          "zoom": true,
+          "mode": true,
+          "window": true
+        }
+      }
+    }
+  },
+  {
+    "label": "spell info",
+    "method": "spellInfo",
+    "params": {},
+    "reply": {
+      "result": {
+        "supported": [
+          {
+            "tag": "string",
+            "name": "string"
+          }
+        ],
+        "addHint": {
+          "kind": "string",
+          "target": "string"
+        }
+      }
+    }
+  },
+  {
+    "label": "agents info",
+    "method": "agentsInfo",
+    "params": {},
+    "reply": {
+      "result": {
+        "agents": [
+          {
+            "id": "string",
+            "name": "string",
+            "detected": "boolean",
+            "installed": "boolean",
+            "current": "boolean",
+            "path": "string"
+          }
+        ],
+        "cli": "string",
+        "skill": "string",
+        "agentsMd": "string",
+        "mcpJson": "string"
+      }
+    }
+  },
+  {
+    "label": "tab order",
+    "method": "tabOrder",
+    "params": {
+      "tabIds": [
+        "<tab2>",
+        "<tab1>"
+      ]
+    },
+    "reply": {
+      "result": {
+        "ok": true
+      }
+    }
+  },
+  {
+    "label": "a theme from the page",
+    "method": "setTheme",
+    "params": {
+      "mode": "dark"
+    },
+    "reply": {
+      "result": {
+        "mode": "dark",
+        "name": "moos"
+      }
+    }
+  },
+  {
+    "label": "a path from the page",
+    "method": "save",
+    "params": {
+      "path": "<work>/a.md"
+    },
+    "reply": {
+      "error": {
+        "code": "shell",
+        "message": "The Tauri shell does not take save with a path."
+      }
+    }
+  },
+  {
+    "label": "an unknown page call",
+    "method": "noSuchCall",
+    "params": {},
+    "reply": {
+      "error": {
+        "code": "shell",
+        "message": "The Tauri shell does not take noSuchCall."
+      }
+    }
+  },
+  {
+    "label": "a save after a change on disk",
+    "method": "save",
+    "params": {
+      "tabId": "<tab10>"
+    },
+    "reply": {
+      "result": {
+        "ok": false,
+        "changedOnDisk": true
+      }
+    }
+  },
+  {
+    "label": "a close after a change on disk",
+    "method": "closeTab",
+    "params": {
+      "tabId": "<tab10>"
+    },
+    "reply": {
+      "result": {
+        "ok": false,
+        "changedOnDisk": true
+      }
+    }
+  },
+  {
+    "label": "recovery, an unknown action",
+    "method": "recoveryAction",
+    "params": {
+      "tabId": "<tab4>",
+      "action": "keep"
+    },
+    "reply": {
+      "error": {
+        "code": "shell",
+        "message": "Parameter action must be openSeparately or discard."
+      }
+    }
+  },
+  {
+    "label": "recovery, discard",
+    "method": "recoveryAction",
+    "params": {
+      "tabId": "<tab4>",
+      "action": "discard"
+    },
+    "reply": {
+      "result": {
+        "ok": true
+      }
+    }
+  },
+  {
+    "label": "recovery, open separately",
+    "method": "recoveryAction",
+    "params": {
+      "tabId": "<tab1>",
+      "action": "openSeparately"
+    },
+    "reply": {
+      "result": {
+        "ok": true
+      }
+    }
+  },
+  {
+    "label": "recovery, a tab without kept edits",
+    "method": "recoveryAction",
+    "params": {
+      "tabId": "<tab4>",
+      "action": "discard"
+    },
+    "reply": {
+      "error": {
+        "code": "shell",
+        "message": "The tab has no kept edits."
+      }
+    }
+  }
+]

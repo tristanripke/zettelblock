@@ -1,0 +1,20 @@
+-- start
+doc "Text above\n\n| Name | Kind | Note |\n| --- | :-: | --: |\n| one | **bold** | `code` |\n| two | [link](https://example.com) | a \\| pipe |\n| three | <b>html</b> | aVeryLongWordThatHasNoBreakAnywhereInItAtAll |\n| short |\n\nText below\n"
+main 0-0
+grid 5 rows, 3 columns
+cell closed
+selected none
+focus none
+-- cursor on the line above
+-- ArrowDown in the main view
+main 28-28
+cell 0,2 "Note" at 0-0
+focus cell
+-- Escape
+cell closed
+selected rows 0-0, columns 2-2
+focus table
+-- Escape on the cells
+main 215-215
+selected none
+focus main

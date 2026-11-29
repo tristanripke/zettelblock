@@ -1,0 +1,63 @@
+-- start
+doc "Text above\n\n| Name | Kind | Note |\n| --- | :-: | --: |\n| one | **bold** | `code` |\n| two | [link](https://example.com) | a \\| pipe |\n| three | <b>html</b> | aVeryLongWordThatHasNoBreakAnywhereInItAtAll |\n| short |\n\nText below\n"
+main 0-0
+grid 5 rows, 3 columns
+cell closed
+selected none
+focus none
+-- click 2,0
+main 85-85
+cell 2,0 "two" at 0-0
+focus cell
+-- Escape
+cell closed
+selected rows 2-2, columns 0-0
+focus table
+-- ArrowRight on the cells with Shift
+selected rows 2-2, columns 0-1
+-- ArrowRight on the cells with Shift
+selected rows 2-2, columns 0-2
+-- Backspace on the cells
+doc "Text above\n\n| Name  |    Kind     |                                         Note |\n| ----- | :---------: | -------------------------------------------: |\n| one   |  **bold**   |                                       `code` |\n| three | <b>html</b> | aVeryLongWordThatHasNoBreakAnywhereInItAtAll |\n| short |             |                                              |\n\nText below\n"
+main 232-232
+grid 4 rows, 3 columns
+cell 2,0 "three" at 5-5
+selected none
+focus cell
+-- click 1,1
+main 167-167
+cell 1,1 "**bold**" at 2-2
+-- Escape
+cell closed
+selected rows 1-1, columns 1-1
+focus table
+-- ArrowDown on the cells with Shift
+selected rows 1-2, columns 1-1
+-- ArrowDown on the cells with Shift
+selected rows 1-3, columns 1-1
+-- ArrowDown on the cells with Shift
+-- Backspace on the cells
+doc "Text above\n\n| Name  |    Kind     |                                         Note |\n| ----- | :---------: | -------------------------------------------: |\n| one   |     |                                       `code` |\n| three |  | aVeryLongWordThatHasNoBreakAnywhereInItAtAll |\n| short |             |                                              |\n\nText below\n"
+main 165-165
+-- click 0,2
+main 76-76
+cell 0,2 "Note" at 0-0
+selected none
+focus cell
+-- Escape
+cell closed
+selected rows 0-0, columns 2-2
+focus table
+-- ArrowDown on the cells with Shift
+selected rows 0-1, columns 2-2
+-- ArrowDown on the cells with Shift
+selected rows 0-2, columns 2-2
+-- ArrowDown on the cells with Shift
+selected rows 0-3, columns 2-2
+-- Backspace on the cells
+doc "Text above\n\n| Name  | Kind |\n| ----- | :--: |\n| one   |      |\n| three |      |\n| short |      |\n\nText below\n"
+main 26-26
+grid 4 rows, 2 columns
+cell 0,1 "Kind" at 4-4
+selected none
+focus cell

@@ -1,0 +1,337 @@
+# The release build (ARCHITECTURE.md 18.7 to 18.9). Start by hand only.
+# - Windows: the job builds unsigned files for its checks. The Windows files of a
+#   release are signed on the maintainer's computer (ARCHITECTURE.md 18.8).
+# - macOS: an ad-hoc signature. There is no Developer ID and no notarization, so a user
+#   opens the app once with "Open Anyway" in System Settings, Privacy & Security.
+# - Linux: no signature. The release job writes SHA256SUMS.txt.
+# The update signing key never comes to CI. The update files are signed offline, and
+# shell-tauri/scripts/make-latest-json.py writes latest.json from their .sig files.
+# Every action is pinned to a full commit SHA, with its tag as a comment. To
+# update a pin: look up the commit of the new tag (gh api repos/<owner>/<repo>/tags),
+# read the changes between the two tags, then replace the SHA and the comment.
+name: Release build
+
+on:
+  workflow_dispatch:
+    inputs:
+      draft_release:
+        description: "Make a draft GitHub release from the outputs (off: artifacts only)"
+        type: boolean
+        default: false
+      public_release:
+        description: "A release for users: stop when the English or German release notes of this version are missing (off: a test build, only a warning)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+defaults:
+  run:
+    shell: bash
+
+env:
+  CARGO_TERM_COLOR: never
+  TAURI_CLI: "@tauri-apps/cli@2.12.4"
+  # The bundles ship zblock next to the app. scripts/stage-zblock.sh builds it first.
+  # The main config does not name it, because the plain app build has no zblock.
+  ZBLOCK_BIN: '{"bundle":{"externalBin":["binaries/zblock"]}}'
+
+jobs:
+  # No release without the notes files of its version in English and German, and with
+  # one version in every file. It runs first, so a public release stops before a build.
+  notes:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - name: The release-note checker over the format samples
+        run: node --test shell-tauri/scripts/check-release-notes.test.mjs
+      - name: Release notes of this version
+        run: bash shell-tauri/scripts/check-release-notes.sh ${{ inputs.public_release && 'strict' || 'warn' }}
+      - name: One version in every file (tauri.conf, Cargo, package.json)
+        run: python3 shell-tauri/scripts/set-version.py --check
+
+  # No build when THIRD_PARTY_NOTICES.md does not match Cargo.lock or web/package-lock.json.
+  # Fix: python shell-tauri/scripts/rust-notices.py, or add the npm package by hand, then commit.
+  notices:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - name: Rust (no cache, no Node)
+        uses: ./.github/actions/setup
+        with:
+          rust-cache: "false"
+          node: "false"
+      # The prebuilt binary of the release, checked against its SHA-256. To update: take
+      # the new .tar.gz and its digest from the release page (gh api
+      # repos/EmbarkStudios/cargo-about/releases/tags/<version>), then change both lines.
+      - name: cargo-about 0.9.3
+        env:
+          CARGO_ABOUT_FILE: cargo-about-0.9.3-x86_64-unknown-linux-musl
+          CARGO_ABOUT_SHA256: 3ad1e94ea1e63d69d1961f4fb15ccbbe9575d906111f96d2cb4dce6df48f71b4
+        run: |
+          curl -fsSL --retry 3 -o "$RUNNER_TEMP/$CARGO_ABOUT_FILE.tar.gz" "https://github.com/EmbarkStudios/cargo-about/releases/download/0.9.3/$CARGO_ABOUT_FILE.tar.gz"
+          echo "$CARGO_ABOUT_SHA256  $RUNNER_TEMP/$CARGO_ABOUT_FILE.tar.gz" | sha256sum -c -
+          tar -xzf "$RUNNER_TEMP/$CARGO_ABOUT_FILE.tar.gz" -C "$RUNNER_TEMP"
+          install -m 0755 "$RUNNER_TEMP/$CARGO_ABOUT_FILE/cargo-about" "$HOME/.cargo/bin/cargo-about"
+          cargo about --version
+      - name: Third-party notices match Cargo.lock
+        run: |
+          (cd shell-tauri && cargo fetch --locked)
+          python3 shell-tauri/scripts/rust-notices.py --check
+      - name: Third-party notices match web/package-lock.json
+        run: python3 shell-tauri/scripts/npm-notices.py --check
+
+  # No build when a test fails: the editor (Vitest) and the Rust workspace. It runs on
+  # Windows, the system that the tests run on day to day.
+  checks:
+    runs-on: windows-2022
+    timeout-minutes: 45
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - name: Rust and Node
+        uses: ./.github/actions/setup
+      # The app crate embeds web/dist, so the web layer is built before cargo test.
+      - name: Web layer, build and tests
+        working-directory: web
+        run: |
+          npm ci --no-audit --no-fund
+          npm run build
+          npx vitest run
+      # The build jobs take this web/dist, so the web layer is built once, and only
+      # after its tests pass. It is kept as long as the other artifacts, so a build job
+      # can run again on its own while they are kept.
+      - name: Keep web/dist for the build jobs
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: web-dist
+          path: web/dist
+          retention-days: 7
+          if-no-files-found: error
+      - name: Rust tests
+        working-directory: shell-tauri
+        timeout-minutes: 30
+        run: cargo test --locked --workspace
+
+  windows:
+    needs: [notes, notices, checks]
+    runs-on: windows-2022
+    timeout-minutes: 60
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - name: Rust and Node (no npm cache, as the job runs no npm ci)
+        uses: ./.github/actions/setup
+        with:
+          npm-cache: "false"
+      - name: Web layer (built and tested by the checks job)
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          name: web-dist
+          path: web/dist
+      - name: zblock (the command line)
+        run: bash shell-tauri/scripts/stage-zblock.sh release
+      - name: Installer (NSIS, own template with the install options)
+        working-directory: shell-tauri/app
+        run: npx --yes "$TAURI_CLI" build --bundles nsis --config "$ZBLOCK_BIN"
+      - name: Portable zip
+        run: |
+          mkdir -p portable out
+          cp shell-tauri/target/release/zettelblock.exe portable/Zettelblock.exe
+          cp shell-tauri/target/release/zblock.exe portable/zblock.exe
+          cp THIRD_PARTY_NOTICES.md LICENSE.md portable/
+          (cd portable && 7z a -tzip ../out/Zettelblock-x64.zip . > /dev/null)
+      - name: Fixed names
+        run: bash shell-tauri/scripts/release-names.sh windows shell-tauri/target/release/bundle out
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: release-windows
+          path: out
+          retention-days: 7
+
+  macos:
+    needs: [notes, notices, checks]
+    runs-on: macos-15
+    timeout-minutes: 60
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - name: Rust with both Mac targets, and Node (no npm cache, as the job runs no npm ci)
+        uses: ./.github/actions/setup
+        with:
+          rust-targets: aarch64-apple-darwin x86_64-apple-darwin
+          npm-cache: "false"
+      - name: Web layer (built and tested by the checks job)
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          name: web-dist
+          path: web/dist
+      - name: zblock (the command line, both Mac targets in one file)
+        run: bash shell-tauri/scripts/stage-zblock.sh release universal-apple-darwin
+      # No Developer ID: the identity "-" signs the app and zblock ad hoc. Apple silicon runs
+      # only signed code, and an app with no signature at all shows as "damaged". The update
+      # file Zettelblock.app.tar.gz comes from the same signed app. macOS 13 is the oldest
+      # supported version, so Info.plist says so.
+      - name: Universal app and .dmg (ad-hoc signature)
+        working-directory: shell-tauri/app
+        env:
+          MAC_CONFIG: '{"bundle":{"externalBin":["binaries/zblock"],"macOS":{"signingIdentity":"-","minimumSystemVersion":"13.0"}}}'
+          # Finder writes the background, icon positions and window dimensions into .DS_Store.
+          TAURI_BUNDLER_DMG_IGNORE_CI: "true"
+        run: npx --yes "$TAURI_CLI" build --target universal-apple-darwin --bundles app,dmg --config "$MAC_CONFIG"
+      - name: Check the ad-hoc signature
+        run: |
+          app=shell-tauri/target/universal-apple-darwin/release/bundle/macos/Zettelblock.app
+          codesign --verify --deep --strict --verbose=2 "$app"
+          codesign --verify --strict --verbose=2 "$app/Contents/MacOS/zblock"
+          codesign -dv "$app" 2>&1 | tee /dev/stderr | grep -q 'Signature=adhoc'
+          test "$(/usr/libexec/PlistBuddy -c 'Print :LSMinimumSystemVersion' "$app/Contents/Info.plist")" = "13.0"
+          lipo -archs "$app/Contents/MacOS/zettelblock" 2>/dev/null || lipo -archs "$app/Contents/MacOS/Zettelblock"
+      - name: Fixed names
+        run: |
+          mkdir -p out
+          bash shell-tauri/scripts/release-names.sh macos shell-tauri/target/universal-apple-darwin/release/bundle out
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: release-macos
+          path: out
+          retention-days: 7
+
+  # The document types of the app and the Finder layout of the .dmg, checked on the uploaded
+  # release files in a job of its own: the check installs two Python packages, so no
+  # third-party code runs in the job that builds the release files. The packages are wheels
+  # pinned by hash. The release job waits for this check.
+  macos-package:
+    needs: [macos]
+    runs-on: macos-15
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          name: release-macos
+          path: out
+      - name: Check document types and DMG Finder layout
+        run: |
+          venv="$RUNNER_TEMP/zettelblock-macos-package"
+          python3 -m venv "$venv"
+          "$venv/bin/python" -m pip install --require-hashes --only-binary=:all: -r shell-tauri/scripts/macos-package-requirements.txt
+          # The tests of the Finder records skip without these packages, so a failed import stops here.
+          "$venv/bin/python" -c "import ds_store, mac_alias"
+          "$venv/bin/python" shell-tauri/tests/macos_package_test.py
+          mkdir "$RUNNER_TEMP/update"
+          tar -xzf out/Zettelblock-universal.app.tar.gz -C "$RUNNER_TEMP/update"
+          "$venv/bin/python" shell-tauri/scripts/check-macos-package.py --app "$RUNNER_TEMP/update/Zettelblock.app" --dmg out/Zettelblock-universal.dmg
+
+  linux:
+    needs: [notes, notices, checks]
+    runs-on: ubuntu-22.04
+    timeout-minutes: 60
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - name: Build packages for WebKitGTK
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libwebkit2gtk-4.1-dev build-essential libssl-dev libxdo-dev libayatana-appindicator3-dev librsvg2-dev file
+      - name: Rust and Node (no npm cache, as the job runs no npm ci)
+        uses: ./.github/actions/setup
+        with:
+          npm-cache: "false"
+      - name: Web layer (built and tested by the checks job)
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          name: web-dist
+          path: web/dist
+      # The checks job runs on Windows. The core tests here cover the Unix halves of the
+      # core: the socket transport of the control channel, the network guard, the file paths.
+      - name: Core tests on Linux
+        working-directory: shell-tauri
+        run: cargo test --locked -p zettelblock-core
+      - name: zblock (the command line)
+        run: bash shell-tauri/scripts/stage-zblock.sh release
+      # Linux ships as .deb and .rpm.
+      - name: .deb and .rpm
+        working-directory: shell-tauri/app
+        run: npx --yes "$TAURI_CLI" build --bundles deb,rpm --config "$ZBLOCK_BIN"
+      - name: Fixed names
+        run: |
+          mkdir -p out
+          bash shell-tauri/scripts/release-names.sh linux shell-tauri/target/release/bundle out
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: release-linux
+          path: out
+          retention-days: 7
+
+  release:
+    needs: [windows, macos, macos-package, linux]
+    runs-on: ubuntu-22.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      # One strict read of the version for the steps below. set-version.py stops the job
+      # when the files hold different versions or the value is not a version.
+      - name: Version
+        id: version
+        run: |
+          version=$(python3 shell-tauri/scripts/set-version.py --print)
+          test -n "$version"
+          echo "Version $version"
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+      # Only the files of the three build jobs: the run also holds web-dist.
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          pattern: release-*
+          path: out
+          merge-multiple: true
+      # The update key never comes to CI. These files are signed offline, then
+      # make-latest-json.py writes latest.json from the .sig files. This step only checks
+      # that the files are there. The .deb and .rpm are signed only so that latest.json can
+      # name them: their copies show the new version with a download link, and never
+      # install it.
+      - name: Update files for the offline signing
+        working-directory: out
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          version="$VERSION"
+          for f in Zettelblock-Setup-x64.exe Zettelblock-universal.app.tar.gz zettelblock_amd64.deb zettelblock-x86_64.rpm; do
+            test -f "$f" || { echo "missing update file $f" >&2; exit 1; }
+            echo "To sign offline: npx tauri signer sign --app-version $version $f"
+          done
+          echo "Then: python shell-tauri/scripts/make-latest-json.py --version $version --dir <folder with the files and .sig files>"
+      - name: Checksums
+        working-directory: out
+        run: sha256sum * > SHA256SUMS.txt && cat SHA256SUMS.txt
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: release-all
+          path: out
+          retention-days: 7
+      - name: Draft release (only when asked)
+        if: ${{ inputs.draft_release }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          gh release create "v${VERSION}-draft-${GITHUB_RUN_NUMBER}" out/* --draft --title "Zettelblock ${VERSION} (draft)" --notes "Draft build from run ${GITHUB_RUN_ID}. The update files in it are not signed. Not for users." -R "$GITHUB_REPOSITORY"

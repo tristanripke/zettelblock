@@ -1,0 +1,1084 @@
+/* The settings popup (ARCHITECTURE.md 19.5). Colors come from the theme
+   variables of themes.css, so the popup matches the editor in light and dark. */
+
+.zb-settings-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: var(--zb-layer-popup);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  /* A calm margin to the window edges. A small window gives the popup almost all of its room. */
+  padding: 32px;
+  background: rgba(0, 0, 0, 0.32);
+  animation: zb-settings-fade var(--zb-duration-s) ease-out;
+}
+.zb-settings-backdrop[hidden] {
+  display: none;
+}
+[data-theme='dark'] .zb-settings-backdrop {
+  background: rgba(0, 0, 0, 0.55);
+}
+
+.zb-settings-dialog {
+  display: flex;
+  flex-direction: column;
+  /* The narrow layout below follows the popup width, not the window width. */
+  container-type: inline-size;
+  /* The popup grows and shrinks with the window: about 80 % of it,
+     at least 640 x 480 where the window has the room, at most 1100 x 800 so lines stay short. */
+  width: min(max(80vw, 640px), 1100px, 100%);
+  height: min(max(80vh, 480px), 800px, 100%);
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-ui);
+  font-size: 13.5px;
+  line-height: 1.45;
+  box-shadow:
+    0 18px 48px rgba(0, 0, 0, 0.22),
+    0 2px 8px rgba(0, 0, 0, 0.1);
+  animation: zb-settings-rise var(--zb-duration-m) ease-out;
+}
+@keyframes zb-settings-fade {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes zb-settings-rise {
+  from {
+    opacity: 0;
+    transform: translateY(6px) scale(0.985);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .zb-settings-backdrop,
+  .zb-settings-dialog {
+    animation: none;
+  }
+}
+
+.zb-settings-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex: none;
+  height: 56px;
+  padding: 0 14px 0 24px;
+  border-bottom: 1px solid var(--border);
+}
+.zb-settings-title {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+}
+.zb-settings-close {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--text-muted);
+  cursor: pointer;
+}
+.zb-settings-close svg {
+  width: 14px;
+  height: 14px;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  fill: none;
+}
+.zb-settings-close:hover {
+  background: var(--bg-hover);
+  color: var(--text);
+}
+
+.zb-settings-body {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+}
+
+/* The side column (about 180 px): the Settings search above the navigation. */
+.zb-settings-side {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  flex: none;
+  width: 180px;
+  padding: 16px 12px;
+  border-right: 1px solid var(--border);
+  background: var(--bg-secondary);
+  overflow-y: auto;
+}
+/* Two classes: the rule of .zb-settings-search further down (flex: 1 in a row) must not apply here. */
+.zb-settings-side .zb-settings-side-search {
+  flex: none;
+  max-width: none;
+  margin: 0;
+}
+.zb-settings-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+/* The search results (19.5): each section with matches under its name. */
+.zb-settings-result + .zb-settings-result {
+  margin-top: 36px;
+}
+.zb-settings-result-title {
+  margin: 0 0 12px;
+}
+.zb-settings-result-link {
+  padding: 2px 6px;
+  margin-left: -6px;
+  border: none;
+  border-radius: 5px;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.zb-settings-result-link:hover {
+  background: var(--bg-hover);
+  color: var(--accent);
+}
+.zb-settings-result .zb-settings-group + .zb-settings-group {
+  margin-top: 20px;
+}
+.zb-settings-result [hidden] {
+  display: none !important;
+}
+.zb-settings-mark {
+  border-radius: 3px;
+  background: var(--highlight-bg, var(--accent-soft));
+  color: inherit;
+}
+.zb-settings-search-none {
+  padding: 8px 0;
+}
+/* A row that the search opened: a short highlight. */
+.zb-settings-flash-row {
+  border-radius: 6px;
+  background: var(--accent-soft);
+  box-shadow: 0 0 0 6px var(--accent-soft);
+  transition: background var(--zb-duration-highlight), box-shadow var(--zb-duration-highlight);
+}
+@media (prefers-reduced-motion: reduce) {
+  .zb-settings-flash-row {
+    transition: none;
+  }
+}
+.zb-settings-nav-item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: 36px;
+  padding: 0 14px;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--text-muted);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.zb-settings-nav-item:hover {
+  background: var(--bg-hover);
+  color: var(--text);
+}
+.zb-settings-nav-item[aria-current='page'] {
+  background: var(--accent-soft);
+  color: var(--text);
+  font-weight: 600;
+}
+.zb-settings-nav-item[aria-current='page']::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 10px;
+  bottom: 10px;
+  width: 3px;
+  border-radius: 2px;
+  background: var(--accent);
+}
+.zb-settings-dot {
+  width: 7px;
+  height: 7px;
+  margin-left: auto;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+/* Content: room around the sections, 40 px between groups, 16 px above and below each row. */
+.zb-settings-content {
+  flex: 1;
+  min-width: 0;
+  padding: 28px 40px 40px;
+  overflow-y: auto;
+  outline: none;
+}
+.zb-settings-section-title {
+  margin: 0 0 26px;
+  font-size: 19px;
+  font-weight: 600;
+}
+.zb-settings-group + .zb-settings-group {
+  margin-top: 40px;
+}
+.zb-settings-group-title {
+  margin: 0 0 10px;
+  color: var(--text-muted);
+  font-size: var(--zb-font-ui-xs);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+/* The only group of a section: no title on screen, but screen readers still read it. */
+.zb-settings-group.is-only > .zb-settings-group-title {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.zb-settings-group-help {
+  margin-bottom: 14px;
+}
+/* A help line under a table (Settings, Files: "Change the view of one tab ...") has a larger gap
+   above it. */
+.zb-settings-table + .zb-settings-group-help {
+  margin-top: 14px;
+}
+/* The Advanced area of Appearance (19.5): closed by default. */
+.zb-settings-advanced {
+  margin-top: 28px;
+  border-top: 1px solid var(--border);
+}
+.zb-settings-advanced-summary {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 0 4px;
+  color: var(--text);
+  font-weight: 600;
+  cursor: pointer;
+  list-style: none;
+  user-select: none;
+}
+.zb-settings-advanced-summary::-webkit-details-marker {
+  display: none;
+}
+.zb-settings-advanced-summary::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-right: 1.5px solid var(--text-muted);
+  border-bottom: 1.5px solid var(--text-muted);
+  transform: rotate(-45deg);
+  transition: transform var(--zb-duration-s) ease-out;
+}
+.zb-settings-advanced[open] > .zb-settings-advanced-summary::before {
+  transform: rotate(45deg);
+}
+.zb-keynav .zb-settings-advanced-summary:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+.zb-settings-advanced > .zb-settings-group:first-of-type {
+  margin-top: 16px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .zb-settings-advanced-summary::before {
+    transition: none;
+  }
+}
+/* A color row inside a settings row: no label column, the row label names it. */
+.zb-settings-color-row.zb-settings-color-row-bare {
+  grid-template-columns: auto 1fr;
+  padding: 0;
+}
+
+.zb-settings-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px 32px;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--border);
+}
+.zb-settings-group > .zb-settings-row:last-child,
+.zb-settings-row-errors {
+  border-bottom: none;
+}
+.zb-settings-row-errors {
+  padding: 0;
+}
+.zb-settings-row-wide {
+  grid-template-columns: 1fr;
+}
+.zb-settings-row-text {
+  min-width: 0;
+}
+.zb-settings-label {
+  font-weight: 500;
+}
+.zb-settings-help {
+  color: var(--text-muted);
+  font-size: var(--zb-font-ui-m);
+  line-height: 1.5;
+}
+.zb-settings-label + .zb-settings-help {
+  margin-top: 3px;
+}
+.zb-settings-muted {
+  color: var(--text-muted);
+}
+.zb-settings-row-control {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  min-width: 0;
+}
+.zb-settings-row-wide .zb-settings-row-control {
+  display: block;
+  margin-top: 4px;
+}
+.zb-settings-error {
+  grid-column: 1 / -1;
+  color: var(--spell);
+  font-size: var(--zb-font-ui-m);
+}
+.zb-settings-ok {
+  color: var(--accent);
+}
+.zb-settings-value {
+  min-width: 52px;
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+}
+.zb-settings-stack {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+}
+.zb-settings-stack-inline {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
+}
+
+/* Controls. */
+.zb-settings-button {
+  height: 30px;
+  padding: 0 12px;
+  border: 1px solid var(--border-strong);
+  border-radius: 6px;
+  background: var(--bg);
+  color: var(--text);
+  font: inherit;
+  cursor: pointer;
+}
+.zb-settings-button:hover:not(:disabled) {
+  background: var(--bg-hover);
+}
+.zb-settings-button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+.zb-settings-button.primary {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--on-accent);
+}
+.zb-settings-button.primary:hover {
+  filter: brightness(1.06);
+  background: var(--accent);
+}
+.zb-settings-link {
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--link, var(--accent));
+  font: inherit;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+}
+.zb-settings-icon-button {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--text-muted);
+  cursor: pointer;
+}
+.zb-settings-icon-button svg {
+  width: 10px;
+  height: 10px;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+}
+.zb-settings-icon-button:hover {
+  background: var(--bg-hover);
+  color: var(--text);
+}
+
+.zb-settings-seg {
+  display: inline-flex;
+  padding: 2px;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  background: var(--bg-secondary);
+}
+.zb-settings-seg button {
+  height: 28px;
+  padding: 0 14px;
+  border: none;
+  border-radius: 5px;
+  background: transparent;
+  color: var(--text-muted);
+  font: inherit;
+  cursor: pointer;
+}
+.zb-settings-seg button[aria-checked='true'] {
+  background: var(--bg);
+  color: var(--text);
+  font-weight: 500;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.12);
+}
+
+.zb-settings-switch {
+  position: relative;
+  flex: none;
+  width: 38px;
+  height: 22px;
+  padding: 0;
+  border: 1px solid var(--border-strong);
+  border-radius: 11px;
+  background: var(--bg-secondary);
+  cursor: pointer;
+  transition: background var(--zb-duration-s);
+}
+.zb-settings-switch-knob {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--text-muted);
+  transition: transform var(--zb-duration-s);
+}
+.zb-settings-switch[aria-checked='true'] {
+  border-color: var(--accent);
+  background: var(--accent);
+}
+.zb-settings-switch[aria-checked='true'] .zb-settings-switch-knob {
+  background: var(--on-accent);
+  transform: translateX(16px);
+}
+
+.zb-settings-range {
+  width: 180px;
+  accent-color: var(--accent);
+}
+.zb-settings-range:disabled {
+  opacity: 0.4;
+}
+
+/* Focus ring for all controls. */
+/* The ring of keyboard navigation (ui/keynav.ts). A text field shows its ring at once: the place where typing goes. */
+.zb-keynav .zb-settings-dialog :is(button, input, [tabindex]):focus-visible,
+.zb-settings-dialog input:is([type='text'], [type='search'], [type='number'], :not([type])):focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Theme tiles (larger than in the old flyout). */
+.zb-settings-tiles {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+.zb-settings-tile {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 6px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text-muted);
+  font: inherit;
+  cursor: pointer;
+}
+.zb-settings-tile:hover {
+  background: var(--bg-hover);
+}
+.zb-settings-tile[aria-checked='true'] {
+  border-color: var(--accent);
+  color: var(--text);
+  font-weight: 500;
+}
+.zb-settings-tile-card {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: 100%;
+  height: 90px;
+  padding: 12px;
+  border: 1px solid;
+  border-radius: 6px;
+}
+.zb-settings-tile-line {
+  width: 100%;
+  height: 4px;
+  border-radius: 2px;
+}
+.zb-settings-tile-line.accent {
+  width: 40%;
+  height: 5px;
+}
+.zb-settings-tile-line.short {
+  width: 60%;
+}
+.zb-settings-tile-label {
+  text-align: center;
+}
+
+/* Element colors. */
+.zb-settings-color-row {
+  display: grid;
+  grid-template-columns: 96px auto 1fr;
+  align-items: center;
+  gap: 12px;
+  padding: 6px 0;
+}
+.zb-settings-chip {
+  height: 26px;
+  padding: 0 10px;
+  border: 1px solid var(--border-strong);
+  border-radius: 13px;
+  background: transparent;
+  color: var(--text-muted);
+  font: inherit;
+  font-size: var(--zb-font-ui-m);
+  cursor: pointer;
+}
+.zb-settings-chip[aria-checked='true'] {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--text);
+}
+.zb-settings-swatches {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 6px;
+}
+.zb-settings-swatch {
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  border: 2px solid transparent;
+  border-radius: 50%;
+  background: var(--swatch);
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.12);
+  cursor: pointer;
+}
+.zb-settings-swatch[aria-checked='true'] {
+  border-color: var(--bg);
+  box-shadow: 0 0 0 2px var(--swatch);
+}
+
+/* Spell check. */
+.zb-settings-checklist {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2px 24px;
+  margin: 0 -8px;
+}
+.zb-settings-check,
+.zb-settings-radio {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  cursor: pointer;
+}
+.zb-settings-checklist .zb-settings-check {
+  min-height: 34px;
+  padding: 0 8px;
+  border-radius: 6px;
+}
+.zb-settings-checklist .zb-settings-check:hover {
+  background: var(--bg-hover);
+}
+.zb-settings-check input,
+.zb-settings-radio input {
+  accent-color: var(--accent);
+}
+.zb-settings-tag {
+  color: var(--text-muted);
+  font-size: var(--zb-font-ui-s);
+}
+.zb-settings-words {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.zb-settings-words li {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 2px 2px 2px 10px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--bg-secondary);
+}
+
+/* Files. */
+.zb-settings-folder {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: 24px;
+  min-width: 0;
+}
+.zb-settings-path {
+  max-width: 300px;
+  overflow: hidden;
+  color: var(--text-muted);
+  font-size: var(--zb-font-ui-m);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.zb-settings-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.zb-settings-table th,
+.zb-settings-table td {
+  padding: 7px 8px;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+}
+.zb-settings-table th {
+  color: var(--text-muted);
+  font-size: var(--zb-font-ui-s);
+  font-weight: 500;
+}
+/* Agents (8.1): blocks to copy. Long lines wrap, with no sideways scroll bar. */
+.zb-settings-copy-block {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  margin-top: 8px;
+}
+.zb-settings-snippet {
+  box-sizing: border-box;
+  width: 100%;
+  max-height: 180px;
+  margin: 0;
+  padding: 10px 12px;
+  overflow-y: auto;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--code-bg);
+  font-family: var(--font-mono);
+  font-size: var(--zb-font-ui-s);
+  line-height: 1.5;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.zb-settings-copy-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 8px;
+}
+/* A copy button with its own "Copied." (two pairs share one row in Agents, Other agents). */
+.zb-settings-copy-pair {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.zb-settings-copy-block .zb-settings-copy-row {
+  margin-top: 0;
+}
+.zb-settings-copied {
+  font-size: var(--zb-font-ui-m);
+}
+.zb-settings-row-agent .zb-settings-help {
+  overflow-wrap: anywhere;
+}
+.zb-settings-fold {
+  margin-top: 26px;
+}
+.zb-settings-fold > summary {
+  color: var(--text-muted);
+  font-size: var(--zb-font-ui-xs);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+.zb-settings-fold[open] > summary {
+  margin-bottom: 6px;
+}
+
+/* Keyboard. */
+.zb-settings-keylist {
+  display: flex;
+  flex-direction: column;
+}
+.zb-settings-key-row {
+  display: grid;
+  /* The label keeps at least 9em, so long labels and German texts wrap
+     instead of shrinking under the keys. */
+  grid-template-columns: minmax(9em, 1fr) auto auto;
+  align-items: center;
+  gap: 4px 16px;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--border);
+}
+.zb-settings-key-row.recording {
+  background: var(--accent-soft);
+  margin: 0 -8px;
+  padding: 8px;
+  border-radius: 6px;
+}
+.zb-settings-key-buttons {
+  display: flex;
+  gap: 6px;
+}
+.zb-settings-keys {
+  display: inline-flex;
+  gap: 4px;
+}
+.zb-settings-keys kbd {
+  min-width: 22px;
+  padding: 2px 6px;
+  border: 1px solid var(--border-strong);
+  border-bottom-width: 2px;
+  border-radius: 5px;
+  background: var(--bg-secondary);
+  font-family: inherit;
+  font-size: var(--zb-font-ui-s);
+  text-align: center;
+}
+.zb-settings-key-label {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.zb-settings-key-current.is-recording {
+  opacity: 0.45;
+}
+/* The hint of the recorder has its own line under the row, across all columns. */
+.zb-settings-recording {
+  grid-column: 1 / -1;
+  color: var(--text);
+  font-size: var(--zb-font-ui-m);
+}
+.zb-settings-conflict {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  grid-column: 1 / -1;
+  font-size: var(--zb-font-ui-m);
+}
+.zb-settings-key-row .zb-settings-error {
+  grid-column: 1 / -1;
+}
+.zb-settings-actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 14px;
+}
+/* Actions above a list (Settings, Shortcuts: the search field on the left, Reset all on the right). */
+.zb-settings-actions.zb-settings-actions-top {
+  align-items: center;
+  gap: 10px;
+  margin-top: 0;
+  margin-bottom: 10px;
+}
+
+/* A search field with a clear button (Settings, Shortcuts). */
+.zb-settings-search {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  max-width: 340px;
+  margin-right: auto;
+}
+.zb-settings-search-input {
+  box-sizing: border-box;
+  width: 100%;
+  height: 30px;
+  /* The magnifier sits in the first 29 px. */
+  padding: 0 30px 0 29px;
+  border: 1px solid var(--border-strong);
+  border-radius: 6px;
+  background: var(--bg);
+  color: var(--text);
+  font: inherit;
+  font-size: var(--zb-font-ui-l);
+}
+.zb-settings-search-input::placeholder {
+  color: var(--text-muted);
+}
+.zb-settings-search-input:focus {
+  border-color: var(--accent);
+  outline: none;
+}
+/* The magnifier at the start of the field: muted, and it lets clicks through to the field. */
+.zb-settings-search-icon {
+  position: absolute;
+  top: 50%;
+  left: 9px;
+  width: 14px;
+  height: 14px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  color: var(--text-muted);
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+.zb-settings-search-clear {
+  position: absolute;
+  top: 50%;
+  right: 4px;
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  border: none;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--text-muted);
+  transform: translateY(-50%);
+}
+.zb-settings-search-clear[hidden] {
+  display: none;
+}
+.zb-settings-search-clear:hover {
+  background: var(--bg-hover);
+  color: var(--text);
+}
+.zb-settings-search-clear svg {
+  width: 12px;
+  height: 12px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+}
+.zb-settings-search-empty {
+  padding: 12px 0;
+}
+.zb-settings-key-row[hidden] {
+  display: none;
+}
+/* Text only for screen readers. */
+.zb-settings-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* About and updates. */
+.zb-settings-update {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  margin-top: 10px;
+  padding: 14px 16px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg-secondary);
+}
+.zb-settings-update-title {
+  font-weight: 600;
+}
+.zb-settings-notes {
+  align-self: stretch;
+  max-height: 160px;
+  overflow-y: auto;
+  color: var(--text-muted);
+  font-size: var(--zb-font-ui-m);
+}
+.zb-settings-progress {
+  width: 100%;
+  height: 4px;
+  overflow: hidden;
+  border-radius: 2px;
+  background: var(--border);
+}
+.zb-settings-progress span {
+  display: block;
+  height: 100%;
+  background: var(--accent);
+  transition: width var(--zb-duration-xl);
+}
+.zb-settings-notices {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  height: calc(100% - 44px);
+}
+.zb-settings-notices-text {
+  flex: 1;
+  width: 100%;
+  margin: 0;
+  padding: 14px 16px;
+  overflow: auto;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg-secondary);
+  font-size: var(--zb-font-ui-m);
+}
+/* A long text (sections.ts skipOffscreenLayout): only the blocks near the view are laid out. Each block has an
+   estimated height until it was on screen once. */
+.zb-settings-lazy-block {
+  content-visibility: auto;
+}
+
+/* The markdown view (ui/md.ts): release notes and licenses, read-only. */
+.md > :first-child {
+  margin-top: 0;
+}
+.md > :last-child {
+  margin-bottom: 0;
+}
+.md p,
+.md ul,
+.md ol,
+.md blockquote,
+.md pre,
+.md .md-table {
+  margin: 0 0 8px;
+}
+.md ul,
+.md ol {
+  padding-left: 20px;
+}
+.md li > p {
+  margin: 0 0 2px;
+}
+.md .md-h {
+  margin: 14px 0 6px;
+  color: var(--text);
+  font-size: 1.08em;
+  font-weight: 600;
+  line-height: 1.3;
+}
+.md .md-h1 {
+  font-size: 1.2em;
+}
+.md code {
+  padding: 1px 4px;
+  border-radius: 4px;
+  background: var(--bg-hover);
+  font-family: var(--font-mono);
+  font-size: 0.92em;
+}
+.md pre {
+  padding: 10px 12px;
+  overflow-x: auto;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--bg);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.md pre code {
+  padding: 0;
+  background: none;
+  font-size: var(--zb-font-ui-xs);
+  line-height: 1.5;
+}
+.md blockquote {
+  padding-left: 10px;
+  border-left: 3px solid var(--border-strong);
+}
+.md hr {
+  margin: 12px 0;
+  border: none;
+  border-top: 1px solid var(--border);
+}
+.md .md-link {
+  color: var(--link, var(--accent));
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+}
+.md .md-table {
+  overflow-x: auto;
+}
+.md table {
+  border-collapse: collapse;
+}
+.md th,
+.md td {
+  padding: 4px 8px;
+  border: 1px solid var(--border);
+  text-align: left;
+}
+.md .md-task input {
+  margin: 0 4px 0 0;
+  vertical-align: -1px;
+}
+
+/* A small window: the navigation gets narrower. */
+/* A small window: a slim margin, so the popup keeps the minimum size it needs. */
+@media (max-width: 720px), (max-height: 560px) {
+  .zb-settings-backdrop {
+    padding: 12px;
+  }
+}
+/* A narrow popup (a small window or a high zoom): a slimmer navigation, so the rows keep their buttons. */
+@container (max-width: 760px) {
+  .zb-settings-side {
+    width: 132px;
+  }
+  .zb-settings-content {
+    padding: 18px 18px 22px;
+  }
+  .zb-settings-tiles {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

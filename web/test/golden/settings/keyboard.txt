@@ -1,0 +1,1454 @@
+## Windows
+<div class="zb-settings-group is-only" role="group" aria-label="settings.sections.shortcuts">
+  <h4 class="zb-settings-group-title">
+    "settings.sections.shortcuts"
+  <div class="zb-settings-actions zb-settings-actions-top">
+    <div class="zb-settings-search" role="search">
+      <svg viewBox="0 0 24 24" class="zb-settings-search-icon" aria-hidden="true">
+        <circle cx="11" cy="11" r="8">
+        <path d="m21 21-4.3-4.3">
+      <input type="text" class="zb-settings-search-input" data-fk="keys-filter" placeholder="settings.sections.search_shortcuts" aria-label="settings.sections.search_shortcuts_by_name_or" aria-controls="zb-settings-keylist" autocomplete="off" spellcheck="false" .value="" .checked=false>
+      <button type="button" class="zb-settings-search-clear" data-fk="keys-filter-clear" aria-label="settings.sections.clear_the_search" title="settings.sections.clear_esc" hidden>
+        <svg viewBox="0 0 16 16" aria-hidden="true">
+          <path d="M4 4l8 8M12 4l-8 8">
+    <button type="button" class="zb-settings-button" data-fk="keys-reset-all">
+      "settings.sections.reset_all"
+  <div class="zb-settings-row zb-settings-row-errors" data-row="keys">
+    <div class="zb-settings-row-text">
+      <div class="zb-settings-label" id="zb-settings-l-keys">
+    <div class="zb-settings-row-control">
+  <div class="zb-settings-help zb-settings-group-help">
+    "settings.sections.x_go_to_the_tabs {\"digits\":\"settings.sections.tab_digits {\\\"first\\\":\\\"keys.ctrl+1\\\",\\\"last\\\":\\\"keys.ctrl+9\\\"}\"}"
+  <div class="zb-settings-search-count zb-settings-sr-only" role="status" aria-live="polite">
+  <div class="zb-settings-keylist" id="zb-settings-keylist">
+    <div class="zb-settings-key-row" data-row="key:newTab" data-label="settings.model.new_tab" data-chord="ctrl+n">
+      <span class="zb-settings-key-label">
+        "settings.model.new_tab"
+      <span class="zb-settings-key-current">
+        <span class="zb-settings-keys">
+          <kbd>
+            "keys.ctrl"
+          <kbd>
+            "N"
+      <span class="zb-settings-key-buttons">
+        <button type="button" class="zb-settings-button" data-fk="key:newTab:change" aria-label="settings.sections.change_the_shortcut_for_x {\"label\":\"settings.model.new_tab\"}">
+          "settings.sections.change"
+        <button type="button" class="zb-settings-button" disabled data-fk="key:newTab:reset" aria-label="settings.sections.reset_the_shortcut_for_x {\"label\":\"settings.model.new_tab\"}">
+          "settings.sections.reset"
+    <div class="zb-settings-key-row" data-row="key:openFiles" data-label="settings.model.open_files" data-chord="ctrl+o">
+      <span class="zb-settings-key-label">
+        "settings.model.open_files"
+      <span class="zb-settings-key-current">
+        <span class="zb-settings-keys">
+          <kbd>
+            "keys.ctrl"
+          <kbd>
+            "O"
+      <span class="zb-settings-key-buttons">
+        <button type="button" class="zb-settings-button" data-fk="key:openFiles:change" aria-label="settings.sections.change_the_shortcut_for_x {\"label\":\"settings.model.open_files\"}">
+          "settings.sections.change"
+        <button type="button" class="zb-settings-button" disabled data-fk="key:openFiles:reset" aria-label="settings.sections.reset_the_shortcut_for_x {\"label\":\"settings.model.open_files\"}">
+          "settings.sections.reset"
+    <div class="zb-settings-key-row" data-row="key:save" data-label="settings.model.save" data-chord="ctrl+s">
+      <span class="zb-settings-key-label">
+        "settings.model.save"
+      <span class="zb-settings-key-current">
+        <span class="zb-settings-keys">
+          <kbd>
+            "keys.ctrl"
+          <kbd>
+            "S"
+      <span class="zb-settings-key-buttons">
+        <button type="button" class="zb-settings-button" data-fk="key:save:change" aria-label="settings.sections.change_the_shortcut_for_x {\"label\":\"settings.model.save\"}">
+          "settings.sections.change"
+        <button type="button" class="zb-settings-button" disabled data-fk="key:save:reset" aria-label="settings.sections.reset_the_shortcut_for_x {\"label\":\"settings.model.save\"}">
+          "settings.sections.reset"
+    <div class="zb-settings-key-row" data-row="key:saveAs" data-label="settings.model.save_as" data-chord="ctrl+shift+s">
+      <span class="zb-settings-key-label">
+        "settings.model.save_as"
+      <span class="zb-settings-key-current">
+        <span class="zb-settings-keys">
+          <kbd>
+            "keys.ctrl"
+          <kbd>
+            "keys.shift"
+          <kbd>
+            "S"
+      <span class="zb-settings-key-buttons">
+        <button type="button" class="zb-settings-button" data-fk="key:saveAs:change" aria-label="settings.sections.change_the_shortcut_for_x {\"label\":\"settings.model.save_as\"}">
+          "settings.sections.change"
+        <button type="button" class="zb-settings-button" disabled data-fk="key:saveAs:reset" aria-label="settings.sections.reset_the_shortcut_for_x {\"label\":\"settings.model.save_as\"}">
+          "settings.sections.reset"
+    <div class="zb-settings-key-row" data-row="key:closeTab" data-label="settings.model.close_tab" data-chord="ctrl+w">
+      <span class="zb-settings-key-label">
+        "settings.model.close_tab"
+      <span class="zb-settings-key-current">
+        <span class="zb-settings-keys">
+          <kbd>
+            "keys.ctrl"
+          <kbd>
+            "W"
+      <span class="zb-settings-key-buttons">
+        <button type="button" class="zb-settings-button" data-fk="key:closeTab:change" aria-label="settings.sections.change_the_shortcut_for_x {\"label\":\"settings.model.close_tab\"}">
+          "settings.sections.change"
+        <button type="button" class="zb-settings-button" disabled data-fk="key:closeTab:reset" aria-label="settings.sections.reset_the_shortcut_for_x {\"label\":\"settings.model.close_tab\"}">
+          "settings.sections.reset"
+    <div class="zb-settings-key-row" data-row="key:reopenClosedTab" data-label="settings.model.reopen_closed_tab" data-chord="ctrl+shift+t">
+      <span class="zb-settings-key-label">
+        "settings.model.reopen_closed_tab"
+      <span class="zb-settings-key-current">
+        <span class="zb-settings-keys">
+          <kbd>
+            "keys.ctrl"
+          <kbd>
+            "keys.shift"
+          <kbd>
+            "T"
+      <span class="zb-settings-key-buttons">
+        <button type="button" class="zb-settings-button" data-fk="key:reopenClosedTab:change" aria-label="settings.sections.change_the_shortcut_for_x {\"label\":\"settings.model.reopen_closed_tab\"}">
+          "settings.sections.change"
+        <button type="button" class="zb-settings-button" disabled data-fk="key:reopenClosedTab:reset" aria-label="settings.sections.reset_the_shortcut_for_x {\"label\":\"settings.model.reopen_closed_tab\"}">
+          "settings.sections.reset"
+    <div class="zb-settings-key-row" data-row="key:nextTab" data-label="settings.model.next_tab" data-chord="ctrl+tab">
+      <span class="zb-settings-key-label">
+        "settings.model.next_tab"
+      <span class="zb-settings-key-current">
+        <span class="zb-settings-keys">
+          <kbd>
+            "keys.ctrl"
+          <kbd>
+            "settings.model.tab"
+      <span class="zb-settings-key-buttons">
+        <button type="button" class="zb-settings-button" data-fk="key:nextTab:change" aria-label="settings.sections.change_the_shortcut_for_x {\"label\":\"settings.model.next_tab\"}">
+          "settings.sections.change"
+        <button type="button" class="zb-settings-button" disabled data-fk="key:nextTab:reset" aria-label="settings.sections.reset_the_shortcut_for_x {\"label\":\"settings.model.next_tab\"}">
+          "settings.sections.reset"
+    <div class="zb-settings-key-row" data-row="key:previousTab" data-label="settings.model.previous_tab" data-chord="ctrl+shift+tab">
+      <span class="zb-settings-key-label">
+        "settings.model.previous_tab"
+      <span class="zb-settings-key-current">
+        <span class="zb-settings-keys">
+          <kbd>
+            "keys.ctrl"
+          <kbd>
+            "keys.shift"
+          <kbd>
+            "settings.model.tab"
+      <span class="zb-settings-key-buttons">
+        <button type="button" class="zb-settings-button" data-fk="key:previousTab:change" aria-label="settings.sections.change_the_shortcut_for_x {\"label\":\"settings.model.previous_tab\"}">
+          "settings.sections.change"
+        <button type="button" class="zb-settings-button" disabled data-fk="key:previousTab:reset" aria-label="settings.sections.reset_the_shortcut_for_x {\"label\":\"settings.model.previous_tab\"}">
+          "settings.sections.reset"
+    <div class="zb-settings-key-row" data-row="key:settings" data-label="settings.model.settings" data-chord="ctrl+comma">
+      <span class="zb-settings-key-label">
+        "settings.model.settings"
+      <span class="zb-settings-key-current">
+        <span class="zb-settings-keys">
+          <kbd>
+            "keys.ctrl"
+          <kbd>
+            ","
+      <span class="zb-settings-key-buttons">
+        <button type="button" class="zb-settings-button" data-fk="key:settings:change" aria-label="settings.sections.change_the_shortcut_for_x {\"label\":\"settings.model.settings\"}">
+          "settings.sections.change"
+        <button type="button" class="zb-settings-button" disabled data-fk="key:settings:reset" aria-label="settings.sections.reset_the_shortcut_for_x {\"label\":\"settings.model.settings\"}">
+          "settings.sections.reset"
+    <div class="zb-settings-key-row" data-row="key:zoomIn" data-label="settings.model.zoom_in" data-chord="ctrl+plus">
+      <span class="zb-settings-key-label">
+        "settings.model.zoom_in"
+      <span class="zb-settings-key-current">
+        <span class="zb-settings-keys">
+          <kbd>
+            "keys.ctrl"
+          <kbd>
+            "+"
+      <span class="zb-settings-key-buttons">
+        <button type="button" class="zb-settings-button" data-fk="key:zoomIn:change" aria-label="settings.sections.change_the_shortcut_for_x {\"label\":\"settings.model.zoom_in\"}">
+          "settings.sections.change"
+        <button type="button" class="zb-settings-button" disabled data-fk="key:zoomIn:reset" aria-label="settings.sections.reset_the_shortcut_for_x {\"label\":\"settings.model.zoom_in\"}">
+          "settings.sections.reset"
+    <div class="zb-settings-key-row" data-row="key:zoomOut" data-label="settings.model.zoom_out" data-chord="ctrl+minus">
+      <span class="zb-settings-key-label">
+        "settings.model.zoom_out"
+      <span class="zb-settings-key-current">
+        <span class="zb-settings-keys">
+          <kbd>
+            "keys.ctrl"
+          <kbd>
+            "-"
+      <span class="zb-settings-key-buttons">
+        <button type="button" class="zb-settings-button" data-fk="key:zoomOut:change" aria-label="settings.sections.change_the_shortcut_for_x {\"label\":\"settings.model.zoom_out\"}">
+          "settings.sections.change"
+        <button type="button" class="zb-settings-button" disabled data-fk="key:zoomOut:reset" aria-label="settings.sections.reset_the_shortcut_for_x {\"label\":\"settings.model.zoom_out\"}">
+          "settings.sections.reset"
+    <div class="zb-settings-key-row" data-row="key:zoomReset" data-label="settings.model.reset_zoom" data-chord="ctrl+0">
+      <span class="zb-settings-key-label">
+        "settings.model.reset_zoom"
+      <span class="zb-settings-key-current">
+        <span class="zb-settings-keys">
+          <kbd>
+            "keys.ctrl"
+          <kbd>
+            "0"
+      <span class="zb-settings-key-buttons">
+        <button type="button" class="zb-settings-button" data-fk="key:zoomReset:change" aria-label="settings.sections.change_the_shortcut_for_x {\"label\":\"settings.model.reset_zoom\"}">
+          "settings.sections.change"
+        <button type="button" class="zb-settings-button" disabled data-fk="key:zoomReset:reset" aria-label="settings.sections.reset_the_shortcut_for_x {\"label\":\"settings.model.reset_zoom\"}">
+          "settings.sections.reset"
+    <div class="zb-settings-key-row" data-row="key:find" data-label="settings.model.find" data-chord="ctrl+shift+f">
+      <span class="zb-settings-key-label">
+        "settings.model.find"
+      <span class="zb-settings-key-current">
+        <span class="zb-settings-keys">
+          <kbd>
+            "keys.ctrl"
+          <kbd>
+            "keys.shift"
+          <kbd>
+            "F"
+      <span class="zb-settings-key-buttons">
+        <button type="button" class="zb-settings-button" data-fk="key:find:change" aria-label="settings.sections.change_the_shortcut_for_x {\"label\":\"settings.model.find\"}">
+          "settings.sections.change"
+        <button type="button" class="zb-settings-button" data-fk="key:find:reset" aria-label="settings.sections.reset_the_shortcut_for_x {\"label\":\"settings.model.find\"}">
+          "settings.sections.reset"
+    <div class="zb-settings-key-row" data-row="key:findReplace" data-label="settings.model.find_and_replace" data-chord="ctrl+h">
+      <span class="zb-settings-key-label">
+        "settings.model.find_and_replace"
+      <span class="zb-settings-key-current">
+        <span class="zb-settings-keys">
+          <kbd>
+            "keys.ctrl"
+          <kbd>
+            "H"
+      <span class="zb-settings-key-buttons">
+        <button type="button" class="zb-settings-button" data-fk="key:findReplace:change" aria-label="settings.sections.change_the_shortcut_for_x {\"label\":\"settings.model.find_and_replace\"}">
+          "settings.sections.change"
+        <button type="button" class="zb-settings-button" disabled data-fk="key:findReplace:reset" aria-label="settings.sections.reset_the_shortcut_for_x {\"label\":\"settings.model.find_and_replace\"}">
+          "settings.sections.reset"
+    <div class="zb-settings-key-row" data-row="key:widthNarrower" data-label="settings.model.narrower_text_column" data-chord="ctrl+alt+arrowleft">
+      <span class="zb-settings-key-label">
+        "settings.model.narrower_text_column"
+      <span class="zb-settings-key-current">
+        <span class="zb-settings-keys">
+          <kbd>
+            "keys.ctrl"
+          <kbd>
+            "keys.alt"
+          <kbd>
+            "settings.model.left"
+      <span class="zb-settings-key-buttons">
+        <button type="button" class="zb-settings-button" data-fk="key:widthNarrower:change" aria-label="settings.sections.change_the_shortcut_for_x {\"label\":\"settings.model.narrower_text_column\"}">
+          "settings.sections.change"
+        <button type="button" class="zb-settings-button" disabled data-fk="key:widthNarrower:reset" aria-label="settings.sections.reset_the_shortcut_for_x {\"label\":\"settings.model.narrower_text_column\"}">
+          "settings.sections.reset"
+    <div class="zb-settings-key-row" data-row="key:widthWider" data-label="settings.model.wider_text_column" data-chord="ctrl+alt+arrowright">
+      <span class="zb-settings-key-label">
+        "settings.model.wider_text_column"
+      <span class="zb-settings-key-current">
+        <span class="zb-settings-keys">
+          <kbd>
+            "keys.ctrl"
+          <kbd>
+            "keys.alt"
+          <kbd>
+            "settings.model.right"
+      <span class="zb-settings-key-buttons">
+        <button type="button" class="zb-settings-button" data-fk="key:widthWider:change" aria-label="settings.sections.change_the_shortcut_for_x {\"label\":\"settings.model.wider_text_column\"}">
+          "settings.sections.change"
+        <button type="button" class="zb-settings-button" disabled data-fk="key:widthWider:reset" aria-label="settings.sections.reset_the_shortcut_for_x {\"label\":\"settings.model.wider_text_column\"}">
+          "settings.sections.reset"
+    <div class="zb-settings-key-row" data-row="key:widthFull" data-label="settings.model.full_width_text_column" data-chord="ctrl+alt+f">
+      <span class="zb-settings-key-label">
+        "settings.model.full_width_text_column"
+      <span class="zb-settings-key-current">
+        <span class="zb-settings-keys">
+          <kbd>
+            "keys.ctrl"
+          <kbd>
+            "keys.alt"
+          <kbd>
+            "F"
+      <span class="zb-settings-key-buttons">
+        <button type="button" class="zb-settings-button" data-fk="key:widthFull:change" aria-label="settings.sections.change_the_shortcut_for_x {\"label\":\"settings.model.full_width_text_column\"}">
+          "settings.sections.change"
+        <button type="button" class="zb-settings-button" disabled data-fk="key:widthFull:reset" aria-label="settings.sections.reset_the_shortcut_for_x {\"label\":\"settings.model.full_width_text_column\"}">
+          "settings.sections.reset"
+    <div class="zb-settings-key-row" data-row="key:undoAgentChange" data-label="settings.model.undo_agent_change" data-chord="ctrl+alt+z">
+      <span class="zb-settings-key-label">
+        "settings.model.undo_agent_change"
+      <span class="zb-settings-key-current">
+        <span class="zb-settings-keys">
+          <kbd>
+            "keys.ctrl"
+          <kbd>
+            "keys.alt"
+          <kbd>
+            "Z"
+      <span class="zb-settings-key-buttons">
+        <button type="button" class="zb-settings-button" data-fk="key:undoAgentChange:change" aria-label="settings.sections.change_the_shortcut_for_x {\"label\":\"settings.model.undo_agent_change\"}">
+          "settings.sections.change"
+        <button type="button" class="zb-settings-button" disabled data-fk="key:undoAgentChange:reset" aria-label="settings.sections.reset_the_shortcut_for_x {\"label\":\"settings.model.undo_agent_change\"}">
+          "settings.sections.reset"
+    <div class="zb-settings-key-row" data-row="key:redoAgentChange" data-label="settings.model.redo_agent_change" data-chord="ctrl+alt+shift+z">
+      <span class="zb-settings-key-label">
+        "settings.model.redo_agent_change"
+      <span class="zb-settings-key-current">
+        <span class="zb-settings-keys">
+          <kbd>
+            "keys.ctrl"
+          <kbd>
+            "keys.alt"
+          <kbd>
+            "keys.shift"
+          <kbd>
+            "Z"
+      <span class="zb-settings-key-buttons">
+        <button type="button" class="zb-settings-button" data-fk="key:redoAgentChange:change" aria-label="settings.sections.change_the_shortcut_for_x {\"label\":\"settings.model.redo_agent_change\"}">
+          "settings.sections.change"
+        <button type="button" class="zb-settings-button" disabled data-fk="key:redoAgentChange:reset" aria-label="settings.sections.reset_the_shortcut_for_x {\"label\":\"settings.model.redo_agent_change\"}">
+          "settings.sections.reset"
+    <div class="zb-settings-key-row" data-row="key:agentHistory" data-label="settings.model.agent_history" data-chord>
+      <span class="zb-settings-key-label">
+        "settings.model.agent_history"
+      <span class="zb-settings-key-current">
+        <span class="zb-settings-muted">
+          "settings.sections.none"
+      <span class="zb-settings-key-buttons">
+        <button type="button" class="zb-settings-button" data-fk="key:agentHistory:change" aria-label="settings.sections.change_the_shortcut_for_x {\"label\":\"settings.model.agent_history\"}">
+          "settings.sections.change"
+        <button type="button" class="zb-settings-button" disabled data-fk="key:agentHistory:reset" aria-label="settings.sections.reset_the_shortcut_for_x {\"label\":\"settings.model.agent_history\"}">
+          "settings.sections.reset"
+    <div class="zb-settings-key-row" data-row="key:bold" data-label="settings.model.bold" data-chord="ctrl+b">
+      <span class="zb-settings-key-label">
+        "settings.model.bold"
+      <span class="zb-settings-key-current">
+        <span class="zb-settings-keys">
+          <kbd>
+            "keys.ctrl"
+          <kbd>
+            "B"
+      <span class="zb-settings-key-buttons">
+        <button type="button" class="zb-settings-button" data-fk="key:bold:change" aria-label="settings.sections.change_the_shortcut_for_x {\"label\":\"settings.model.bold\"}">
+          "settings.sections.change"
+        <button type="button" class="zb-settings-button" disabled data-fk="key:bold:reset" aria-label="settings.sections.reset_the_shortcut_for_x {\"label\":\"settings.model.bold\"}">
+          "settings.sections.reset"
+    <div class="zb-settings-key-row" data-row="key:italic" data-label="settings.model.italic" data-chord="ctrl+i">
+      <span class="zb-settings-key-label">
+        "settings.model.italic"
+      <span class="zb-settings-key-current">
+        <span class="zb-settings-keys">
+          <kbd>
+            "keys.ctrl"
+          <kbd>
+            "I"
+      <span class="zb-settings-key-buttons">
+        <button type="button" class="zb-settings-button" data-fk="key:italic:change" aria-label="settings.sections.change_the_shortcut_for_x {\"label\":\"settings.model.italic\"}">
+          "settings.sections.change"
+        <button type="button" class="zb-settings-button" disabled data-fk="key:italic:reset" aria-label="settings.sections.reset_the_shortcut_for_x {\"label\":\"settings.model.italic\"}">
+          "settings.sections.reset"
+    <div class="zb-settings-key-row" data-row="key:strikethrough" data-label="settings.model.strikethrough" data-chord="ctrl+shift+x">
+      <span class="zb-settings-key-label">
+        "settings.model.strikethrough"
+      <span class="zb-settings-key-current">
+        <span class="zb-settings-keys">
+          <kbd>
+            "keys.ctrl"
+          <kbd>
+            "keys.shift"
+          <kbd>
+            "X"
+      <span class="zb-settings-key-buttons">
+        <button type="button" class="zb-settings-button" data-fk="key:strikethrough:change" aria-label="settings.sections.change_the_shortcut_for_x {\"label\":\"settings.model.strikethrough\"}">
+          "settings.sections.change"
+        <button type="button" class="zb-settings-button" disabled data-fk="key:strikethrough:reset" aria-label="settings.sections.reset_the_shortcut_for_x {\"label\":\"settings.model.strikethrough\"}">
+          "settings.sections.reset"
+    <div class="zb-settings-key-row" data-row="key:highlight" data-label="settings.model.highlight_2" data-chord="ctrl+shift+h">
+      <span class="zb-settings-key-label">
+        "settings.model.highlight_2"
+      <span class="zb-settings-key-current">
+        <span class="zb-settings-keys">
+          <kbd>
+            "keys.ctrl"
+          <kbd>
+            "keys.shift"
+          <kbd>
+            "H"
+      <span class="zb-settings-key-buttons">
+        <button type="button" class="zb-settings-button" data-fk="key:highlight:change" aria-label="settings.sections.change_the_shortcut_for_x {\"label\":\"settings.model.highlight_2\"}">
+          "settings.sections.change"
+        <button type="button" class="zb-settings-button" disabled data-fk="key:highlight:reset" aria-label="settings.sections.reset_the_shortcut_for_x {\"label\":\"settings.model.highlight_2\"}">
+          "settings.sections.reset"
+    <div class="zb-settings-key-row" data-row="key:inlineCode" data-label="settings.model.inline_code" data-chord="ctrl+e">
+      <span class="zb-settings-key-label">
+        "settings.model.inline_code"
+      <span class="zb-settings-key-current">
+        <span class="zb-settings-keys">
+          <kbd>
+            "keys.ctrl"
+          <kbd>
+            "E"
+      <span class="zb-settings-key-buttons">
+        <button type="button" class="zb-settings-button" data-fk="key:inlineCode:change" aria-label="settings.sections.change_the_shortcut_for_x {\"label\":\"settings.model.inline_code\"}">
+          "settings.sections.change"
+        <button type="button" class="zb-settings-button" disabled data-fk="key:inlineCode:reset" aria-label="settings.sections.reset_the_shortcut_for_x {\"label\":\"settings.model.inline_code\"}">
+          "settings.sections.reset"
+    <div class="zb-settings-key-row" data-row="key:link" data-label="settings.model.link" data-chord="ctrl+k">
+      <span class="zb-settings-key-label">
+        "settings.model.link"
+      <span class="zb-settings-key-current">
+        <span class="zb-settings-keys">
+          <kbd>
+            "keys.ctrl"
+          <kbd>
+            "K"
+      <span class="zb-settings-key-buttons">
+        <button type="button" class="zb-settings-button" data-fk="key:link:change" aria-label="settings.sections.change_the_shortcut_for_x {\"label\":\"settings.model.link\"}">
+          "settings.sections.change"
+        <button type="button" class="zb-settings-button" disabled data-fk="key:link:reset" aria-label="settings.sections.reset_the_shortcut_for_x {\"label\":\"settings.model.link\"}">
+          "settings.sections.reset"
+    <div class="zb-settings-key-row" data-row="key:heading1" data-label="settings.model.heading_1" data-chord="ctrl+shift+1">
+      <span class="zb-settings-key-label">
+        "settings.model.heading_1"
+      <span class="zb-settings-key-current">
+        <span class="zb-settings-keys">
+          <kbd>
+            "keys.ctrl"
+          <kbd>
+            "keys.shift"
+          <kbd>
+            "1"
+      <span class="zb-settings-key-buttons">
+        <button type="button" class="zb-settings-button" data-fk="key:heading1:change" aria-label="settings.sections.change_the_shortcut_for_x {\"label\":\"settings.model.heading_1\"}">
+          "settings.sections.change"
+        <button type="button" class="zb-settings-button" disabled data-fk="key:heading1:reset" aria-label="settings.sections.reset_the_shortcut_for_x {\"label\":\"settings.model.heading_1\"}">
+          "settings.sections.reset"
+    <div class="zb-settings-key-row" data-row="key:heading2" data-label="settings.model.heading_2" data-chord="ctrl+shift+2">
+      <span class="zb-settings-key-label">
+        "settings.model.heading_2"
+      <span class="zb-settings-key-current">
+        <span class="zb-settings-keys">
+          <kbd>
+            "keys.ctrl"
+          <kbd>
+            "keys.shift"
+          <kbd>
+            "2"
+      <span class="zb-settings-key-buttons">
+        <button type="button" class="zb-settings-button" data-fk="key:heading2:change" aria-label="settings.sections.change_the_shortcut_for_x {\"label\":\"settings.model.heading_2\"}">
+          "settings.sections.change"
+        <button type="button" class="zb-settings-button" disabled data-fk="key:heading2:reset" aria-label="settings.sections.reset_the_shortcut_for_x {\"label\":\"settings.model.heading_2\"}">
+          "settings.sections.reset"
+    <div class="zb-settings-key-row" data-row="key:heading3" data-label="settings.model.heading_3" data-chord="ctrl+shift+3">
+      <span class="zb-settings-key-label">
+        "settings.model.heading_3"
+      <span class="zb-settings-key-current">
+        <span class="zb-settings-keys">
+          <kbd>
+            "keys.ctrl"
+          <kbd>
+            "keys.shift"
+          <kbd>
+            "3"
+      <span class="zb-settings-key-buttons">
+        <button type="button" class="zb-settings-button" data-fk="key:heading3:change" aria-label="settings.sections.change_the_shortcut_for_x {\"label\":\"settings.model.heading_3\"}">
+          "settings.sections.change"
+        <button type="button" class="zb-settings-button" disabled data-fk="key:heading3:reset" aria-label="settings.sections.reset_the_shortcut_for_x {\"label\":\"settings.model.heading_3\"}">
+          "settings.sections.reset"
+    <div class="zb-settings-key-row" data-row="key:heading4" data-label="settings.model.heading_4" data-chord="ctrl+shift+4">
+      <span class="zb-settings-key-label">
+        "settings.model.heading_4"
+      <span class="zb-settings-key-current">
+        <span class="zb-settings-keys">
+          <kbd>
+            "keys.ctrl"
+          <kbd>
+            "keys.shift"
+          <kbd>
+            "4"
+      <span class="zb-settings-key-buttons">
+        <button type="button" class="zb-settings-button" data-fk="key:heading4:change" aria-label="settings.sections.change_the_shortcut_for_x {\"label\":\"settings.model.heading_4\"}">
+          "settings.sections.change"
+        <button type="button" class="zb-settings-button" disabled data-fk="key:heading4:reset" aria-label="settings.sections.reset_the_shortcut_for_x {\"label\":\"settings.model.heading_4\"}">
+          "settings.sections.reset"
+    <div class="zb-settings-key-row" data-row="key:heading5" data-label="settings.model.heading_5" data-chord="ctrl+shift+5">
+      <span class="zb-settings-key-label">
+        "settings.model.heading_5"
+      <span class="zb-settings-key-current">
+        <span class="zb-settings-keys">
+          <kbd>
+            "keys.ctrl"
+          <kbd>
+            "keys.shift"
+          <kbd>
+            "5"
+      <span class="zb-settings-key-buttons">
+        <button type="button" class="zb-settings-button" data-fk="key:heading5:change" aria-label="settings.sections.change_the_shortcut_for_x {\"label\":\"settings.model.heading_5\"}">
+          "settings.sections.change"
+        <button type="button" class="zb-settings-button" disabled data-fk="key:heading5:reset" aria-label="settings.sections.reset_the_shortcut_for_x {\"label\":\"settings.model.heading_5\"}">
+          "settings.sections.reset"
+    <div class="zb-settings-key-row" data-row="key:heading6" data-label="settings.model.heading_6" data-chord="ctrl+shift+6">
+      <span class="zb-settings-key-label">
+        "settings.model.heading_6"
+      <span class="zb-settings-key-current">
+        <span class="zb-settings-keys">
+          <kbd>
+            "keys.ctrl"
+          <kbd>
+            "keys.shift"
+          <kbd>
+            "6"
+      <span class="zb-settings-key-buttons">
+        <button type="button" class="zb-settings-button" data-fk="key:heading6:change" aria-label="settings.sections.change_the_shortcut_for_x {\"label\":\"settings.model.heading_6\"}">
+          "settings.sections.change"
+        <button type="button" class="zb-settings-button" disabled data-fk="key:heading6:reset" aria-label="settings.sections.reset_the_shortcut_for_x {\"label\":\"settings.model.heading_6\"}">
+          "settings.sections.reset"
+    <div class="zb-settings-key-row" data-row="key:normalText" data-label="settings.model.normal_text" data-chord="ctrl+shift+0">
+      <span class="zb-settings-key-label">
+        "settings.model.normal_text"
+      <span class="zb-settings-key-current">
+        <span class="zb-settings-keys">
+          <kbd>
+            "keys.ctrl"
+          <kbd>
+            "keys.shift"
+          <kbd>
+            "0"
+      <span class="zb-settings-key-buttons">
+        <button type="button" class="zb-settings-button" data-fk="key:normalText:change" aria-label="settings.sections.change_the_shortcut_for_x {\"label\":\"settings.model.normal_text\"}">
+          "settings.sections.change"
+        <button type="button" class="zb-settings-button" disabled data-fk="key:normalText:reset" aria-label="settings.sections.reset_the_shortcut_for_x {\"label\":\"settings.model.normal_text\"}">
+          "settings.sections.reset"
+    <div class="zb-settings-key-row" data-row="key:bulletList" data-label="settings.model.bullet_list" data-chord="ctrl+shift+8">
+      <span class="zb-settings-key-label">
+        "settings.model.bullet_list"
+      <span class="zb-settings-key-current">
+        <span class="zb-settings-keys">
+          <kbd>
+            "keys.ctrl"
+          <kbd>
+            "keys.shift"
+          <kbd>
+            "8"
+      <span class="zb-settings-key-buttons">
+        <button type="button" class="zb-settings-button" data-fk="key:bulletList:change" aria-label="settings.sections.change_the_shortcut_for_x {\"label\":\"settings.model.bullet_list\"}">
+          "settings.sections.change"
+        <button type="button" class="zb-settings-button" disabled data-fk="key:bulletList:reset" aria-label="settings.sections.reset_the_shortcut_for_x {\"label\":\"settings.model.bullet_list\"}">
+          "settings.sections.reset"
+    <div class="zb-settings-key-row" data-row="key:numberedList" data-label="settings.model.numbered_list" data-chord="ctrl+shift+7">
+      <span class="zb-settings-key-label">
+        "settings.model.numbered_list"
+      <span class="zb-settings-key-current">
+        <span class="zb-settings-keys">
+          <kbd>
+            "keys.ctrl"
+          <kbd>
+            "keys.shift"
+          <kbd>
+            "7"
+      <span class="zb-settings-key-buttons">
+        <button type="button" class="zb-settings-button" data-fk="key:numberedList:change" aria-label="settings.sections.change_the_shortcut_for_x {\"label\":\"settings.model.numbered_list\"}">
+          "settings.sections.change"
+        <button type="button" class="zb-settings-button" disabled data-fk="key:numberedList:reset" aria-label="settings.sections.reset_the_shortcut_for_x {\"label\":\"settings.model.numbered_list\"}">
+          "settings.sections.reset"
+    <div class="zb-settings-key-row" data-row="key:taskList" data-label="settings.model.task_list" data-chord="ctrl+shift+9">
+      <span class="zb-settings-key-label">
+        "settings.model.task_list"
+      <span class="zb-settings-key-current">
+        <span class="zb-settings-keys">
+          <kbd>
+            "keys.ctrl"
+          <kbd>
+            "keys.shift"
+          <kbd>
+            "9"
+      <span class="zb-settings-key-buttons">
+        <button type="button" class="zb-settings-button" data-fk="key:taskList:change" aria-label="settings.sections.change_the_shortcut_for_x {\"label\":\"settings.model.task_list\"}">
+          "settings.sections.change"
+        <button type="button" class="zb-settings-button" disabled data-fk="key:taskList:reset" aria-label="settings.sections.reset_the_shortcut_for_x {\"label\":\"settings.model.task_list\"}">
+          "settings.sections.reset"
+    <div class="zb-settings-key-row" data-row="key:quote" data-label="settings.model.quote" data-chord="ctrl+shift+period">
+      <span class="zb-settings-key-label">
+        "settings.model.quote"
+      <span class="zb-settings-key-current">
+        <span class="zb-settings-keys">
+          <kbd>
+            "keys.ctrl"
+          <kbd>
+            "keys.shift"
+          <kbd>
+            "."
+      <span class="zb-settings-key-buttons">
+        <button type="button" class="zb-settings-button" data-fk="key:quote:change" aria-label="settings.sections.change_the_shortcut_for_x {\"label\":\"settings.model.quote\"}">
+          "settings.sections.change"
+        <button type="button" class="zb-settings-button" disabled data-fk="key:quote:reset" aria-label="settings.sections.reset_the_shortcut_for_x {\"label\":\"settings.model.quote\"}">
+          "settings.sections.reset"
+    <div class="zb-settings-key-row" data-row="key:pastePlainText" data-label="settings.model.paste_as_plain_text" data-chord="ctrl+shift+v">
+      <span class="zb-settings-key-label">
+        "settings.model.paste_as_plain_text"
+      <span class="zb-settings-key-current">
+        <span class="zb-settings-keys">
+          <kbd>
+            "keys.ctrl"
+          <kbd>
+            "keys.shift"
+          <kbd>
+            "V"
+      <span class="zb-settings-key-buttons">
+        <button type="button" class="zb-settings-button" data-fk="key:pastePlainText:change" aria-label="settings.sections.change_the_shortcut_for_x {\"label\":\"settings.model.paste_as_plain_text\"}">
+          "settings.sections.change"
+        <button type="button" class="zb-settings-button" disabled data-fk="key:pastePlainText:reset" aria-label="settings.sections.reset_the_shortcut_for_x {\"label\":\"settings.model.paste_as_plain_text\"}">
+          "settings.sections.reset"
+    <div class="zb-settings-key-row" data-row="key:toggleLineNumbers" data-label="settings.model.show_or_hide_line_numbers" data-chord>
+      <span class="zb-settings-key-label">
+        "settings.model.show_or_hide_line_numbers"
+      <span class="zb-settings-key-current">
+        <span class="zb-settings-muted">
+          "settings.sections.none"
+      <span class="zb-settings-key-buttons">
+        <button type="button" class="zb-settings-button" data-fk="key:toggleLineNumbers:change" aria-label="settings.sections.change_the_shortcut_for_x {\"label\":\"settings.model.show_or_hide_line_numbers\"}">
+          "settings.sections.change"
+        <button type="button" class="zb-settings-button" disabled data-fk="key:toggleLineNumbers:reset" aria-label="settings.sections.reset_the_shortcut_for_x {\"label\":\"settings.model.show_or_hide_line_numbers\"}">
+          "settings.sections.reset"
+    <div class="zb-settings-key-row" data-row="key:toggleWordCount" data-label="settings.model.show_or_hide_the_word" data-chord>
+      <span class="zb-settings-key-label">
+        "settings.model.show_or_hide_the_word"
+      <span class="zb-settings-key-current">
+        <span class="zb-settings-muted">
+          "settings.sections.none"
+      <span class="zb-settings-key-buttons">
+        <button type="button" class="zb-settings-button" data-fk="key:toggleWordCount:change" aria-label="settings.sections.change_the_shortcut_for_x {\"label\":\"settings.model.show_or_hide_the_word\"}">
+          "settings.sections.change"
+        <button type="button" class="zb-settings-button" disabled data-fk="key:toggleWordCount:reset" aria-label="settings.sections.reset_the_shortcut_for_x {\"label\":\"settings.model.show_or_hide_the_word\"}">
+          "settings.sections.reset"
+  <div class="zb-settings-search-empty zb-settings-muted" hidden>
+    "settings.sections.no_shortcut_matches_x {\"text\":\"\"}"
+
+### the controls of "Windows"
+keys-filter: no call
+keys-filter-clear: no call
+keys-reset-all: apply keys {"keymap":{"newTab":"default","openFiles":"default","save":"default","saveAs":"default","closeTab":"default","reopenClosedTab":"default","nextTab":"default","previousTab":"default","settings":"default","zoomIn":"default","zoomOut":"default","zoomReset":"default","find":"default","findReplace":"default","widthNarrower":"default","widthWider":"default","widthFull":"default","undoAgentChange":"default","redoAgentChange":"default","agentHistory":"default","bold":"default","italic":"default","strikethrough":"default","highlight":"default","inlineCode":"default","link":"default","heading1":"default","heading2":"default","heading3":"default","heading4":"default","heading5":"default","heading6":"default","normalText":"default","bulletList":"default","numberedList":"default","taskList":"default","quote":"default","pastePlainText":"default","toggleLineNumbers":"default","toggleWordCount":"default"}}
+key:newTab:change: rerender
+key:newTab:reset: disabled
+key:openFiles:change: rerender
+key:openFiles:reset: disabled
+key:save:change: rerender
+key:save:reset: disabled
+key:saveAs:change: rerender
+key:saveAs:reset: disabled
+key:closeTab:change: rerender
+key:closeTab:reset: disabled
+key:reopenClosedTab:change: rerender
+key:reopenClosedTab:reset: disabled
+key:nextTab:change: rerender
+key:nextTab:reset: disabled
+key:previousTab:change: rerender
+key:previousTab:reset: disabled
+key:settings:change: rerender
+key:settings:reset: disabled
+key:zoomIn:change: rerender
+key:zoomIn:reset: disabled
+key:zoomOut:change: rerender
+key:zoomOut:reset: disabled
+key:zoomReset:change: rerender
+key:zoomReset:reset: disabled
+key:find:change: rerender
+key:find:reset: apply key:find {"keymap":{"find":"default"}}
+key:findReplace:change: rerender
+key:findReplace:reset: disabled
+key:widthNarrower:change: rerender
+key:widthNarrower:reset: disabled
+key:widthWider:change: rerender
+key:widthWider:reset: disabled
+key:widthFull:change: rerender
+key:widthFull:reset: disabled
+key:undoAgentChange:change: rerender
+key:undoAgentChange:reset: disabled
+key:redoAgentChange:change: rerender
+key:redoAgentChange:reset: disabled
+key:agentHistory:change: rerender
+key:agentHistory:reset: disabled
+key:bold:change: rerender
+key:bold:reset: disabled
+key:italic:change: rerender
+key:italic:reset: disabled
+key:strikethrough:change: rerender
+key:strikethrough:reset: disabled
+key:highlight:change: rerender
+key:highlight:reset: disabled
+key:inlineCode:change: rerender
+key:inlineCode:reset: disabled
+key:link:change: rerender
+key:link:reset: disabled
+key:heading1:change: rerender
+key:heading1:reset: disabled
+key:heading2:change: rerender
+key:heading2:reset: disabled
+key:heading3:change: rerender
+key:heading3:reset: disabled
+key:heading4:change: rerender
+key:heading4:reset: disabled
+key:heading5:change: rerender
+key:heading5:reset: disabled
+key:heading6:change: rerender
+key:heading6:reset: disabled
+key:normalText:change: rerender
+key:normalText:reset: disabled
+key:bulletList:change: rerender
+key:bulletList:reset: disabled
+key:numberedList:change: rerender
+key:numberedList:reset: disabled
+key:taskList:change: rerender
+key:taskList:reset: disabled
+key:quote:change: rerender
+key:quote:reset: disabled
+key:pastePlainText:change: rerender
+key:pastePlainText:reset: disabled
+key:toggleLineNumbers:change: rerender
+key:toggleLineNumbers:reset: disabled
+key:toggleWordCount:change: rerender
+key:toggleWordCount:reset: disabled
+
+## macOS
+(against "Windows")
++20     "settings.sections.x_go_to_the_tabs {\"digits\":\"settings.sections.tab_digits {\\\"first\\\":\\\"Cmd+1\\\",\\\"last\\\":\\\"Cmd+9\\\"}\"}"
+-20     "settings.sections.x_go_to_the_tabs {\"digits\":\"settings.sections.tab_digits {\\\"first\\\":\\\"keys.ctrl+1\\\",\\\"last\\\":\\\"keys.ctrl+9\\\"}\"}"
++23     <div class="zb-settings-key-row" data-row="key:newTab" data-label="settings.model.new_tab" data-chord="cmd+n">
+-23     <div class="zb-settings-key-row" data-row="key:newTab" data-label="settings.model.new_tab" data-chord="ctrl+n">
++29             "Cmd"
+-29             "keys.ctrl"
++37     <div class="zb-settings-key-row" data-row="key:openFiles" data-label="settings.model.open_files" data-chord="cmd+o">
+-37     <div class="zb-settings-key-row" data-row="key:openFiles" data-label="settings.model.open_files" data-chord="ctrl+o">
++43             "Cmd"
+-43             "keys.ctrl"
++51     <div class="zb-settings-key-row" data-row="key:save" data-label="settings.model.save" data-chord="cmd+s">
+-51     <div class="zb-settings-key-row" data-row="key:save" data-label="settings.model.save" data-chord="ctrl+s">
++57             "Cmd"
+-57             "keys.ctrl"
++65     <div class="zb-settings-key-row" data-row="key:saveAs" data-label="settings.model.save_as" data-chord="cmd+shift+s">
+-65     <div class="zb-settings-key-row" data-row="key:saveAs" data-label="settings.model.save_as" data-chord="ctrl+shift+s">
++71             "Cmd"
+-71             "keys.ctrl"
++81     <div class="zb-settings-key-row" data-row="key:closeTab" data-label="settings.model.close_tab" data-chord="cmd+w">
+-81     <div class="zb-settings-key-row" data-row="key:closeTab" data-label="settings.model.close_tab" data-chord="ctrl+w">
++87             "Cmd"
+-87             "keys.ctrl"
++95     <div class="zb-settings-key-row" data-row="key:reopenClosedTab" data-label="settings.model.reopen_closed_tab" data-chord="cmd+shift+t">
+-95     <div class="zb-settings-key-row" data-row="key:reopenClosedTab" data-label="settings.model.reopen_closed_tab" data-chord="ctrl+shift+t">
++101             "Cmd"
+-101             "keys.ctrl"
++117             "Ctrl"
+-117             "keys.ctrl"
++131             "Ctrl"
+-131             "keys.ctrl"
++141     <div class="zb-settings-key-row" data-row="key:settings" data-label="settings.model.settings" data-chord="cmd+comma">
+-141     <div class="zb-settings-key-row" data-row="key:settings" data-label="settings.model.settings" data-chord="ctrl+comma">
++147             "Cmd"
+-147             "keys.ctrl"
++155     <div class="zb-settings-key-row" data-row="key:zoomIn" data-label="settings.model.zoom_in" data-chord="cmd+plus">
+-155     <div class="zb-settings-key-row" data-row="key:zoomIn" data-label="settings.model.zoom_in" data-chord="ctrl+plus">
++161             "Cmd"
+-161             "keys.ctrl"
++169     <div class="zb-settings-key-row" data-row="key:zoomOut" data-label="settings.model.zoom_out" data-chord="cmd+minus">
+-169     <div class="zb-settings-key-row" data-row="key:zoomOut" data-label="settings.model.zoom_out" data-chord="ctrl+minus">
++175             "Cmd"
+-175             "keys.ctrl"
++183     <div class="zb-settings-key-row" data-row="key:zoomReset" data-label="settings.model.reset_zoom" data-chord="cmd+0">
+-183     <div class="zb-settings-key-row" data-row="key:zoomReset" data-label="settings.model.reset_zoom" data-chord="ctrl+0">
++189             "Cmd"
+-189             "keys.ctrl"
++203             "Ctrl"
+-203             "keys.ctrl"
++213     <div class="zb-settings-key-row" data-row="key:findReplace" data-label="settings.model.find_and_replace" data-chord="cmd+alt+f">
+-213     <div class="zb-settings-key-row" data-row="key:findReplace" data-label="settings.model.find_and_replace" data-chord="ctrl+h">
++219             "Cmd"
++220           <kbd>
++221             "Option"
+-219             "keys.ctrl"
++223             "F"
+-221             "H"
++229     <div class="zb-settings-key-row" data-row="key:widthNarrower" data-label="settings.model.narrower_text_column" data-chord="cmd+alt+arrowleft">
+-227     <div class="zb-settings-key-row" data-row="key:widthNarrower" data-label="settings.model.narrower_text_column" data-chord="ctrl+alt+arrowleft">
++235             "Cmd"
+-233             "keys.ctrl"
++237             "Option"
+-235             "keys.alt"
++245     <div class="zb-settings-key-row" data-row="key:widthWider" data-label="settings.model.wider_text_column" data-chord="cmd+alt+arrowright">
+-243     <div class="zb-settings-key-row" data-row="key:widthWider" data-label="settings.model.wider_text_column" data-chord="ctrl+alt+arrowright">
++251             "Cmd"
+-249             "keys.ctrl"
++253             "Option"
+-251             "keys.alt"
++261     <div class="zb-settings-key-row" data-row="key:widthFull" data-label="settings.model.full_width_text_column" data-chord="cmd+alt+w">
+-259     <div class="zb-settings-key-row" data-row="key:widthFull" data-label="settings.model.full_width_text_column" data-chord="ctrl+alt+f">
++267             "Cmd"
+-265             "keys.ctrl"
++269             "Option"
+-267             "keys.alt"
++271             "W"
+-269             "F"
++277     <div class="zb-settings-key-row" data-row="key:undoAgentChange" data-label="settings.model.undo_agent_change" data-chord="cmd+alt+z">
+-275     <div class="zb-settings-key-row" data-row="key:undoAgentChange" data-label="settings.model.undo_agent_change" data-chord="ctrl+alt+z">
++283             "Cmd"
+-281             "keys.ctrl"
++285             "Option"
+-283             "keys.alt"
++293     <div class="zb-settings-key-row" data-row="key:redoAgentChange" data-label="settings.model.redo_agent_change" data-chord="cmd+alt+shift+z">
+-291     <div class="zb-settings-key-row" data-row="key:redoAgentChange" data-label="settings.model.redo_agent_change" data-chord="ctrl+alt+shift+z">
++299             "Cmd"
+-297             "keys.ctrl"
++301             "Option"
+-299             "keys.alt"
++322     <div class="zb-settings-key-row" data-row="key:bold" data-label="settings.model.bold" data-chord="cmd+b">
+-320     <div class="zb-settings-key-row" data-row="key:bold" data-label="settings.model.bold" data-chord="ctrl+b">
++328             "Cmd"
+-326             "keys.ctrl"
++336     <div class="zb-settings-key-row" data-row="key:italic" data-label="settings.model.italic" data-chord="cmd+i">
+-334     <div class="zb-settings-key-row" data-row="key:italic" data-label="settings.model.italic" data-chord="ctrl+i">
++342             "Cmd"
+-340             "keys.ctrl"
++350     <div class="zb-settings-key-row" data-row="key:strikethrough" data-label="settings.model.strikethrough" data-chord="cmd+shift+x">
+-348     <div class="zb-settings-key-row" data-row="key:strikethrough" data-label="settings.model.strikethrough" data-chord="ctrl+shift+x">
++356             "Cmd"
+-354             "keys.ctrl"
++366     <div class="zb-settings-key-row" data-row="key:highlight" data-label="settings.model.highlight_2" data-chord="cmd+shift+h">
+-364     <div class="zb-settings-key-row" data-row="key:highlight" data-label="settings.model.highlight_2" data-chord="ctrl+shift+h">
++372             "Cmd"
+-370             "keys.ctrl"
++382     <div class="zb-settings-key-row" data-row="key:inlineCode" data-label="settings.model.inline_code" data-chord="cmd+e">
+-380     <div class="zb-settings-key-row" data-row="key:inlineCode" data-label="settings.model.inline_code" data-chord="ctrl+e">
++388             "Cmd"
+-386             "keys.ctrl"
++396     <div class="zb-settings-key-row" data-row="key:link" data-label="settings.model.link" data-chord="cmd+k">
+-394     <div class="zb-settings-key-row" data-row="key:link" data-label="settings.model.link" data-chord="ctrl+k">
++402             "Cmd"
+-400             "keys.ctrl"
++410     <div class="zb-settings-key-row" data-row="key:heading1" data-label="settings.model.heading_1" data-chord="cmd+alt+1">
+-408     <div class="zb-settings-key-row" data-row="key:heading1" data-label="settings.model.heading_1" data-chord="ctrl+shift+1">
++416             "Cmd"
+-414             "keys.ctrl"
++418             "Option"
+-416             "keys.shift"
++426     <div class="zb-settings-key-row" data-row="key:heading2" data-label="settings.model.heading_2" data-chord="cmd+alt+2">
+-424     <div class="zb-settings-key-row" data-row="key:heading2" data-label="settings.model.heading_2" data-chord="ctrl+shift+2">
++432             "Cmd"
+-430             "keys.ctrl"
++434             "Option"
+-432             "keys.shift"
++442     <div class="zb-settings-key-row" data-row="key:heading3" data-label="settings.model.heading_3" data-chord="cmd+alt+3">
+-440     <div class="zb-settings-key-row" data-row="key:heading3" data-label="settings.model.heading_3" data-chord="ctrl+shift+3">
++448             "Cmd"
+-446             "keys.ctrl"
++450             "Option"
+-448             "keys.shift"
++458     <div class="zb-settings-key-row" data-row="key:heading4" data-label="settings.model.heading_4" data-chord="cmd+alt+4">
+-456     <div class="zb-settings-key-row" data-row="key:heading4" data-label="settings.model.heading_4" data-chord="ctrl+shift+4">
++464             "Cmd"
+-462             "keys.ctrl"
++466             "Option"
+-464             "keys.shift"
++474     <div class="zb-settings-key-row" data-row="key:heading5" data-label="settings.model.heading_5" data-chord="cmd+alt+5">
+-472     <div class="zb-settings-key-row" data-row="key:heading5" data-label="settings.model.heading_5" data-chord="ctrl+shift+5">
++480             "Cmd"
+-478             "keys.ctrl"
++482             "Option"
+-480             "keys.shift"
++490     <div class="zb-settings-key-row" data-row="key:heading6" data-label="settings.model.heading_6" data-chord="cmd+alt+6">
+-488     <div class="zb-settings-key-row" data-row="key:heading6" data-label="settings.model.heading_6" data-chord="ctrl+shift+6">
++496             "Cmd"
+-494             "keys.ctrl"
++498             "Option"
+-496             "keys.shift"
++506     <div class="zb-settings-key-row" data-row="key:normalText" data-label="settings.model.normal_text" data-chord="cmd+alt+0">
+-504     <div class="zb-settings-key-row" data-row="key:normalText" data-label="settings.model.normal_text" data-chord="ctrl+shift+0">
++512             "Cmd"
+-510             "keys.ctrl"
++514             "Option"
+-512             "keys.shift"
++522     <div class="zb-settings-key-row" data-row="key:bulletList" data-label="settings.model.bullet_list" data-chord="cmd+shift+8">
+-520     <div class="zb-settings-key-row" data-row="key:bulletList" data-label="settings.model.bullet_list" data-chord="ctrl+shift+8">
++528             "Cmd"
+-526             "keys.ctrl"
++538     <div class="zb-settings-key-row" data-row="key:numberedList" data-label="settings.model.numbered_list" data-chord="cmd+shift+7">
+-536     <div class="zb-settings-key-row" data-row="key:numberedList" data-label="settings.model.numbered_list" data-chord="ctrl+shift+7">
++544             "Cmd"
+-542             "keys.ctrl"
++554     <div class="zb-settings-key-row" data-row="key:taskList" data-label="settings.model.task_list" data-chord="cmd+shift+9">
+-552     <div class="zb-settings-key-row" data-row="key:taskList" data-label="settings.model.task_list" data-chord="ctrl+shift+9">
++560             "Cmd"
+-558             "keys.ctrl"
++570     <div class="zb-settings-key-row" data-row="key:quote" data-label="settings.model.quote" data-chord="cmd+shift+period">
+-568     <div class="zb-settings-key-row" data-row="key:quote" data-label="settings.model.quote" data-chord="ctrl+shift+period">
++576             "Cmd"
+-574             "keys.ctrl"
++586     <div class="zb-settings-key-row" data-row="key:pastePlainText" data-label="settings.model.paste_as_plain_text" data-chord="cmd+shift+v">
+-584     <div class="zb-settings-key-row" data-row="key:pastePlainText" data-label="settings.model.paste_as_plain_text" data-chord="ctrl+shift+v">
++592             "Cmd"
+-590             "keys.ctrl"
+## recording Find
+> rerender
+(against "Windows")
++197     <div class="zb-settings-key-row recording" data-row="key:find" data-label="settings.model.find" data-chord="ctrl+shift+f">
+-197     <div class="zb-settings-key-row" data-row="key:find" data-label="settings.model.find" data-chord="ctrl+shift+f">
++200       <span class="zb-settings-key-current is-recording">
+-200       <span class="zb-settings-key-current">
++210           "settings.sections.recording"
+-210           "settings.sections.change"
++213       <div class="zb-settings-recording" role="status">
++214         "settings.sections.press_the_new_keys_esc"
+## recording Find, Esc
+> rerender
+> rerender
+> key Escape: used, default prevented
+(against "Windows")
+## recording Find, Delete
+> rerender
+> apply key:find {"keymap":{"find":null}}
+> key Delete: used, default prevented
+(against "Windows")
++197     <div class="zb-settings-key-row recording" data-row="key:find" data-label="settings.model.find" data-chord="ctrl+shift+f">
+-197     <div class="zb-settings-key-row" data-row="key:find" data-label="settings.model.find" data-chord="ctrl+shift+f">
++200       <span class="zb-settings-key-current is-recording">
+-200       <span class="zb-settings-key-current">
++210           "settings.sections.recording"
+-210           "settings.sections.change"
++213       <div class="zb-settings-recording" role="status">
++214         "settings.sections.press_the_new_keys_esc"
+## recording Find, Backspace
+> rerender
+> apply key:find {"keymap":{"find":null}}
+> key Backspace: used, default prevented
+(against "Windows")
++197     <div class="zb-settings-key-row recording" data-row="key:find" data-label="settings.model.find" data-chord="ctrl+shift+f">
+-197     <div class="zb-settings-key-row" data-row="key:find" data-label="settings.model.find" data-chord="ctrl+shift+f">
++200       <span class="zb-settings-key-current is-recording">
+-200       <span class="zb-settings-key-current">
++210           "settings.sections.recording"
+-210           "settings.sections.change"
++213       <div class="zb-settings-recording" role="status">
++214         "settings.sections.press_the_new_keys_esc"
+## recording Find, a modifier alone
+> rerender
+> key ctrl+Control: used, default prevented
+(against "Windows")
++197     <div class="zb-settings-key-row recording" data-row="key:find" data-label="settings.model.find" data-chord="ctrl+shift+f">
+-197     <div class="zb-settings-key-row" data-row="key:find" data-label="settings.model.find" data-chord="ctrl+shift+f">
++200       <span class="zb-settings-key-current is-recording">
+-200       <span class="zb-settings-key-current">
++210           "settings.sections.recording"
+-210           "settings.sections.change"
++213       <div class="zb-settings-recording" role="status">
++214         "settings.sections.press_the_new_keys_esc"
+## recording Find, a free chord
+> rerender
+> apply key:find {"keymap":{"find":"ctrl+alt+g"}}
+> key ctrl+alt+g: used, default prevented
+(against "Windows")
++197     <div class="zb-settings-key-row recording" data-row="key:find" data-label="settings.model.find" data-chord="ctrl+shift+f">
+-197     <div class="zb-settings-key-row" data-row="key:find" data-label="settings.model.find" data-chord="ctrl+shift+f">
++200       <span class="zb-settings-key-current is-recording">
+-200       <span class="zb-settings-key-current">
++210           "settings.sections.recording"
+-210           "settings.sections.change"
++213       <div class="zb-settings-recording" role="status">
++214         "settings.sections.press_the_new_keys_esc"
+## recording Find, its own chord
+> rerender
+> rerender
+> key ctrl+shift+F: used, default prevented
+(against "Windows")
+## recording Find, a tab digit
+> rerender
+> setError key:find "settings.sections.x_stay_fixed_they_go {\"digits\":\"settings.sections.tab_digits {\\\"first\\\":\\\"keys.ctrl+1\\\",\\\"last\\\":\\\"keys.ctrl+9\\\"}\"}"
+> key ctrl+3: used, default prevented
+(against "Windows")
++213       <div class="zb-settings-error" role="alert">
++214         "settings.sections.x_stay_fixed_they_go {\"digits\":\"settings.sections.tab_digits {\\\"first\\\":\\\"keys.ctrl+1\\\",\\\"last\\\":\\\"keys.ctrl+9\\\"}\"}"
+## recording Find, the chord of Bold, a conflict
+> rerender
+> rerender
+> key ctrl+b: used, default prevented
+(against "Windows")
++213       <div class="zb-settings-conflict" role="alert">
++214         <span>
++215           "keys.ctrl+B"
++216           "settings.sections.is_in_use_by_x {\"otherLabel\":\"settings.model.bold\"}"
++217         <button type="button" class="zb-settings-button primary" data-fk="key:find:replace">
++218           "settings.sections.replace"
++219         <button type="button" class="zb-settings-button" data-fk="key:find:cancel">
++220           "settings.sections.cancel"
+
+### the controls of "recording Find, the chord of Bold, a conflict"
+keys-filter: no call
+keys-filter-clear: no call
+keys-reset-all: apply keys {"keymap":{"newTab":"default","openFiles":"default","save":"default","saveAs":"default","closeTab":"default","reopenClosedTab":"default","nextTab":"default","previousTab":"default","settings":"default","zoomIn":"default","zoomOut":"default","zoomReset":"default","find":"default","findReplace":"default","widthNarrower":"default","widthWider":"default","widthFull":"default","undoAgentChange":"default","redoAgentChange":"default","agentHistory":"default","bold":"default","italic":"default","strikethrough":"default","highlight":"default","inlineCode":"default","link":"default","heading1":"default","heading2":"default","heading3":"default","heading4":"default","heading5":"default","heading6":"default","normalText":"default","bulletList":"default","numberedList":"default","taskList":"default","quote":"default","pastePlainText":"default","toggleLineNumbers":"default","toggleWordCount":"default"}}
+key:newTab:change: rerender
+key:newTab:reset: disabled
+key:openFiles:change: rerender
+key:openFiles:reset: disabled
+key:save:change: rerender
+key:save:reset: disabled
+key:saveAs:change: rerender
+key:saveAs:reset: disabled
+key:closeTab:change: rerender
+key:closeTab:reset: disabled
+key:reopenClosedTab:change: rerender
+key:reopenClosedTab:reset: disabled
+key:nextTab:change: rerender
+key:nextTab:reset: disabled
+key:previousTab:change: rerender
+key:previousTab:reset: disabled
+key:settings:change: rerender
+key:settings:reset: disabled
+key:zoomIn:change: rerender
+key:zoomIn:reset: disabled
+key:zoomOut:change: rerender
+key:zoomOut:reset: disabled
+key:zoomReset:change: rerender
+key:zoomReset:reset: disabled
+key:find:change: rerender
+key:find:reset: apply key:find {"keymap":{"find":"default"}}
+key:find:replace: apply key:find {"keymap":{"find":"ctrl+b","bold":null}}
+key:find:cancel: rerender
+key:findReplace:change: rerender
+key:findReplace:reset: disabled
+key:widthNarrower:change: rerender
+key:widthNarrower:reset: disabled
+key:widthWider:change: rerender
+key:widthWider:reset: disabled
+key:widthFull:change: rerender
+key:widthFull:reset: disabled
+key:undoAgentChange:change: rerender
+key:undoAgentChange:reset: disabled
+key:redoAgentChange:change: rerender
+key:redoAgentChange:reset: disabled
+key:agentHistory:change: rerender
+key:agentHistory:reset: disabled
+key:bold:change: rerender
+key:bold:reset: disabled
+key:italic:change: rerender
+key:italic:reset: disabled
+key:strikethrough:change: rerender
+key:strikethrough:reset: disabled
+key:highlight:change: rerender
+key:highlight:reset: disabled
+key:inlineCode:change: rerender
+key:inlineCode:reset: disabled
+key:link:change: rerender
+key:link:reset: disabled
+key:heading1:change: rerender
+key:heading1:reset: disabled
+key:heading2:change: rerender
+key:heading2:reset: disabled
+key:heading3:change: rerender
+key:heading3:reset: disabled
+key:heading4:change: rerender
+key:heading4:reset: disabled
+key:heading5:change: rerender
+key:heading5:reset: disabled
+key:heading6:change: rerender
+key:heading6:reset: disabled
+key:normalText:change: rerender
+key:normalText:reset: disabled
+key:bulletList:change: rerender
+key:bulletList:reset: disabled
+key:numberedList:change: rerender
+key:numberedList:reset: disabled
+key:taskList:change: rerender
+key:taskList:reset: disabled
+key:quote:change: rerender
+key:quote:reset: disabled
+key:pastePlainText:change: rerender
+key:pastePlainText:reset: disabled
+key:toggleLineNumbers:change: rerender
+key:toggleLineNumbers:reset: disabled
+key:toggleWordCount:change: rerender
+key:toggleWordCount:reset: disabled
+
+## a conflict, Cancel
+> rerender
+> rerender
+> key ctrl+b: used, default prevented
+> rerender
+(against "Windows")
+## a conflict, a new recording on another row
+> rerender
+> rerender
+> key ctrl+b: used, default prevented
+> rerender
+(against "Windows")
++51     <div class="zb-settings-key-row recording" data-row="key:save" data-label="settings.model.save" data-chord="ctrl+s">
+-51     <div class="zb-settings-key-row" data-row="key:save" data-label="settings.model.save" data-chord="ctrl+s">
++54       <span class="zb-settings-key-current is-recording">
+-54       <span class="zb-settings-key-current">
++62           "settings.sections.recording"
+-62           "settings.sections.change"
++65       <div class="zb-settings-recording" role="status">
++66         "settings.sections.press_the_new_keys_esc"
+## not recording, keys pass
+> key Escape: passed
+> key a: passed
+(against "Windows")
+## the filter typed
+(against "Windows")
++9       <input type="text" class="zb-settings-search-input" data-fk="keys-filter" placeholder="settings.sections.search_shortcuts" aria-label="settings.sections.search_shortcuts_by_name_or" aria-controls="zb-settings-keylist" autocomplete="off" spellcheck="false" .value="tab" .checked=false>
++10       <button type="button" class="zb-settings-search-clear" data-fk="keys-filter-clear" aria-label="settings.sections.clear_the_search" title="settings.sections.clear_esc">
+-9       <input type="text" class="zb-settings-search-input" data-fk="keys-filter" placeholder="settings.sections.search_shortcuts" aria-label="settings.sections.search_shortcuts_by_name_or" aria-controls="zb-settings-keylist" autocomplete="off" spellcheck="false" .value="" .checked=false>
+-10       <button type="button" class="zb-settings-search-clear" data-fk="keys-filter-clear" aria-label="settings.sections.clear_the_search" title="settings.sections.clear_esc" hidden>
++22     "settings.sections.x_shortcuts_match {\"shown\":5}"
++38     <div class="zb-settings-key-row" data-row="key:openFiles" data-label="settings.model.open_files" data-chord="ctrl+o" hidden>
+-37     <div class="zb-settings-key-row" data-row="key:openFiles" data-label="settings.model.open_files" data-chord="ctrl+o">
++52     <div class="zb-settings-key-row" data-row="key:save" data-label="settings.model.save" data-chord="ctrl+s" hidden>
+-51     <div class="zb-settings-key-row" data-row="key:save" data-label="settings.model.save" data-chord="ctrl+s">
++66     <div class="zb-settings-key-row" data-row="key:saveAs" data-label="settings.model.save_as" data-chord="ctrl+shift+s" hidden>
+-65     <div class="zb-settings-key-row" data-row="key:saveAs" data-label="settings.model.save_as" data-chord="ctrl+shift+s">
++142     <div class="zb-settings-key-row" data-row="key:settings" data-label="settings.model.settings" data-chord="ctrl+comma" hidden>
+-141     <div class="zb-settings-key-row" data-row="key:settings" data-label="settings.model.settings" data-chord="ctrl+comma">
++156     <div class="zb-settings-key-row" data-row="key:zoomIn" data-label="settings.model.zoom_in" data-chord="ctrl+plus" hidden>
+-155     <div class="zb-settings-key-row" data-row="key:zoomIn" data-label="settings.model.zoom_in" data-chord="ctrl+plus">
++170     <div class="zb-settings-key-row" data-row="key:zoomOut" data-label="settings.model.zoom_out" data-chord="ctrl+minus" hidden>
+-169     <div class="zb-settings-key-row" data-row="key:zoomOut" data-label="settings.model.zoom_out" data-chord="ctrl+minus">
++184     <div class="zb-settings-key-row" data-row="key:zoomReset" data-label="settings.model.reset_zoom" data-chord="ctrl+0" hidden>
+-183     <div class="zb-settings-key-row" data-row="key:zoomReset" data-label="settings.model.reset_zoom" data-chord="ctrl+0">
++198     <div class="zb-settings-key-row" data-row="key:find" data-label="settings.model.find" data-chord="ctrl+shift+f" hidden>
+-197     <div class="zb-settings-key-row" data-row="key:find" data-label="settings.model.find" data-chord="ctrl+shift+f">
++214     <div class="zb-settings-key-row" data-row="key:findReplace" data-label="settings.model.find_and_replace" data-chord="ctrl+h" hidden>
+-213     <div class="zb-settings-key-row" data-row="key:findReplace" data-label="settings.model.find_and_replace" data-chord="ctrl+h">
++228     <div class="zb-settings-key-row" data-row="key:widthNarrower" data-label="settings.model.narrower_text_column" data-chord="ctrl+alt+arrowleft" hidden>
+-227     <div class="zb-settings-key-row" data-row="key:widthNarrower" data-label="settings.model.narrower_text_column" data-chord="ctrl+alt+arrowleft">
++244     <div class="zb-settings-key-row" data-row="key:widthWider" data-label="settings.model.wider_text_column" data-chord="ctrl+alt+arrowright" hidden>
+-243     <div class="zb-settings-key-row" data-row="key:widthWider" data-label="settings.model.wider_text_column" data-chord="ctrl+alt+arrowright">
++260     <div class="zb-settings-key-row" data-row="key:widthFull" data-label="settings.model.full_width_text_column" data-chord="ctrl+alt+f" hidden>
+-259     <div class="zb-settings-key-row" data-row="key:widthFull" data-label="settings.model.full_width_text_column" data-chord="ctrl+alt+f">
++276     <div class="zb-settings-key-row" data-row="key:undoAgentChange" data-label="settings.model.undo_agent_change" data-chord="ctrl+alt+z" hidden>
+-275     <div class="zb-settings-key-row" data-row="key:undoAgentChange" data-label="settings.model.undo_agent_change" data-chord="ctrl+alt+z">
++292     <div class="zb-settings-key-row" data-row="key:redoAgentChange" data-label="settings.model.redo_agent_change" data-chord="ctrl+alt+shift+z" hidden>
+-291     <div class="zb-settings-key-row" data-row="key:redoAgentChange" data-label="settings.model.redo_agent_change" data-chord="ctrl+alt+shift+z">
++310     <div class="zb-settings-key-row" data-row="key:agentHistory" data-label="settings.model.agent_history" data-chord hidden>
+-309     <div class="zb-settings-key-row" data-row="key:agentHistory" data-label="settings.model.agent_history" data-chord>
++321     <div class="zb-settings-key-row" data-row="key:bold" data-label="settings.model.bold" data-chord="ctrl+b" hidden>
+-320     <div class="zb-settings-key-row" data-row="key:bold" data-label="settings.model.bold" data-chord="ctrl+b">
++335     <div class="zb-settings-key-row" data-row="key:italic" data-label="settings.model.italic" data-chord="ctrl+i" hidden>
+-334     <div class="zb-settings-key-row" data-row="key:italic" data-label="settings.model.italic" data-chord="ctrl+i">
++349     <div class="zb-settings-key-row" data-row="key:strikethrough" data-label="settings.model.strikethrough" data-chord="ctrl+shift+x" hidden>
+-348     <div class="zb-settings-key-row" data-row="key:strikethrough" data-label="settings.model.strikethrough" data-chord="ctrl+shift+x">
++365     <div class="zb-settings-key-row" data-row="key:highlight" data-label="settings.model.highlight_2" data-chord="ctrl+shift+h" hidden>
+-364     <div class="zb-settings-key-row" data-row="key:highlight" data-label="settings.model.highlight_2" data-chord="ctrl+shift+h">
++381     <div class="zb-settings-key-row" data-row="key:inlineCode" data-label="settings.model.inline_code" data-chord="ctrl+e" hidden>
+-380     <div class="zb-settings-key-row" data-row="key:inlineCode" data-label="settings.model.inline_code" data-chord="ctrl+e">
++395     <div class="zb-settings-key-row" data-row="key:link" data-label="settings.model.link" data-chord="ctrl+k" hidden>
+-394     <div class="zb-settings-key-row" data-row="key:link" data-label="settings.model.link" data-chord="ctrl+k">
++409     <div class="zb-settings-key-row" data-row="key:heading1" data-label="settings.model.heading_1" data-chord="ctrl+shift+1" hidden>
+-408     <div class="zb-settings-key-row" data-row="key:heading1" data-label="settings.model.heading_1" data-chord="ctrl+shift+1">
++425     <div class="zb-settings-key-row" data-row="key:heading2" data-label="settings.model.heading_2" data-chord="ctrl+shift+2" hidden>
+-424     <div class="zb-settings-key-row" data-row="key:heading2" data-label="settings.model.heading_2" data-chord="ctrl+shift+2">
++441     <div class="zb-settings-key-row" data-row="key:heading3" data-label="settings.model.heading_3" data-chord="ctrl+shift+3" hidden>
+-440     <div class="zb-settings-key-row" data-row="key:heading3" data-label="settings.model.heading_3" data-chord="ctrl+shift+3">
++457     <div class="zb-settings-key-row" data-row="key:heading4" data-label="settings.model.heading_4" data-chord="ctrl+shift+4" hidden>
+-456     <div class="zb-settings-key-row" data-row="key:heading4" data-label="settings.model.heading_4" data-chord="ctrl+shift+4">
++473     <div class="zb-settings-key-row" data-row="key:heading5" data-label="settings.model.heading_5" data-chord="ctrl+shift+5" hidden>
+-472     <div class="zb-settings-key-row" data-row="key:heading5" data-label="settings.model.heading_5" data-chord="ctrl+shift+5">
++489     <div class="zb-settings-key-row" data-row="key:heading6" data-label="settings.model.heading_6" data-chord="ctrl+shift+6" hidden>
+-488     <div class="zb-settings-key-row" data-row="key:heading6" data-label="settings.model.heading_6" data-chord="ctrl+shift+6">
++505     <div class="zb-settings-key-row" data-row="key:normalText" data-label="settings.model.normal_text" data-chord="ctrl+shift+0" hidden>
+-504     <div class="zb-settings-key-row" data-row="key:normalText" data-label="settings.model.normal_text" data-chord="ctrl+shift+0">
++521     <div class="zb-settings-key-row" data-row="key:bulletList" data-label="settings.model.bullet_list" data-chord="ctrl+shift+8" hidden>
+-520     <div class="zb-settings-key-row" data-row="key:bulletList" data-label="settings.model.bullet_list" data-chord="ctrl+shift+8">
++537     <div class="zb-settings-key-row" data-row="key:numberedList" data-label="settings.model.numbered_list" data-chord="ctrl+shift+7" hidden>
+-536     <div class="zb-settings-key-row" data-row="key:numberedList" data-label="settings.model.numbered_list" data-chord="ctrl+shift+7">
++553     <div class="zb-settings-key-row" data-row="key:taskList" data-label="settings.model.task_list" data-chord="ctrl+shift+9" hidden>
+-552     <div class="zb-settings-key-row" data-row="key:taskList" data-label="settings.model.task_list" data-chord="ctrl+shift+9">
++569     <div class="zb-settings-key-row" data-row="key:quote" data-label="settings.model.quote" data-chord="ctrl+shift+period" hidden>
+-568     <div class="zb-settings-key-row" data-row="key:quote" data-label="settings.model.quote" data-chord="ctrl+shift+period">
++585     <div class="zb-settings-key-row" data-row="key:pastePlainText" data-label="settings.model.paste_as_plain_text" data-chord="ctrl+shift+v" hidden>
+-584     <div class="zb-settings-key-row" data-row="key:pastePlainText" data-label="settings.model.paste_as_plain_text" data-chord="ctrl+shift+v">
++601     <div class="zb-settings-key-row" data-row="key:toggleLineNumbers" data-label="settings.model.show_or_hide_line_numbers" data-chord hidden>
+-600     <div class="zb-settings-key-row" data-row="key:toggleLineNumbers" data-label="settings.model.show_or_hide_line_numbers" data-chord>
++612     <div class="zb-settings-key-row" data-row="key:toggleWordCount" data-label="settings.model.show_or_hide_the_word" data-chord hidden>
+-611     <div class="zb-settings-key-row" data-row="key:toggleWordCount" data-label="settings.model.show_or_hide_the_word" data-chord>
++624     "settings.sections.no_shortcut_matches_x {\"text\":\"tab\"}"
+-623     "settings.sections.no_shortcut_matches_x {\"text\":\"\"}"
+## the filter typed, one match
+(against "Windows")
++9       <input type="text" class="zb-settings-search-input" data-fk="keys-filter" placeholder="settings.sections.search_shortcuts" aria-label="settings.sections.search_shortcuts_by_name_or" aria-controls="zb-settings-keylist" autocomplete="off" spellcheck="false" .value="ctrl+shift+f" .checked=false>
++10       <button type="button" class="zb-settings-search-clear" data-fk="keys-filter-clear" aria-label="settings.sections.clear_the_search" title="settings.sections.clear_esc">
+-9       <input type="text" class="zb-settings-search-input" data-fk="keys-filter" placeholder="settings.sections.search_shortcuts" aria-label="settings.sections.search_shortcuts_by_name_or" aria-controls="zb-settings-keylist" autocomplete="off" spellcheck="false" .value="" .checked=false>
+-10       <button type="button" class="zb-settings-search-clear" data-fk="keys-filter-clear" aria-label="settings.sections.clear_the_search" title="settings.sections.clear_esc" hidden>
++22     "settings.sections.1_shortcut_matches"
++24     <div class="zb-settings-key-row" data-row="key:newTab" data-label="settings.model.new_tab" data-chord="ctrl+n" hidden>
+-23     <div class="zb-settings-key-row" data-row="key:newTab" data-label="settings.model.new_tab" data-chord="ctrl+n">
++38     <div class="zb-settings-key-row" data-row="key:openFiles" data-label="settings.model.open_files" data-chord="ctrl+o" hidden>
+-37     <div class="zb-settings-key-row" data-row="key:openFiles" data-label="settings.model.open_files" data-chord="ctrl+o">
++52     <div class="zb-settings-key-row" data-row="key:save" data-label="settings.model.save" data-chord="ctrl+s" hidden>
+-51     <div class="zb-settings-key-row" data-row="key:save" data-label="settings.model.save" data-chord="ctrl+s">
++66     <div class="zb-settings-key-row" data-row="key:saveAs" data-label="settings.model.save_as" data-chord="ctrl+shift+s" hidden>
+-65     <div class="zb-settings-key-row" data-row="key:saveAs" data-label="settings.model.save_as" data-chord="ctrl+shift+s">
++82     <div class="zb-settings-key-row" data-row="key:closeTab" data-label="settings.model.close_tab" data-chord="ctrl+w" hidden>
+-81     <div class="zb-settings-key-row" data-row="key:closeTab" data-label="settings.model.close_tab" data-chord="ctrl+w">
++96     <div class="zb-settings-key-row" data-row="key:reopenClosedTab" data-label="settings.model.reopen_closed_tab" data-chord="ctrl+shift+t" hidden>
+-95     <div class="zb-settings-key-row" data-row="key:reopenClosedTab" data-label="settings.model.reopen_closed_tab" data-chord="ctrl+shift+t">
++112     <div class="zb-settings-key-row" data-row="key:nextTab" data-label="settings.model.next_tab" data-chord="ctrl+tab" hidden>
+-111     <div class="zb-settings-key-row" data-row="key:nextTab" data-label="settings.model.next_tab" data-chord="ctrl+tab">
++126     <div class="zb-settings-key-row" data-row="key:previousTab" data-label="settings.model.previous_tab" data-chord="ctrl+shift+tab" hidden>
+-125     <div class="zb-settings-key-row" data-row="key:previousTab" data-label="settings.model.previous_tab" data-chord="ctrl+shift+tab">
++142     <div class="zb-settings-key-row" data-row="key:settings" data-label="settings.model.settings" data-chord="ctrl+comma" hidden>
+-141     <div class="zb-settings-key-row" data-row="key:settings" data-label="settings.model.settings" data-chord="ctrl+comma">
++156     <div class="zb-settings-key-row" data-row="key:zoomIn" data-label="settings.model.zoom_in" data-chord="ctrl+plus" hidden>
+-155     <div class="zb-settings-key-row" data-row="key:zoomIn" data-label="settings.model.zoom_in" data-chord="ctrl+plus">
++170     <div class="zb-settings-key-row" data-row="key:zoomOut" data-label="settings.model.zoom_out" data-chord="ctrl+minus" hidden>
+-169     <div class="zb-settings-key-row" data-row="key:zoomOut" data-label="settings.model.zoom_out" data-chord="ctrl+minus">
++184     <div class="zb-settings-key-row" data-row="key:zoomReset" data-label="settings.model.reset_zoom" data-chord="ctrl+0" hidden>
+-183     <div class="zb-settings-key-row" data-row="key:zoomReset" data-label="settings.model.reset_zoom" data-chord="ctrl+0">
++214     <div class="zb-settings-key-row" data-row="key:findReplace" data-label="settings.model.find_and_replace" data-chord="ctrl+h" hidden>
+-213     <div class="zb-settings-key-row" data-row="key:findReplace" data-label="settings.model.find_and_replace" data-chord="ctrl+h">
++228     <div class="zb-settings-key-row" data-row="key:widthNarrower" data-label="settings.model.narrower_text_column" data-chord="ctrl+alt+arrowleft" hidden>
+-227     <div class="zb-settings-key-row" data-row="key:widthNarrower" data-label="settings.model.narrower_text_column" data-chord="ctrl+alt+arrowleft">
++244     <div class="zb-settings-key-row" data-row="key:widthWider" data-label="settings.model.wider_text_column" data-chord="ctrl+alt+arrowright" hidden>
+-243     <div class="zb-settings-key-row" data-row="key:widthWider" data-label="settings.model.wider_text_column" data-chord="ctrl+alt+arrowright">
++260     <div class="zb-settings-key-row" data-row="key:widthFull" data-label="settings.model.full_width_text_column" data-chord="ctrl+alt+f" hidden>
+-259     <div class="zb-settings-key-row" data-row="key:widthFull" data-label="settings.model.full_width_text_column" data-chord="ctrl+alt+f">
++276     <div class="zb-settings-key-row" data-row="key:undoAgentChange" data-label="settings.model.undo_agent_change" data-chord="ctrl+alt+z" hidden>
+-275     <div class="zb-settings-key-row" data-row="key:undoAgentChange" data-label="settings.model.undo_agent_change" data-chord="ctrl+alt+z">
++292     <div class="zb-settings-key-row" data-row="key:redoAgentChange" data-label="settings.model.redo_agent_change" data-chord="ctrl+alt+shift+z" hidden>
+-291     <div class="zb-settings-key-row" data-row="key:redoAgentChange" data-label="settings.model.redo_agent_change" data-chord="ctrl+alt+shift+z">
++310     <div class="zb-settings-key-row" data-row="key:agentHistory" data-label="settings.model.agent_history" data-chord hidden>
+-309     <div class="zb-settings-key-row" data-row="key:agentHistory" data-label="settings.model.agent_history" data-chord>
++321     <div class="zb-settings-key-row" data-row="key:bold" data-label="settings.model.bold" data-chord="ctrl+b" hidden>
+-320     <div class="zb-settings-key-row" data-row="key:bold" data-label="settings.model.bold" data-chord="ctrl+b">
++335     <div class="zb-settings-key-row" data-row="key:italic" data-label="settings.model.italic" data-chord="ctrl+i" hidden>
+-334     <div class="zb-settings-key-row" data-row="key:italic" data-label="settings.model.italic" data-chord="ctrl+i">
++349     <div class="zb-settings-key-row" data-row="key:strikethrough" data-label="settings.model.strikethrough" data-chord="ctrl+shift+x" hidden>
+-348     <div class="zb-settings-key-row" data-row="key:strikethrough" data-label="settings.model.strikethrough" data-chord="ctrl+shift+x">
++365     <div class="zb-settings-key-row" data-row="key:highlight" data-label="settings.model.highlight_2" data-chord="ctrl+shift+h" hidden>
+-364     <div class="zb-settings-key-row" data-row="key:highlight" data-label="settings.model.highlight_2" data-chord="ctrl+shift+h">
++381     <div class="zb-settings-key-row" data-row="key:inlineCode" data-label="settings.model.inline_code" data-chord="ctrl+e" hidden>
+-380     <div class="zb-settings-key-row" data-row="key:inlineCode" data-label="settings.model.inline_code" data-chord="ctrl+e">
++395     <div class="zb-settings-key-row" data-row="key:link" data-label="settings.model.link" data-chord="ctrl+k" hidden>
+-394     <div class="zb-settings-key-row" data-row="key:link" data-label="settings.model.link" data-chord="ctrl+k">
++409     <div class="zb-settings-key-row" data-row="key:heading1" data-label="settings.model.heading_1" data-chord="ctrl+shift+1" hidden>
+-408     <div class="zb-settings-key-row" data-row="key:heading1" data-label="settings.model.heading_1" data-chord="ctrl+shift+1">
++425     <div class="zb-settings-key-row" data-row="key:heading2" data-label="settings.model.heading_2" data-chord="ctrl+shift+2" hidden>
+-424     <div class="zb-settings-key-row" data-row="key:heading2" data-label="settings.model.heading_2" data-chord="ctrl+shift+2">
++441     <div class="zb-settings-key-row" data-row="key:heading3" data-label="settings.model.heading_3" data-chord="ctrl+shift+3" hidden>
+-440     <div class="zb-settings-key-row" data-row="key:heading3" data-label="settings.model.heading_3" data-chord="ctrl+shift+3">
++457     <div class="zb-settings-key-row" data-row="key:heading4" data-label="settings.model.heading_4" data-chord="ctrl+shift+4" hidden>
+-456     <div class="zb-settings-key-row" data-row="key:heading4" data-label="settings.model.heading_4" data-chord="ctrl+shift+4">
++473     <div class="zb-settings-key-row" data-row="key:heading5" data-label="settings.model.heading_5" data-chord="ctrl+shift+5" hidden>
+-472     <div class="zb-settings-key-row" data-row="key:heading5" data-label="settings.model.heading_5" data-chord="ctrl+shift+5">
++489     <div class="zb-settings-key-row" data-row="key:heading6" data-label="settings.model.heading_6" data-chord="ctrl+shift+6" hidden>
+-488     <div class="zb-settings-key-row" data-row="key:heading6" data-label="settings.model.heading_6" data-chord="ctrl+shift+6">
++505     <div class="zb-settings-key-row" data-row="key:normalText" data-label="settings.model.normal_text" data-chord="ctrl+shift+0" hidden>
+-504     <div class="zb-settings-key-row" data-row="key:normalText" data-label="settings.model.normal_text" data-chord="ctrl+shift+0">
++521     <div class="zb-settings-key-row" data-row="key:bulletList" data-label="settings.model.bullet_list" data-chord="ctrl+shift+8" hidden>
+-520     <div class="zb-settings-key-row" data-row="key:bulletList" data-label="settings.model.bullet_list" data-chord="ctrl+shift+8">
++537     <div class="zb-settings-key-row" data-row="key:numberedList" data-label="settings.model.numbered_list" data-chord="ctrl+shift+7" hidden>
+-536     <div class="zb-settings-key-row" data-row="key:numberedList" data-label="settings.model.numbered_list" data-chord="ctrl+shift+7">
++553     <div class="zb-settings-key-row" data-row="key:taskList" data-label="settings.model.task_list" data-chord="ctrl+shift+9" hidden>
+-552     <div class="zb-settings-key-row" data-row="key:taskList" data-label="settings.model.task_list" data-chord="ctrl+shift+9">
++569     <div class="zb-settings-key-row" data-row="key:quote" data-label="settings.model.quote" data-chord="ctrl+shift+period" hidden>
+-568     <div class="zb-settings-key-row" data-row="key:quote" data-label="settings.model.quote" data-chord="ctrl+shift+period">
++585     <div class="zb-settings-key-row" data-row="key:pastePlainText" data-label="settings.model.paste_as_plain_text" data-chord="ctrl+shift+v" hidden>
+-584     <div class="zb-settings-key-row" data-row="key:pastePlainText" data-label="settings.model.paste_as_plain_text" data-chord="ctrl+shift+v">
++601     <div class="zb-settings-key-row" data-row="key:toggleLineNumbers" data-label="settings.model.show_or_hide_line_numbers" data-chord hidden>
+-600     <div class="zb-settings-key-row" data-row="key:toggleLineNumbers" data-label="settings.model.show_or_hide_line_numbers" data-chord>
++612     <div class="zb-settings-key-row" data-row="key:toggleWordCount" data-label="settings.model.show_or_hide_the_word" data-chord hidden>
+-611     <div class="zb-settings-key-row" data-row="key:toggleWordCount" data-label="settings.model.show_or_hide_the_word" data-chord>
++624     "settings.sections.no_shortcut_matches_x {\"text\":\"ctrl+shift+f\"}"
+-623     "settings.sections.no_shortcut_matches_x {\"text\":\"\"}"
+## the filter typed, no match
+(against "Windows")
++9       <input type="text" class="zb-settings-search-input" data-fk="keys-filter" placeholder="settings.sections.search_shortcuts" aria-label="settings.sections.search_shortcuts_by_name_or" aria-controls="zb-settings-keylist" autocomplete="off" spellcheck="false" .value="nothing like this" .checked=false>
++10       <button type="button" class="zb-settings-search-clear" data-fk="keys-filter-clear" aria-label="settings.sections.clear_the_search" title="settings.sections.clear_esc">
+-9       <input type="text" class="zb-settings-search-input" data-fk="keys-filter" placeholder="settings.sections.search_shortcuts" aria-label="settings.sections.search_shortcuts_by_name_or" aria-controls="zb-settings-keylist" autocomplete="off" spellcheck="false" .value="" .checked=false>
+-10       <button type="button" class="zb-settings-search-clear" data-fk="keys-filter-clear" aria-label="settings.sections.clear_the_search" title="settings.sections.clear_esc" hidden>
++22     "settings.sections.x_shortcuts_match {\"shown\":0}"
++24     <div class="zb-settings-key-row" data-row="key:newTab" data-label="settings.model.new_tab" data-chord="ctrl+n" hidden>
+-23     <div class="zb-settings-key-row" data-row="key:newTab" data-label="settings.model.new_tab" data-chord="ctrl+n">
++38     <div class="zb-settings-key-row" data-row="key:openFiles" data-label="settings.model.open_files" data-chord="ctrl+o" hidden>
+-37     <div class="zb-settings-key-row" data-row="key:openFiles" data-label="settings.model.open_files" data-chord="ctrl+o">
++52     <div class="zb-settings-key-row" data-row="key:save" data-label="settings.model.save" data-chord="ctrl+s" hidden>
+-51     <div class="zb-settings-key-row" data-row="key:save" data-label="settings.model.save" data-chord="ctrl+s">
++66     <div class="zb-settings-key-row" data-row="key:saveAs" data-label="settings.model.save_as" data-chord="ctrl+shift+s" hidden>
+-65     <div class="zb-settings-key-row" data-row="key:saveAs" data-label="settings.model.save_as" data-chord="ctrl+shift+s">
++82     <div class="zb-settings-key-row" data-row="key:closeTab" data-label="settings.model.close_tab" data-chord="ctrl+w" hidden>
+-81     <div class="zb-settings-key-row" data-row="key:closeTab" data-label="settings.model.close_tab" data-chord="ctrl+w">
++96     <div class="zb-settings-key-row" data-row="key:reopenClosedTab" data-label="settings.model.reopen_closed_tab" data-chord="ctrl+shift+t" hidden>
+-95     <div class="zb-settings-key-row" data-row="key:reopenClosedTab" data-label="settings.model.reopen_closed_tab" data-chord="ctrl+shift+t">
++112     <div class="zb-settings-key-row" data-row="key:nextTab" data-label="settings.model.next_tab" data-chord="ctrl+tab" hidden>
+-111     <div class="zb-settings-key-row" data-row="key:nextTab" data-label="settings.model.next_tab" data-chord="ctrl+tab">
++126     <div class="zb-settings-key-row" data-row="key:previousTab" data-label="settings.model.previous_tab" data-chord="ctrl+shift+tab" hidden>
+-125     <div class="zb-settings-key-row" data-row="key:previousTab" data-label="settings.model.previous_tab" data-chord="ctrl+shift+tab">
++142     <div class="zb-settings-key-row" data-row="key:settings" data-label="settings.model.settings" data-chord="ctrl+comma" hidden>
+-141     <div class="zb-settings-key-row" data-row="key:settings" data-label="settings.model.settings" data-chord="ctrl+comma">
++156     <div class="zb-settings-key-row" data-row="key:zoomIn" data-label="settings.model.zoom_in" data-chord="ctrl+plus" hidden>
+-155     <div class="zb-settings-key-row" data-row="key:zoomIn" data-label="settings.model.zoom_in" data-chord="ctrl+plus">
++170     <div class="zb-settings-key-row" data-row="key:zoomOut" data-label="settings.model.zoom_out" data-chord="ctrl+minus" hidden>
+-169     <div class="zb-settings-key-row" data-row="key:zoomOut" data-label="settings.model.zoom_out" data-chord="ctrl+minus">
++184     <div class="zb-settings-key-row" data-row="key:zoomReset" data-label="settings.model.reset_zoom" data-chord="ctrl+0" hidden>
+-183     <div class="zb-settings-key-row" data-row="key:zoomReset" data-label="settings.model.reset_zoom" data-chord="ctrl+0">
++198     <div class="zb-settings-key-row" data-row="key:find" data-label="settings.model.find" data-chord="ctrl+shift+f" hidden>
+-197     <div class="zb-settings-key-row" data-row="key:find" data-label="settings.model.find" data-chord="ctrl+shift+f">
++214     <div class="zb-settings-key-row" data-row="key:findReplace" data-label="settings.model.find_and_replace" data-chord="ctrl+h" hidden>
+-213     <div class="zb-settings-key-row" data-row="key:findReplace" data-label="settings.model.find_and_replace" data-chord="ctrl+h">
++228     <div class="zb-settings-key-row" data-row="key:widthNarrower" data-label="settings.model.narrower_text_column" data-chord="ctrl+alt+arrowleft" hidden>
+-227     <div class="zb-settings-key-row" data-row="key:widthNarrower" data-label="settings.model.narrower_text_column" data-chord="ctrl+alt+arrowleft">
++244     <div class="zb-settings-key-row" data-row="key:widthWider" data-label="settings.model.wider_text_column" data-chord="ctrl+alt+arrowright" hidden>
+-243     <div class="zb-settings-key-row" data-row="key:widthWider" data-label="settings.model.wider_text_column" data-chord="ctrl+alt+arrowright">
++260     <div class="zb-settings-key-row" data-row="key:widthFull" data-label="settings.model.full_width_text_column" data-chord="ctrl+alt+f" hidden>
+-259     <div class="zb-settings-key-row" data-row="key:widthFull" data-label="settings.model.full_width_text_column" data-chord="ctrl+alt+f">
++276     <div class="zb-settings-key-row" data-row="key:undoAgentChange" data-label="settings.model.undo_agent_change" data-chord="ctrl+alt+z" hidden>
+-275     <div class="zb-settings-key-row" data-row="key:undoAgentChange" data-label="settings.model.undo_agent_change" data-chord="ctrl+alt+z">
++292     <div class="zb-settings-key-row" data-row="key:redoAgentChange" data-label="settings.model.redo_agent_change" data-chord="ctrl+alt+shift+z" hidden>
+-291     <div class="zb-settings-key-row" data-row="key:redoAgentChange" data-label="settings.model.redo_agent_change" data-chord="ctrl+alt+shift+z">
++310     <div class="zb-settings-key-row" data-row="key:agentHistory" data-label="settings.model.agent_history" data-chord hidden>
+-309     <div class="zb-settings-key-row" data-row="key:agentHistory" data-label="settings.model.agent_history" data-chord>
++321     <div class="zb-settings-key-row" data-row="key:bold" data-label="settings.model.bold" data-chord="ctrl+b" hidden>
+-320     <div class="zb-settings-key-row" data-row="key:bold" data-label="settings.model.bold" data-chord="ctrl+b">
++335     <div class="zb-settings-key-row" data-row="key:italic" data-label="settings.model.italic" data-chord="ctrl+i" hidden>
+-334     <div class="zb-settings-key-row" data-row="key:italic" data-label="settings.model.italic" data-chord="ctrl+i">
++349     <div class="zb-settings-key-row" data-row="key:strikethrough" data-label="settings.model.strikethrough" data-chord="ctrl+shift+x" hidden>
+-348     <div class="zb-settings-key-row" data-row="key:strikethrough" data-label="settings.model.strikethrough" data-chord="ctrl+shift+x">
++365     <div class="zb-settings-key-row" data-row="key:highlight" data-label="settings.model.highlight_2" data-chord="ctrl+shift+h" hidden>
+-364     <div class="zb-settings-key-row" data-row="key:highlight" data-label="settings.model.highlight_2" data-chord="ctrl+shift+h">
++381     <div class="zb-settings-key-row" data-row="key:inlineCode" data-label="settings.model.inline_code" data-chord="ctrl+e" hidden>
+-380     <div class="zb-settings-key-row" data-row="key:inlineCode" data-label="settings.model.inline_code" data-chord="ctrl+e">
++395     <div class="zb-settings-key-row" data-row="key:link" data-label="settings.model.link" data-chord="ctrl+k" hidden>
+-394     <div class="zb-settings-key-row" data-row="key:link" data-label="settings.model.link" data-chord="ctrl+k">
++409     <div class="zb-settings-key-row" data-row="key:heading1" data-label="settings.model.heading_1" data-chord="ctrl+shift+1" hidden>
+-408     <div class="zb-settings-key-row" data-row="key:heading1" data-label="settings.model.heading_1" data-chord="ctrl+shift+1">
++425     <div class="zb-settings-key-row" data-row="key:heading2" data-label="settings.model.heading_2" data-chord="ctrl+shift+2" hidden>
+-424     <div class="zb-settings-key-row" data-row="key:heading2" data-label="settings.model.heading_2" data-chord="ctrl+shift+2">
++441     <div class="zb-settings-key-row" data-row="key:heading3" data-label="settings.model.heading_3" data-chord="ctrl+shift+3" hidden>
+-440     <div class="zb-settings-key-row" data-row="key:heading3" data-label="settings.model.heading_3" data-chord="ctrl+shift+3">
++457     <div class="zb-settings-key-row" data-row="key:heading4" data-label="settings.model.heading_4" data-chord="ctrl+shift+4" hidden>
+-456     <div class="zb-settings-key-row" data-row="key:heading4" data-label="settings.model.heading_4" data-chord="ctrl+shift+4">
++473     <div class="zb-settings-key-row" data-row="key:heading5" data-label="settings.model.heading_5" data-chord="ctrl+shift+5" hidden>
+-472     <div class="zb-settings-key-row" data-row="key:heading5" data-label="settings.model.heading_5" data-chord="ctrl+shift+5">
++489     <div class="zb-settings-key-row" data-row="key:heading6" data-label="settings.model.heading_6" data-chord="ctrl+shift+6" hidden>
+-488     <div class="zb-settings-key-row" data-row="key:heading6" data-label="settings.model.heading_6" data-chord="ctrl+shift+6">
++505     <div class="zb-settings-key-row" data-row="key:normalText" data-label="settings.model.normal_text" data-chord="ctrl+shift+0" hidden>
+-504     <div class="zb-settings-key-row" data-row="key:normalText" data-label="settings.model.normal_text" data-chord="ctrl+shift+0">
++521     <div class="zb-settings-key-row" data-row="key:bulletList" data-label="settings.model.bullet_list" data-chord="ctrl+shift+8" hidden>
+-520     <div class="zb-settings-key-row" data-row="key:bulletList" data-label="settings.model.bullet_list" data-chord="ctrl+shift+8">
++537     <div class="zb-settings-key-row" data-row="key:numberedList" data-label="settings.model.numbered_list" data-chord="ctrl+shift+7" hidden>
+-536     <div class="zb-settings-key-row" data-row="key:numberedList" data-label="settings.model.numbered_list" data-chord="ctrl+shift+7">
++553     <div class="zb-settings-key-row" data-row="key:taskList" data-label="settings.model.task_list" data-chord="ctrl+shift+9" hidden>
+-552     <div class="zb-settings-key-row" data-row="key:taskList" data-label="settings.model.task_list" data-chord="ctrl+shift+9">
++569     <div class="zb-settings-key-row" data-row="key:quote" data-label="settings.model.quote" data-chord="ctrl+shift+period" hidden>
+-568     <div class="zb-settings-key-row" data-row="key:quote" data-label="settings.model.quote" data-chord="ctrl+shift+period">
++585     <div class="zb-settings-key-row" data-row="key:pastePlainText" data-label="settings.model.paste_as_plain_text" data-chord="ctrl+shift+v" hidden>
+-584     <div class="zb-settings-key-row" data-row="key:pastePlainText" data-label="settings.model.paste_as_plain_text" data-chord="ctrl+shift+v">
++601     <div class="zb-settings-key-row" data-row="key:toggleLineNumbers" data-label="settings.model.show_or_hide_line_numbers" data-chord hidden>
+-600     <div class="zb-settings-key-row" data-row="key:toggleLineNumbers" data-label="settings.model.show_or_hide_line_numbers" data-chord>
++612     <div class="zb-settings-key-row" data-row="key:toggleWordCount" data-label="settings.model.show_or_hide_the_word" data-chord hidden>
+-611     <div class="zb-settings-key-row" data-row="key:toggleWordCount" data-label="settings.model.show_or_hide_the_word" data-chord>
++623   <div class="zb-settings-search-empty zb-settings-muted">
++624     "settings.sections.no_shortcut_matches_x {\"text\":\"nothing like this\"}"
+-622   <div class="zb-settings-search-empty zb-settings-muted" hidden>
+-623     "settings.sections.no_shortcut_matches_x {\"text\":\"\"}"
+## the filter typed, then cleared
+(against "Windows")
+## the filter from the Settings search
+(against "Windows")
++9       <input type="text" class="zb-settings-search-input" data-fk="keys-filter" placeholder="settings.sections.search_shortcuts" aria-label="settings.sections.search_shortcuts_by_name_or" aria-controls="zb-settings-keylist" autocomplete="off" spellcheck="false" .value="zoom" .checked=false>
++10       <button type="button" class="zb-settings-search-clear" data-fk="keys-filter-clear" aria-label="settings.sections.clear_the_search" title="settings.sections.clear_esc">
+-9       <input type="text" class="zb-settings-search-input" data-fk="keys-filter" placeholder="settings.sections.search_shortcuts" aria-label="settings.sections.search_shortcuts_by_name_or" aria-controls="zb-settings-keylist" autocomplete="off" spellcheck="false" .value="" .checked=false>
+-10       <button type="button" class="zb-settings-search-clear" data-fk="keys-filter-clear" aria-label="settings.sections.clear_the_search" title="settings.sections.clear_esc" hidden>
++22     "settings.sections.x_shortcuts_match {\"shown\":3}"
++24     <div class="zb-settings-key-row" data-row="key:newTab" data-label="settings.model.new_tab" data-chord="ctrl+n" hidden>
+-23     <div class="zb-settings-key-row" data-row="key:newTab" data-label="settings.model.new_tab" data-chord="ctrl+n">
++38     <div class="zb-settings-key-row" data-row="key:openFiles" data-label="settings.model.open_files" data-chord="ctrl+o" hidden>
+-37     <div class="zb-settings-key-row" data-row="key:openFiles" data-label="settings.model.open_files" data-chord="ctrl+o">
++52     <div class="zb-settings-key-row" data-row="key:save" data-label="settings.model.save" data-chord="ctrl+s" hidden>
+-51     <div class="zb-settings-key-row" data-row="key:save" data-label="settings.model.save" data-chord="ctrl+s">
++66     <div class="zb-settings-key-row" data-row="key:saveAs" data-label="settings.model.save_as" data-chord="ctrl+shift+s" hidden>
+-65     <div class="zb-settings-key-row" data-row="key:saveAs" data-label="settings.model.save_as" data-chord="ctrl+shift+s">
++82     <div class="zb-settings-key-row" data-row="key:closeTab" data-label="settings.model.close_tab" data-chord="ctrl+w" hidden>
+-81     <div class="zb-settings-key-row" data-row="key:closeTab" data-label="settings.model.close_tab" data-chord="ctrl+w">
++96     <div class="zb-settings-key-row" data-row="key:reopenClosedTab" data-label="settings.model.reopen_closed_tab" data-chord="ctrl+shift+t" hidden>
+-95     <div class="zb-settings-key-row" data-row="key:reopenClosedTab" data-label="settings.model.reopen_closed_tab" data-chord="ctrl+shift+t">
++112     <div class="zb-settings-key-row" data-row="key:nextTab" data-label="settings.model.next_tab" data-chord="ctrl+tab" hidden>
+-111     <div class="zb-settings-key-row" data-row="key:nextTab" data-label="settings.model.next_tab" data-chord="ctrl+tab">
++126     <div class="zb-settings-key-row" data-row="key:previousTab" data-label="settings.model.previous_tab" data-chord="ctrl+shift+tab" hidden>
+-125     <div class="zb-settings-key-row" data-row="key:previousTab" data-label="settings.model.previous_tab" data-chord="ctrl+shift+tab">
++142     <div class="zb-settings-key-row" data-row="key:settings" data-label="settings.model.settings" data-chord="ctrl+comma" hidden>
+-141     <div class="zb-settings-key-row" data-row="key:settings" data-label="settings.model.settings" data-chord="ctrl+comma">
++198     <div class="zb-settings-key-row" data-row="key:find" data-label="settings.model.find" data-chord="ctrl+shift+f" hidden>
+-197     <div class="zb-settings-key-row" data-row="key:find" data-label="settings.model.find" data-chord="ctrl+shift+f">
++214     <div class="zb-settings-key-row" data-row="key:findReplace" data-label="settings.model.find_and_replace" data-chord="ctrl+h" hidden>
+-213     <div class="zb-settings-key-row" data-row="key:findReplace" data-label="settings.model.find_and_replace" data-chord="ctrl+h">
++228     <div class="zb-settings-key-row" data-row="key:widthNarrower" data-label="settings.model.narrower_text_column" data-chord="ctrl+alt+arrowleft" hidden>
+-227     <div class="zb-settings-key-row" data-row="key:widthNarrower" data-label="settings.model.narrower_text_column" data-chord="ctrl+alt+arrowleft">
++244     <div class="zb-settings-key-row" data-row="key:widthWider" data-label="settings.model.wider_text_column" data-chord="ctrl+alt+arrowright" hidden>
+-243     <div class="zb-settings-key-row" data-row="key:widthWider" data-label="settings.model.wider_text_column" data-chord="ctrl+alt+arrowright">
++260     <div class="zb-settings-key-row" data-row="key:widthFull" data-label="settings.model.full_width_text_column" data-chord="ctrl+alt+f" hidden>
+-259     <div class="zb-settings-key-row" data-row="key:widthFull" data-label="settings.model.full_width_text_column" data-chord="ctrl+alt+f">
++276     <div class="zb-settings-key-row" data-row="key:undoAgentChange" data-label="settings.model.undo_agent_change" data-chord="ctrl+alt+z" hidden>
+-275     <div class="zb-settings-key-row" data-row="key:undoAgentChange" data-label="settings.model.undo_agent_change" data-chord="ctrl+alt+z">
++292     <div class="zb-settings-key-row" data-row="key:redoAgentChange" data-label="settings.model.redo_agent_change" data-chord="ctrl+alt+shift+z" hidden>
+-291     <div class="zb-settings-key-row" data-row="key:redoAgentChange" data-label="settings.model.redo_agent_change" data-chord="ctrl+alt+shift+z">
++310     <div class="zb-settings-key-row" data-row="key:agentHistory" data-label="settings.model.agent_history" data-chord hidden>
+-309     <div class="zb-settings-key-row" data-row="key:agentHistory" data-label="settings.model.agent_history" data-chord>
++321     <div class="zb-settings-key-row" data-row="key:bold" data-label="settings.model.bold" data-chord="ctrl+b" hidden>
+-320     <div class="zb-settings-key-row" data-row="key:bold" data-label="settings.model.bold" data-chord="ctrl+b">
++335     <div class="zb-settings-key-row" data-row="key:italic" data-label="settings.model.italic" data-chord="ctrl+i" hidden>
+-334     <div class="zb-settings-key-row" data-row="key:italic" data-label="settings.model.italic" data-chord="ctrl+i">
++349     <div class="zb-settings-key-row" data-row="key:strikethrough" data-label="settings.model.strikethrough" data-chord="ctrl+shift+x" hidden>
+-348     <div class="zb-settings-key-row" data-row="key:strikethrough" data-label="settings.model.strikethrough" data-chord="ctrl+shift+x">
++365     <div class="zb-settings-key-row" data-row="key:highlight" data-label="settings.model.highlight_2" data-chord="ctrl+shift+h" hidden>
+-364     <div class="zb-settings-key-row" data-row="key:highlight" data-label="settings.model.highlight_2" data-chord="ctrl+shift+h">
++381     <div class="zb-settings-key-row" data-row="key:inlineCode" data-label="settings.model.inline_code" data-chord="ctrl+e" hidden>
+-380     <div class="zb-settings-key-row" data-row="key:inlineCode" data-label="settings.model.inline_code" data-chord="ctrl+e">
++395     <div class="zb-settings-key-row" data-row="key:link" data-label="settings.model.link" data-chord="ctrl+k" hidden>
+-394     <div class="zb-settings-key-row" data-row="key:link" data-label="settings.model.link" data-chord="ctrl+k">
++409     <div class="zb-settings-key-row" data-row="key:heading1" data-label="settings.model.heading_1" data-chord="ctrl+shift+1" hidden>
+-408     <div class="zb-settings-key-row" data-row="key:heading1" data-label="settings.model.heading_1" data-chord="ctrl+shift+1">
++425     <div class="zb-settings-key-row" data-row="key:heading2" data-label="settings.model.heading_2" data-chord="ctrl+shift+2" hidden>
+-424     <div class="zb-settings-key-row" data-row="key:heading2" data-label="settings.model.heading_2" data-chord="ctrl+shift+2">
++441     <div class="zb-settings-key-row" data-row="key:heading3" data-label="settings.model.heading_3" data-chord="ctrl+shift+3" hidden>
+-440     <div class="zb-settings-key-row" data-row="key:heading3" data-label="settings.model.heading_3" data-chord="ctrl+shift+3">
++457     <div class="zb-settings-key-row" data-row="key:heading4" data-label="settings.model.heading_4" data-chord="ctrl+shift+4" hidden>
+-456     <div class="zb-settings-key-row" data-row="key:heading4" data-label="settings.model.heading_4" data-chord="ctrl+shift+4">
++473     <div class="zb-settings-key-row" data-row="key:heading5" data-label="settings.model.heading_5" data-chord="ctrl+shift+5" hidden>
+-472     <div class="zb-settings-key-row" data-row="key:heading5" data-label="settings.model.heading_5" data-chord="ctrl+shift+5">
++489     <div class="zb-settings-key-row" data-row="key:heading6" data-label="settings.model.heading_6" data-chord="ctrl+shift+6" hidden>
+-488     <div class="zb-settings-key-row" data-row="key:heading6" data-label="settings.model.heading_6" data-chord="ctrl+shift+6">
++505     <div class="zb-settings-key-row" data-row="key:normalText" data-label="settings.model.normal_text" data-chord="ctrl+shift+0" hidden>
+-504     <div class="zb-settings-key-row" data-row="key:normalText" data-label="settings.model.normal_text" data-chord="ctrl+shift+0">
++521     <div class="zb-settings-key-row" data-row="key:bulletList" data-label="settings.model.bullet_list" data-chord="ctrl+shift+8" hidden>
+-520     <div class="zb-settings-key-row" data-row="key:bulletList" data-label="settings.model.bullet_list" data-chord="ctrl+shift+8">
++537     <div class="zb-settings-key-row" data-row="key:numberedList" data-label="settings.model.numbered_list" data-chord="ctrl+shift+7" hidden>
+-536     <div class="zb-settings-key-row" data-row="key:numberedList" data-label="settings.model.numbered_list" data-chord="ctrl+shift+7">
++553     <div class="zb-settings-key-row" data-row="key:taskList" data-label="settings.model.task_list" data-chord="ctrl+shift+9" hidden>
+-552     <div class="zb-settings-key-row" data-row="key:taskList" data-label="settings.model.task_list" data-chord="ctrl+shift+9">
++569     <div class="zb-settings-key-row" data-row="key:quote" data-label="settings.model.quote" data-chord="ctrl+shift+period" hidden>
+-568     <div class="zb-settings-key-row" data-row="key:quote" data-label="settings.model.quote" data-chord="ctrl+shift+period">
++585     <div class="zb-settings-key-row" data-row="key:pastePlainText" data-label="settings.model.paste_as_plain_text" data-chord="ctrl+shift+v" hidden>
+-584     <div class="zb-settings-key-row" data-row="key:pastePlainText" data-label="settings.model.paste_as_plain_text" data-chord="ctrl+shift+v">
++601     <div class="zb-settings-key-row" data-row="key:toggleLineNumbers" data-label="settings.model.show_or_hide_line_numbers" data-chord hidden>
+-600     <div class="zb-settings-key-row" data-row="key:toggleLineNumbers" data-label="settings.model.show_or_hide_line_numbers" data-chord>
++612     <div class="zb-settings-key-row" data-row="key:toggleWordCount" data-label="settings.model.show_or_hide_the_word" data-chord hidden>
+-611     <div class="zb-settings-key-row" data-row="key:toggleWordCount" data-label="settings.model.show_or_hide_the_word" data-chord>
++624     "settings.sections.no_shortcut_matches_x {\"text\":\"zoom\"}"
+-623     "settings.sections.no_shortcut_matches_x {\"text\":\"\"}"
+## the filter, Esc in the field
+> rerender
+> key Escape: used, default prevented
+(against "Windows")
+## Esc in the empty field
+> key Escape: passed
+(against "Windows")
+## a Shell error under a row
+> rerender
+> setError key:find "settings.sections.x_stay_fixed_they_go {\"digits\":\"settings.sections.tab_digits {\\\"first\\\":\\\"keys.ctrl+1\\\",\\\"last\\\":\\\"keys.ctrl+9\\\"}\"}"
+> key ctrl+1: used, default prevented
+(against "Windows")
++13     <button type="button" class="zb-settings-button" disabled data-fk="keys-reset-all">
+-13     <button type="button" class="zb-settings-button" data-fk="keys-reset-all">
++197     <div class="zb-settings-key-row" data-row="key:find" data-label="settings.model.find" data-chord="ctrl+f">
+-197     <div class="zb-settings-key-row" data-row="key:find" data-label="settings.model.find" data-chord="ctrl+shift+f">
+-205             "keys.shift"
+-206           <kbd>
++209         <button type="button" class="zb-settings-button" disabled data-fk="key:find:reset" aria-label="settings.sections.reset_the_shortcut_for_x {\"label\":\"settings.model.find\"}">
+-211         <button type="button" class="zb-settings-button" data-fk="key:find:reset" aria-label="settings.sections.reset_the_shortcut_for_x {\"label\":\"settings.model.find\"}">
++211       <div class="zb-settings-error" role="alert">
++212         "settings.sections.x_stay_fixed_they_go {\"digits\":\"settings.sections.tab_digits {\\\"first\\\":\\\"keys.ctrl+1\\\",\\\"last\\\":\\\"keys.ctrl+9\\\"}\"}"

@@ -1,0 +1,13 @@
+{
+  "name": "zettelblock-demo",
+  "version": "1.4.2",
+  "private": true,
+  "server": {
+    "host": "localhost",
+    "port": 8080,
+    "tls": false,
+    "timeoutMs": 30000
+  },
+  "features": ["tables", "spellcheck", "live-preview"],
+  "owner": null
+}

@@ -1,0 +1,175 @@
+## the languages, a link to the system settings
+> call spellInfo {}
+> rerender
+<div class="zb-settings-group" role="group" aria-label="settings.sections.spelling">
+  <h4 class="zb-settings-group-title">
+    "settings.sections.spelling"
+  <div class="zb-settings-row" data-row="spell">
+    <div class="zb-settings-row-text">
+      <div class="zb-settings-label" id="zb-settings-l-spell">
+        "settings.sections.check_spelling"
+      <div class="zb-settings-help">
+        "settings.sections.marks_unknown_words_in_prose"
+    <div class="zb-settings-row-control">
+      <button type="button" role="switch" class="zb-settings-switch" aria-checked="true" aria-labelledby="zb-settings-l-spell" data-fk="spell">
+        <span class="zb-settings-switch-knob">
+<div class="zb-settings-group" role="group" aria-label="settings.sections.languages">
+  <h4 class="zb-settings-group-title">
+    "settings.sections.languages"
+  <div class="zb-settings-row zb-settings-row-wide" data-row="languages">
+    <div class="zb-settings-row-text">
+      <div class="zb-settings-label" id="zb-settings-l-languages">
+        "settings.sections.languages"
+      <div class="zb-settings-help">
+        "settings.sections.zettelblock_checks_each_word_against"
+    <div class="zb-settings-row-control">
+      <div class="zb-settings-stack">
+        <div class="zb-settings-checklist" role="group" aria-labelledby="zb-settings-l-languages">
+          <label class="zb-settings-check">
+            <input type="checkbox" data-fk="lang:en-US" .value="on" .checked=true>
+            <span>
+              "English (United States)"
+            <span class="zb-settings-muted zb-settings-tag">
+              "en-US"
+          <label class="zb-settings-check">
+            <input type="checkbox" data-fk="lang:de-DE" .value="on" .checked=false>
+            <span>
+              "German (Germany)"
+            <span class="zb-settings-muted zb-settings-tag">
+              "de-DE"
+        <button type="button" class="zb-settings-link" data-fk="link:settings.sections.add_languages_in_the_system">
+          "settings.sections.add_languages_in_the_system"
+<div class="zb-settings-group" role="group" aria-label="settings.sections.personal_word_list">
+  <h4 class="zb-settings-group-title">
+    "settings.sections.personal_word_list"
+  <div class="zb-settings-row zb-settings-row-wide" data-row="words">
+    <div class="zb-settings-row-text">
+      <div class="zb-settings-label" id="zb-settings-l-words">
+        "settings.sections.your_words"
+      <div class="zb-settings-help">
+        "settings.sections.zettelblock_accepts_these_words_in"
+    <div class="zb-settings-row-control">
+      <ul class="zb-settings-words" aria-labelledby="zb-settings-l-words">
+        <li>
+          <span>
+            "Zettelblock"
+          <button type="button" class="zb-settings-icon-button" aria-label="settings.sections.remove_x {\"w\":\"Zettelblock\"}" title="settings.sections.remove" data-fk="word:Zettelblock">
+            <svg viewBox="0 0 16 16" aria-hidden="true">
+              <path d="M4 4l8 8M12 4l-8 8">
+        <li>
+          <span>
+            "Markdown"
+          <button type="button" class="zb-settings-icon-button" aria-label="settings.sections.remove_x {\"w\":\"Markdown\"}" title="settings.sections.remove" data-fk="word:Markdown">
+            <svg viewBox="0 0 16 16" aria-hidden="true">
+              <path d="M4 4l8 8M12 4l-8 8">
+
+### the controls of "the languages, a link to the system settings"
+spell: apply spell {"spellcheck":{"enabled":false}}
+lang:en-US: apply languages {"spellcheck":{"languages":[]}}
+lang:de-DE: apply languages {"spellcheck":{"languages":["en-US","de-DE"]}}
+link:settings.sections.add_languages_in_the_system: call openExternal {"target":"ms-settings:regionlanguage"} | setError languages null
+word:Zettelblock: apply words {"spellcheck":{"words":["Markdown"]}}
+word:Markdown: apply words {"spellcheck":{"words":["Zettelblock"]}}
+
+## packages hint, no words, spelling off
+> call spellInfo {}
+> rerender
+(against "the languages, a link to the system settings")
++11       <button type="button" role="switch" class="zb-settings-switch" aria-checked="false" aria-labelledby="zb-settings-l-spell" data-fk="spell">
+-11       <button type="button" role="switch" class="zb-settings-switch" aria-checked="true" aria-labelledby="zb-settings-l-spell" data-fk="spell">
++26             <input type="checkbox" data-fk="lang:de-DE" .value="on" .checked=true>
+-26             <input type="checkbox" data-fk="lang:en-US" .value="on" .checked=true>
++28               "German"
+-28               "English (United States)"
+-30               "en-US"
+-31           <label class="zb-settings-check">
+-32             <input type="checkbox" data-fk="lang:de-DE" .value="on" .checked=false>
+-33             <span>
+-34               "German (Germany)"
+-35             <span class="zb-settings-muted zb-settings-tag">
++31         <div class="zb-settings-help">
++32           "settings.sections.for_more_languages_install_a"
++33           <code>
++34             "hunspell-de-de"
++35           "."
+-37         <button type="button" class="zb-settings-link" data-fk="link:settings.sections.add_languages_in_the_system">
+-38           "settings.sections.add_languages_in_the_system"
++46       <div class="zb-settings-muted">
++47         "settings.sections.no_words_yet_add_a"
+-49       <ul class="zb-settings-words" aria-labelledby="zb-settings-l-words">
+-50         <li>
+-51           <span>
+-52             "Zettelblock"
+-53           <button type="button" class="zb-settings-icon-button" aria-label="settings.sections.remove_x {\"w\":\"Zettelblock\"}" title="settings.sections.remove" data-fk="word:Zettelblock">
+-54             <svg viewBox="0 0 16 16" aria-hidden="true">
+-55               <path d="M4 4l8 8M12 4l-8 8">
+-56         <li>
+-57           <span>
+-58             "Markdown"
+-59           <button type="button" class="zb-settings-icon-button" aria-label="settings.sections.remove_x {\"w\":\"Markdown\"}" title="settings.sections.remove" data-fk="word:Markdown">
+-60             <svg viewBox="0 0 16 16" aria-hidden="true">
+-61               <path d="M4 4l8 8M12 4l-8 8">
+## no spell checker, no hint
+> call spellInfo {}
+> rerender
+(against "the languages, a link to the system settings")
++24         <div class="zb-settings-muted">
++25           "settings.sections.no_spell_checker_is_installed"
+-24         <div class="zb-settings-checklist" role="group" aria-labelledby="zb-settings-l-languages">
+-25           <label class="zb-settings-check">
+-26             <input type="checkbox" data-fk="lang:en-US" .value="on" .checked=true>
+-27             <span>
+-28               "English (United States)"
+-29             <span class="zb-settings-muted zb-settings-tag">
+-30               "en-US"
+-31           <label class="zb-settings-check">
+-32             <input type="checkbox" data-fk="lang:de-DE" .value="on" .checked=false>
+-33             <span>
+-34               "German (Germany)"
+-35             <span class="zb-settings-muted zb-settings-tag">
+-36               "de-DE"
+-37         <button type="button" class="zb-settings-link" data-fk="link:settings.sections.add_languages_in_the_system">
+-38           "settings.sections.add_languages_in_the_system"
+## loading
+> call spellInfo {}
+(against "the languages, a link to the system settings")
++23       <div class="zb-settings-muted">
++24         "settings.sections.loading_the_languages"
+-23       <div class="zb-settings-stack">
+-24         <div class="zb-settings-checklist" role="group" aria-labelledby="zb-settings-l-languages">
+-25           <label class="zb-settings-check">
+-26             <input type="checkbox" data-fk="lang:en-US" .value="on" .checked=true>
+-27             <span>
+-28               "English (United States)"
+-29             <span class="zb-settings-muted zb-settings-tag">
+-30               "en-US"
+-31           <label class="zb-settings-check">
+-32             <input type="checkbox" data-fk="lang:de-DE" .value="on" .checked=false>
+-33             <span>
+-34               "German (Germany)"
+-35             <span class="zb-settings-muted zb-settings-tag">
+-36               "de-DE"
+-37         <button type="button" class="zb-settings-link" data-fk="link:settings.sections.add_languages_in_the_system">
+-38           "settings.sections.add_languages_in_the_system"
+## the Shell fails
+> call spellInfo {}
+> rerender
+(against "the languages, a link to the system settings")
++23       <div class="zb-settings-error">
++24         "No spell checker service."
+-23       <div class="zb-settings-stack">
+-24         <div class="zb-settings-checklist" role="group" aria-labelledby="zb-settings-l-languages">
+-25           <label class="zb-settings-check">
+-26             <input type="checkbox" data-fk="lang:en-US" .value="on" .checked=true>
+-27             <span>
+-28               "English (United States)"
+-29             <span class="zb-settings-muted zb-settings-tag">
+-30               "en-US"
+-31           <label class="zb-settings-check">
+-32             <input type="checkbox" data-fk="lang:de-DE" .value="on" .checked=false>
+-33             <span>
+-34               "German (Germany)"
+-35             <span class="zb-settings-muted zb-settings-tag">
+-36               "de-DE"
+-37         <button type="button" class="zb-settings-link" data-fk="link:settings.sections.add_languages_in_the_system">
+-38           "settings.sections.add_languages_in_the_system"

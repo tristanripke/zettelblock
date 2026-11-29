@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A small feed -->
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <title>Zettelblock news</title>
+  <entry id="1" lang="en">
+    <title>Tables for CSV files</title>
+    <updated>2026-10-28T09:00:00Z</updated>
+  </entry>
+</feed>

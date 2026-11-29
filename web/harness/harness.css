@@ -1,0 +1,406 @@
+/* The harness page. The side panel uses its own neutral colors, so it does
+   not hide differences between the editor themes. */
+body.harness {
+  display: flex;
+  height: 100vh;
+  margin: 0;
+  font: 13px 'Segoe UI', system-ui, sans-serif;
+  background: #8882;
+}
+#stage {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+}
+#stage #app {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+}
+/* "Narrow window": the editor gets about 600 px. */
+body.narrow #stage #app {
+  flex: none;
+  width: 600px;
+  border-left: 1px dashed #8886;
+  border-right: 1px dashed #8886;
+}
+/* "Show" for the width handles: draw their lines for a moment. */
+body.show-handles .zb-width-handle::after {
+  opacity: 1;
+  background: #e5484d;
+  width: 2px;
+}
+
+#panel {
+  /* A little wider where the editor has room. It scrolls on its own. */
+  width: clamp(340px, 28vw, 440px);
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px 18px;
+  box-sizing: border-box;
+  border-left: 1px solid #8884;
+  background: #f3f3f5;
+  color: #222;
+  overflow: hidden;
+}
+[data-harness-theme='dark'] #panel {
+  background: #252527;
+  color: #ddd;
+}
+.panel-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+#panel h1,
+#panel button {
+  white-space: nowrap;
+}
+#panel h1 {
+  font-size: 16px;
+  margin: 0;
+}
+#panel h2 {
+  font-size: 11px;
+  margin: 16px 0 8px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  opacity: 0.7;
+}
+#panel summary {
+  cursor: pointer;
+  font-weight: 600;
+  padding: 8px 0;
+}
+/* Each group of the pane: a heading, a clear gap, and a thin line between groups. */
+.panel-scroll > details {
+  padding: 2px 0 10px;
+  border-top: 1px solid #8883;
+}
+.panel-scroll > details:first-child {
+  border-top: none;
+}
+.panel-scroll > details > summary {
+  font-size: 12.5px;
+}
+.panel-scroll > details[open] > summary {
+  margin-bottom: 8px;
+}
+.panel-scroll {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding-right: 8px;
+}
+#panel .row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 10px;
+  margin-bottom: 10px;
+}
+/* One height for every button and select, so wrapped rows line up. */
+#panel button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 28px;
+  box-sizing: border-box;
+  font: inherit;
+  line-height: 1.2;
+  padding: 4px 11px;
+  border-radius: 6px;
+  border: 1px solid #8886;
+  background: #fff;
+  color: inherit;
+  cursor: pointer;
+}
+[data-harness-theme='dark'] #panel button {
+  background: #333;
+}
+#panel button.active {
+  border-color: #458e4d;
+  box-shadow: 0 0 0 1px #458e4d;
+}
+#panel button.small {
+  min-height: 22px;
+  padding: 0 8px;
+  font-size: 11px;
+  float: right;
+  font-weight: normal;
+}
+#panel select {
+  min-height: 28px;
+  padding: 0 6px;
+}
+#panel select,
+#panel textarea {
+  font: inherit;
+  color: inherit;
+  background: transparent;
+  border: 1px solid #8886;
+  border-radius: 6px;
+}
+#panel textarea {
+  width: 100%;
+  box-sizing: border-box;
+  font: 11px Consolas, monospace;
+  resize: vertical;
+}
+#panel select option {
+  background: #fff;
+  color: #222;
+}
+#panel .colors label {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+}
+#panel .swatches span {
+  display: inline-block;
+  width: 18px;
+  height: 18px;
+  border-radius: 4px;
+  border: 1px solid #8886;
+}
+#panel .width {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* Theme tiles: a small preview of surface, text, and accent. */
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+#panel .tile {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 4px;
+  padding: 6px;
+  border-radius: 8px;
+  font-size: 11px;
+  text-align: left;
+}
+.tile-swatch {
+  display: block;
+  height: 26px;
+  border-radius: 5px;
+  border: 1px solid #8884;
+  position: relative;
+}
+.tile-swatch i {
+  position: absolute;
+  left: 6px;
+  right: 14px;
+  height: 3px;
+  border-radius: 2px;
+}
+.tile-swatch i:first-child { top: 7px; }
+.tile-swatch i:last-child { top: 15px; right: 26px; }
+.seg {
+  display: inline-flex;
+  border: 1px solid #8886;
+  border-radius: 6px;
+  overflow: hidden;
+}
+#panel .seg button {
+  border: 0;
+  border-radius: 0;
+}
+#panel .seg button.active {
+  box-shadow: none;
+  background: #458e4d;
+  color: #fff;
+}
+
+/* Decisions */
+.group {
+  margin: 4px 0 8px;
+  border-top: 1px solid #8883;
+}
+.group > summary {
+  font-size: 12px;
+}
+.decision {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 4px 12px;
+  align-items: center;
+  padding: 9px 0;
+  border-bottom: 1px solid #8882;
+}
+.decision .text {
+  line-height: 1.5;
+}
+.decision .value {
+  grid-column: 1;
+  font: 11px Consolas, monospace;
+  opacity: 0.75;
+}
+.decision button {
+  grid-row: 1 / span 2;
+  grid-column: 2;
+}
+.shell-list {
+  margin: 4px 0;
+  padding-left: 18px;
+  line-height: 1.45;
+}
+.report {
+  font-size: 12px;
+  min-height: 1.4em;
+  opacity: 0.85;
+}
+.shell-report {
+  white-space: pre-wrap;
+  font-family: ui-monospace, 'Cascadia Code', monospace;
+  font-size: 11px;
+  line-height: 1.5;
+  margin-top: 8px;
+}
+.shell-report:empty {
+  display: none;
+}
+.seg button.active {
+  font-weight: 600;
+}
+.log-section[open] {
+  flex: 1;
+  min-height: 160px;
+  display: flex;
+  flex-direction: column;
+}
+#log {
+  flex: 1;
+  overflow: auto;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font: 11px Consolas, monospace;
+  max-height: 340px;
+}
+#log li {
+  padding: 3px 4px;
+  border-bottom: 1px solid #8882;
+  word-break: break-all;
+}
+#log li.in {
+  color: #3a7a41;
+}
+[data-harness-theme='dark'] #log li.in {
+  color: #93d098;
+}
+
+/* Theme gallery */
+#gallery {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  background: #111c;
+  backdrop-filter: blur(4px);
+  color: #eee;
+  padding: 14px;
+  box-sizing: border-box;
+}
+#gallery[hidden] {
+  display: none;
+}
+.gallery-head {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 10px;
+}
+.gallery-head span {
+  opacity: 0.75;
+}
+.gallery-head button {
+  margin-left: auto;
+  font: inherit;
+  padding: 4px 12px;
+  border-radius: 6px;
+  border: 1px solid #fff6;
+  background: #333;
+  color: #eee;
+  cursor: pointer;
+}
+.gallery-grid {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-template-rows: repeat(2, 1fr);
+  gap: 10px;
+}
+.gallery-cell {
+  position: relative;
+  overflow: hidden;
+  border-radius: 8px;
+  border: 1px solid #fff3;
+  background: #000;
+}
+.gallery-cell iframe {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 250%;
+  height: 250%;
+  border: 0;
+  transform: scale(0.4);
+  transform-origin: 0 0;
+}
+.gallery-cell label {
+  position: absolute;
+  right: 6px;
+  bottom: 6px;
+  z-index: 1;
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: #000a;
+  font-size: 12px;
+}
+
+/* A narrow window: the pane gives the editor more room. */
+@media (max-width: 1000px) {
+  #panel {
+    width: 320px;
+    padding: 12px 14px;
+  }
+}
+
+/* The window cards (first start, What's new) sit at the bottom right of the window in the app. Here
+   the window is the editor area, so they keep clear of this panel and its buttons. */
+#stage .zb-firststart,
+#stage .zb-whatsnew {
+  right: calc(clamp(340px, 28vw, 440px) + 16px);
+}
+@media (max-width: 1000px) {
+  #stage .zb-firststart,
+  #stage .zb-whatsnew {
+    right: calc(320px + 16px);
+  }
+}
+body.embed #stage .zb-firststart,
+body.embed #stage .zb-whatsnew {
+  right: 16px;
+}
+
+/* Embedded preview (gallery): the editor only. */
+body.embed #panel {
+  display: none;
+}

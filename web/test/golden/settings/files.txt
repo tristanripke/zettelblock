@@ -1,0 +1,194 @@
+## Windows, ask each time
+<div class="zb-settings-group" role="group" aria-label="settings.sections.new_sheets">
+  <h4 class="zb-settings-group-title">
+    "settings.sections.new_sheets"
+  <div class="zb-settings-row zb-settings-row-wide" data-row="sheet">
+    <div class="zb-settings-row-text">
+      <div class="zb-settings-label" id="zb-settings-l-sheet">
+        "settings.sections.where_new_sheets_go"
+      <div class="zb-settings-help">
+        "settings.sections.a_new_sheet_is_a"
+    <div class="zb-settings-row-control">
+      <div class="zb-settings-stack" role="radiogroup" aria-labelledby="zb-settings-l-sheet">
+        <label class="zb-settings-radio">
+          <input type="radio" name="zb-settings-sheet" data-fk="sheet:ask" .value="on" .checked=true>
+          <span>
+            "settings.sections.ask_each_time"
+        <label class="zb-settings-radio">
+          <input type="radio" name="zb-settings-sheet" data-fk="sheet:currentFolder" .value="on" .checked=false>
+          <span>
+            "settings.sections.next_to_the_current_file"
+        <label class="zb-settings-radio">
+          <input type="radio" name="zb-settings-sheet" data-fk="sheet:fixedFolder" .value="on" .checked=false>
+          <span>
+            "settings.sections.in_one_folder"
+          <span class="zb-settings-folder">
+            <span class="zb-settings-path" title>
+              "settings.sections.documents"
+            <button type="button" class="zb-settings-button" data-fk="sheet-folder">
+              "settings.sections.change"
+<div class="zb-settings-group" role="group" aria-label="settings.sections.file_types" data-group="file-types">
+  <h4 class="zb-settings-group-title">
+    "settings.sections.file_types"
+  <table class="zb-settings-table">
+    <thead>
+      <tr>
+        <th>
+          "settings.sections.files"
+        <th>
+          "settings.sections.extensions"
+        <th>
+          "settings.sections.opens_as"
+    <tbody>
+      <tr>
+        <td>
+          "settings.model.markdown"
+        <td class="zb-settings-muted">
+          ".md .markdown .mdown .mkd .mkdn .mdx"
+        <td>
+          "settings.model.markdown"
+      <tr>
+        <td>
+          "settings.model.text_and_logs"
+        <td class="zb-settings-muted">
+          ".txt .text .log"
+        <td>
+          "settings.model.plain_text"
+      <tr>
+        <td>
+          "settings.model.data_and_config"
+        <td class="zb-settings-muted">
+          ".json .jsonc .yaml .yml .toml .ini .xml"
+        <td>
+          "settings.model.plain_text"
+      <tr>
+        <td>
+          "settings.model.tables"
+        <td class="zb-settings-muted">
+          ".csv .tsv"
+        <td>
+          "settings.model.table"
+  <div class="zb-settings-help zb-settings-group-help">
+    "settings.sections.change_the_view_of_one"
+
+### the controls of "Windows, ask each time"
+sheet:ask: apply sheet {"newSheet":{"location":"ask"}}
+sheet:currentFolder: apply sheet {"newSheet":{"location":"currentFolder"}}
+sheet:fixedFolder: apply sheet {"newSheet":{"location":"fixedFolder"}}
+sheet-folder: call folderDialog {"defaultPath":null} | apply sheet {"newSheet":{"location":"fixedFolder"}} | apply sheet {"newSheet":{"location":"fixedFolder","folder":"/home/u/Notes"}}
+
+## one folder
+(against "Windows, ask each time")
++13           <input type="radio" name="zb-settings-sheet" data-fk="sheet:ask" .value="on" .checked=false>
+-13           <input type="radio" name="zb-settings-sheet" data-fk="sheet:ask" .value="on" .checked=true>
++21           <input type="radio" name="zb-settings-sheet" data-fk="sheet:fixedFolder" .value="on" .checked=true>
+-21           <input type="radio" name="zb-settings-sheet" data-fk="sheet:fixedFolder" .value="on" .checked=false>
++25             <span class="zb-settings-path" title="/home/u/Notes">
++26               "/home/u/Notes"
+-25             <span class="zb-settings-path" title>
+-26               "settings.sections.documents"
+## the folder dialog fails
+> call folderDialog {"defaultPath":null}
+> apply sheet {"newSheet":{"location":"fixedFolder"}}
+> setError sheet "No dialog."
+(against "Windows, ask each time")
++29     <div class="zb-settings-error" role="alert">
++30       "No dialog."
+## the folder dialog is cancelled
+> call folderDialog {"defaultPath":null}
+> apply sheet {"newSheet":{"location":"fixedFolder"}}
+(against "Windows, ask each time")
++13           <input type="radio" name="zb-settings-sheet" data-fk="sheet:ask" .value="on" .checked=false>
+-13           <input type="radio" name="zb-settings-sheet" data-fk="sheet:ask" .value="on" .checked=true>
++21           <input type="radio" name="zb-settings-sheet" data-fk="sheet:fixedFolder" .value="on" .checked=true>
+-21           <input type="radio" name="zb-settings-sheet" data-fk="sheet:fixedFolder" .value="on" .checked=false>
+## Linux AppImage, not in the menu
+> call appMenu {"action":"status"}
+> rerender
+(against "Windows, ask each time")
++72 <div class="zb-settings-group" role="group" aria-label="settings.sections.applications_menu">
++73   <h4 class="zb-settings-group-title">
++74     "settings.sections.applications_menu"
++75   <div class="zb-settings-row" data-row="app-menu">
++76     <div class="zb-settings-row-text">
++77       <div class="zb-settings-label" id="zb-settings-l-app-menu">
++78         "settings.sections.zettelblock_in_the_applications_menu"
++79       <div class="zb-settings-help">
++80         "settings.sections.this_appimage_is_not_in"
++81     <div class="zb-settings-row-control">
++82       <button type="button" class="zb-settings-button primary" data-fk="app-menu">
++83         "settings.sections.add"
+
+### the controls of "Linux AppImage, not in the menu"
+sheet:ask: apply sheet {"newSheet":{"location":"ask"}}
+sheet:currentFolder: apply sheet {"newSheet":{"location":"currentFolder"}}
+sheet:fixedFolder: apply sheet {"newSheet":{"location":"fixedFolder"}}
+sheet-folder: call folderDialog {"defaultPath":null} | apply sheet {"newSheet":{"location":"fixedFolder"}} | apply sheet {"newSheet":{"location":"fixedFolder","folder":"/home/u/Notes"}}
+app-menu: call appMenu {"action":"add"} | setError app-menu null
+
+## Linux AppImage, in the menu with a path
+> call appMenu {"action":"status"}
+> rerender
+(against "Windows, ask each time")
++72 <div class="zb-settings-group" role="group" aria-label="settings.sections.applications_menu">
++73   <h4 class="zb-settings-group-title">
++74     "settings.sections.applications_menu"
++75   <div class="zb-settings-row" data-row="app-menu">
++76     <div class="zb-settings-row-text">
++77       <div class="zb-settings-label" id="zb-settings-l-app-menu">
++78         "settings.sections.zettelblock_in_the_applications_menu"
++79       <div class="zb-settings-help">
++80         "settings.sections.app_menu_added {\"path\":\"~/.local/share/applications/zettelblock.desktop\"}"
++81     <div class="zb-settings-row-control">
++82       <button type="button" class="zb-settings-button" data-fk="app-menu">
++83         "settings.sections.remove"
+
+### the controls of "Linux AppImage, in the menu with a path"
+sheet:ask: apply sheet {"newSheet":{"location":"ask"}}
+sheet:currentFolder: apply sheet {"newSheet":{"location":"currentFolder"}}
+sheet:fixedFolder: apply sheet {"newSheet":{"location":"fixedFolder"}}
+sheet-folder: call folderDialog {"defaultPath":null} | apply sheet {"newSheet":{"location":"fixedFolder"}} | apply sheet {"newSheet":{"location":"fixedFolder","folder":"/home/u/Notes"}}
+app-menu: call appMenu {"action":"remove"} | setError app-menu null
+
+## Linux AppImage, in the menu, no path
+> call appMenu {"action":"status"}
+> rerender
+(against "Windows, ask each time")
++72 <div class="zb-settings-group" role="group" aria-label="settings.sections.applications_menu">
++73   <h4 class="zb-settings-group-title">
++74     "settings.sections.applications_menu"
++75   <div class="zb-settings-row" data-row="app-menu">
++76     <div class="zb-settings-row-text">
++77       <div class="zb-settings-label" id="zb-settings-l-app-menu">
++78         "settings.sections.zettelblock_in_the_applications_menu"
++79       <div class="zb-settings-help">
++80         "settings.sections.app_menu_added_apps"
++81     <div class="zb-settings-row-control">
++82       <button type="button" class="zb-settings-button" data-fk="app-menu">
++83         "settings.sections.remove"
+## Linux package, no menu entry to offer
+> call appMenu {"action":"status"}
+> rerender
+(against "Windows, ask each time")
+## Linux, a Shell without appMenu
+> call appMenu {"action":"status"}
+> rerender
+(against "Windows, ask each time")
+## Linux, adding fails
+> call appMenu {"action":"status"}
+> rerender
+> call appMenu {"action":"add"}
+> setError app-menu null
+(against "Windows, ask each time")
++72 <div class="zb-settings-group" role="group" aria-label="settings.sections.applications_menu">
++73   <h4 class="zb-settings-group-title">
++74     "settings.sections.applications_menu"
++75   <div class="zb-settings-row" data-row="app-menu">
++76     <div class="zb-settings-row-text">
++77       <div class="zb-settings-label" id="zb-settings-l-app-menu">
++78         "settings.sections.zettelblock_in_the_applications_menu"
++79       <div class="zb-settings-help">
++80         "settings.sections.this_appimage_is_not_in"
++81     <div class="zb-settings-row-control">
++82       <button type="button" class="zb-settings-button primary" data-fk="app-menu">
++83         "settings.sections.add"

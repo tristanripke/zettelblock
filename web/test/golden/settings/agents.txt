@@ -1,0 +1,107 @@
+## three agents
+> call agentsInfo {}
+> rerender
+<div class="zb-settings-group" role="group" aria-label="settings.sections.coding_agents">
+  <h4 class="zb-settings-group-title">
+    "settings.sections.coding_agents"
+  <div class="zb-settings-help zb-settings-group-help">
+    "settings.sections.coding_agents_use_zettelblock_through"
+  <div class="zb-settings-row zb-settings-row-agent" data-row="agent:claude">
+    <div class="zb-settings-row-text">
+      <div class="zb-settings-label" id="zb-settings-l-agent:claude">
+        "Claude Code"
+      <div class="zb-settings-help">
+        "settings.sections.connected_the_skill_is_at {\"path\":\"~/.claude/skills/zettelblock\"}"
+    <div class="zb-settings-row-control">
+      <span class="zb-settings-key-buttons">
+        <button type="button" class="zb-settings-button" data-fk="agent:claude:remove">
+          "settings.sections.remove"
+  <div class="zb-settings-row zb-settings-row-agent" data-row="agent:codex">
+    <div class="zb-settings-row-text">
+      <div class="zb-settings-label" id="zb-settings-l-agent:codex">
+        "Codex"
+      <div class="zb-settings-help">
+        "settings.sections.connected_but_the_skill_is {\"path\":\"~/.codex/skills/zettelblock\"}"
+    <div class="zb-settings-row-control">
+      <span class="zb-settings-key-buttons">
+        <button type="button" class="zb-settings-button primary" data-fk="agent:codex:connect">
+          "settings.sections.update"
+        <button type="button" class="zb-settings-button" data-fk="agent:codex:remove">
+          "settings.sections.remove"
+  <div class="zb-settings-row zb-settings-row-agent" data-row="agent:opencode">
+    <div class="zb-settings-row-text">
+      <div class="zb-settings-label" id="zb-settings-l-agent:opencode">
+        "OpenCode"
+      <div class="zb-settings-help">
+        "settings.sections.not_found_on_this_computer {\"path\":\"~/.config/opencode/skills/zettelblock\"}"
+    <div class="zb-settings-row-control">
+      <span class="zb-settings-key-buttons">
+        <button type="button" class="zb-settings-button primary" data-fk="agent:opencode:connect">
+          "settings.sections.connect"
+<div class="zb-settings-group" role="group" aria-label="settings.sections.other_agents" data-group="other-agents">
+  <h4 class="zb-settings-group-title">
+    "settings.sections.other_agents"
+  <div class="zb-settings-help zb-settings-group-help">
+    "settings.sections.an_agent_that_reads_agents"
+  <div class="zb-settings-copy-block">
+    <pre class="zb-settings-snippet" tabindex="0">
+      "## Zettelblock\n\nUse zblock."
+    <div class="zb-settings-copy-row">
+      <span class="zb-settings-copy-pair">
+        <button type="button" class="zb-settings-button" data-fk="copy:agents-md">
+          "settings.sections.copy_the_block"
+        <span class="zb-settings-ok zb-settings-copied" aria-live="polite">
+      <span class="zb-settings-copy-pair">
+        <button type="button" class="zb-settings-button" data-fk="copy:skill">
+          "settings.sections.copy_the_skill_skill_md"
+        <span class="zb-settings-ok zb-settings-copied" aria-live="polite">
+<details class="zb-settings-fold">
+  <summary>
+    "settings.sections.other_apps_mcp"
+  <div class="zb-settings-help zb-settings-group-help">
+    "settings.sections.for_a_chat_app_without"
+  <div class="zb-settings-copy-block">
+    <pre class="zb-settings-snippet" tabindex="0">
+      "{ \"mcpServers\": {} }"
+    <div class="zb-settings-copy-row">
+      <span class="zb-settings-copy-pair">
+        <button type="button" class="zb-settings-button" data-fk="copy:mcp-json">
+          "settings.sections.copy"
+        <span class="zb-settings-ok zb-settings-copied" aria-live="polite">
+
+### the controls of "three agents"
+agent:claude:remove: call agentConnect {"agent":"claude","remove":true} | setError agent:claude null | call agentsInfo {} | rerender
+agent:codex:connect: call agentConnect {"agent":"codex","remove":false} | setError agent:codex null | call agentsInfo {} | rerender
+agent:codex:remove: call agentConnect {"agent":"codex","remove":true} | setError agent:codex null | call agentsInfo {} | rerender
+agent:opencode:connect: call agentConnect {"agent":"opencode","remove":false} | setError agent:opencode null | call agentsInfo {} | rerender
+copy:agents-md: clipboard "## Zettelblock\n\nUse zblock."
+copy:skill: clipboard "---\nname: zettelblock\n---\n"
+copy:mcp-json: clipboard "{ \"mcpServers\": {} }"
+
+## loading
+> call agentsInfo {}
+<div class="zb-settings-group is-only" role="group" aria-label="settings.sections.coding_agents">
+  <h4 class="zb-settings-group-title">
+    "settings.sections.coding_agents"
+  <div class="zb-settings-help zb-settings-group-help">
+    "settings.sections.coding_agents_use_zettelblock_through"
+  <div class="zb-settings-muted">
+    "settings.sections.looking_for_agents"
+## the Shell fails
+> call agentsInfo {}
+> rerender
+<div class="zb-settings-group is-only" role="group" aria-label="settings.sections.coding_agents">
+  <h4 class="zb-settings-group-title">
+    "settings.sections.coding_agents"
+  <div class="zb-settings-help zb-settings-group-help">
+    "settings.sections.coding_agents_use_zettelblock_through"
+  <div class="zb-settings-error">
+    "No agents."
+## connect fails
+> call agentsInfo {}
+> rerender
+> call agentConnect {"agent":"opencode","remove":false}
+> setError agent:opencode "The folder is read-only."
+(against "three agents")
++38     <div class="zb-settings-error" role="alert">
++39       "The folder is read-only."

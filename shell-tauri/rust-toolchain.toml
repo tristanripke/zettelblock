@@ -1,0 +1,5 @@
+# The Rust version of the build. The workflows
+# read it (.github/actions/setup), and rustup installs it on the first cargo run
+# in this folder.
+[toolchain]
+channel = "1.99.1"

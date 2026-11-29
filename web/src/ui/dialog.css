@@ -1,0 +1,114 @@
+/* The web dialogs (ARCHITECTURE.md 19.6). Above the settings popup and the
+   menus. Colors come from the theme variables. */
+
+.zb-dialog-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: var(--zb-layer-dialog);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: rgba(0, 0, 0, 0.28);
+  animation: zb-dialog-fade var(--zb-duration-xs) ease-out;
+}
+.zb-dialog-backdrop[hidden] {
+  display: none;
+}
+[data-theme='dark'] .zb-dialog-backdrop {
+  background: rgba(0, 0, 0, 0.5);
+}
+/* As wide as its content: the buttons row or the text, whichever is wider. A long name wraps at a text width of 440 px. A short message
+   keeps a calm minimum. */
+.zb-dialog {
+  box-sizing: border-box;
+  width: fit-content;
+  min-width: min(320px, 100%);
+  max-width: min(486px, 100%);
+  max-height: 100%;
+  overflow: auto;
+  padding: 20px 22px 18px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-ui);
+  font-size: 13.5px;
+  line-height: 1.45;
+  box-shadow:
+    0 18px 48px rgba(0, 0, 0, 0.22),
+    0 2px 8px rgba(0, 0, 0, 0.1);
+  animation: zb-dialog-rise var(--zb-duration-s) ease-out;
+}
+@keyframes zb-dialog-fade {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes zb-dialog-rise {
+  from {
+    opacity: 0;
+    transform: translateY(4px) scale(0.99);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .zb-dialog-backdrop,
+  .zb-dialog {
+    animation: none;
+  }
+}
+.zb-dialog-title {
+  margin: 0 0 8px;
+  font-size: 15px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.zb-dialog-error .zb-dialog-title::before {
+  content: '';
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin: 0 8px 1px 0;
+  border-radius: 50%;
+  background: #c42b1c;
+}
+.zb-dialog-text {
+  margin: 0 0 18px;
+  color: var(--text-muted);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.zb-dialog-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px;
+}
+.zb-dialog-button {
+  min-width: 84px;
+  height: 32px;
+  padding: 0 14px;
+  border: 1px solid var(--border-strong, var(--border));
+  border-radius: 6px;
+  background: var(--bg);
+  color: var(--text);
+  font: inherit;
+  cursor: pointer;
+}
+.zb-dialog-button:hover {
+  background: var(--bg-hover);
+}
+.zb-dialog-button.primary {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--on-accent);
+  font-weight: 600;
+}
+.zb-dialog-button.primary:hover {
+  filter: brightness(1.06);
+  background: var(--accent);
+}
+.zb-keynav .zb-dialog-button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}

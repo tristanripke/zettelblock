@@ -1,0 +1,10 @@
+{
+  "light/blatt": "#ffffff",
+  "light/papier": "#faf6ee",
+  "light/moos": "#f7f9f8",
+  "light/tinte": "#f6f8fc",
+  "dark/blatt": "#1e1e1e",
+  "dark/papier": "#23201b",
+  "dark/moos": "#1b1f1e",
+  "dark/tinte": "#151922"
+}

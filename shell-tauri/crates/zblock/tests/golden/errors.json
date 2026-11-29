@@ -1,0 +1,278 @@
+{
+  "cases": [
+    {
+      "case": "permissionDenied",
+      "cli": {
+        "exit": 3,
+        "stdout": "",
+        "stderr": "zblock: no tab named, used the focused tab: t1  a.md  <cwd>/a.md\nzblock: 'save' is turned off in Zettelblock Settings, Agent permissions. Ask the user to turn it on.\n"
+      },
+      "cliJson": {
+        "exit": 3,
+        "stdout": "{\"error\":{\"code\":\"permissionDenied\",\"message\":\"'save' is turned off in Zettelblock Settings, Agent permissions. Ask the user to turn it on.\"}}\n",
+        "stderr": "zblock: no tab named, used the focused tab: t1  a.md  <cwd>/a.md\nzblock: 'save' is turned off in Zettelblock Settings, Agent permissions. Ask the user to turn it on.\n"
+      },
+      "mcpTool": {
+        "content": [
+          {
+            "type": "text",
+            "text": "'save' is turned off in Zettelblock Settings, Agent permissions. Ask the user to turn it on."
+          }
+        ],
+        "isError": true,
+        "structuredContent": {
+          "error": {
+            "code": "permissionDenied",
+            "message": "'save' is turned off in Zettelblock Settings, Agent permissions. Ask the user to turn it on."
+          }
+        }
+      }
+    },
+    {
+      "case": "unknownMethod",
+      "cli": {
+        "exit": 1,
+        "stdout": "",
+        "stderr": "zblock: no tab named, used the focused tab: t1  a.md  <cwd>/a.md\nzblock: Unknown method \"save\".\n"
+      },
+      "cliJson": {
+        "exit": 1,
+        "stdout": "{\"error\":{\"code\":\"unknownMethod\",\"message\":\"Unknown method \\\"save\\\".\"}}\n",
+        "stderr": "zblock: no tab named, used the focused tab: t1  a.md  <cwd>/a.md\nzblock: Unknown method \"save\".\n"
+      },
+      "mcpTool": {
+        "content": [
+          {
+            "type": "text",
+            "text": "Unknown method \"save\"."
+          }
+        ],
+        "isError": true,
+        "structuredContent": {
+          "error": {
+            "code": "unknownMethod",
+            "message": "Unknown method \"save\"."
+          }
+        }
+      }
+    },
+    {
+      "case": "noSuchTab",
+      "cli": {
+        "exit": 1,
+        "stdout": "",
+        "stderr": "zblock: no tab named, used the focused tab: t1  a.md  <cwd>/a.md\nzblock: No tab with id \"t1\".\n"
+      },
+      "cliJson": {
+        "exit": 1,
+        "stdout": "{\"error\":{\"code\":\"noSuchTab\",\"message\":\"No tab with id \\\"t1\\\".\"}}\n",
+        "stderr": "zblock: no tab named, used the focused tab: t1  a.md  <cwd>/a.md\nzblock: No tab with id \"t1\".\n"
+      },
+      "mcpTool": {
+        "content": [
+          {
+            "type": "text",
+            "text": "No tab with id \"t1\"."
+          }
+        ],
+        "isError": true,
+        "structuredContent": {
+          "error": {
+            "code": "noSuchTab",
+            "message": "No tab with id \"t1\"."
+          }
+        }
+      }
+    },
+    {
+      "case": "fileNotFound",
+      "cli": {
+        "exit": 1,
+        "stdout": "",
+        "stderr": "zblock: no tab named, used the focused tab: t1  a.md  <cwd>/a.md\nzblock: File not found: C:\\n\\a.md. Set create to true to make it.\n"
+      },
+      "cliJson": {
+        "exit": 1,
+        "stdout": "{\"error\":{\"code\":\"fileNotFound\",\"message\":\"File not found: C:\\\\n\\\\a.md. Set create to true to make it.\"}}\n",
+        "stderr": "zblock: no tab named, used the focused tab: t1  a.md  <cwd>/a.md\nzblock: File not found: C:\\n\\a.md. Set create to true to make it.\n"
+      },
+      "mcpTool": {
+        "content": [
+          {
+            "type": "text",
+            "text": "File not found: C:\\n\\a.md. Set create to true to make it."
+          }
+        ],
+        "isError": true,
+        "structuredContent": {
+          "error": {
+            "code": "fileNotFound",
+            "message": "File not found: C:\\n\\a.md. Set create to true to make it."
+          }
+        }
+      }
+    },
+    {
+      "case": "fileTooLarge",
+      "cli": {
+        "exit": 1,
+        "stdout": "",
+        "stderr": "zblock: no tab named, used the focused tab: t1  a.md  <cwd>/a.md\nzblock: a.md is 60 MB. Zettelblock opens files up to 50 MB.\n"
+      },
+      "cliJson": {
+        "exit": 1,
+        "stdout": "{\"error\":{\"code\":\"fileTooLarge\",\"message\":\"a.md is 60 MB. Zettelblock opens files up to 50 MB.\"}}\n",
+        "stderr": "zblock: no tab named, used the focused tab: t1  a.md  <cwd>/a.md\nzblock: a.md is 60 MB. Zettelblock opens files up to 50 MB.\n"
+      },
+      "mcpTool": {
+        "content": [
+          {
+            "type": "text",
+            "text": "a.md is 60 MB. Zettelblock opens files up to 50 MB."
+          }
+        ],
+        "isError": true,
+        "structuredContent": {
+          "error": {
+            "code": "fileTooLarge",
+            "message": "a.md is 60 MB. Zettelblock opens files up to 50 MB."
+          }
+        }
+      }
+    },
+    {
+      "case": "fileNotText",
+      "cli": {
+        "exit": 1,
+        "stdout": "",
+        "stderr": "zblock: no tab named, used the focused tab: t1  a.md  <cwd>/a.md\nzblock: a.md is not a text file that Zettelblock can read, so it stays unchanged.\n"
+      },
+      "cliJson": {
+        "exit": 1,
+        "stdout": "{\"error\":{\"code\":\"fileNotText\",\"message\":\"a.md is not a text file that Zettelblock can read, so it stays unchanged.\"}}\n",
+        "stderr": "zblock: no tab named, used the focused tab: t1  a.md  <cwd>/a.md\nzblock: a.md is not a text file that Zettelblock can read, so it stays unchanged.\n"
+      },
+      "mcpTool": {
+        "content": [
+          {
+            "type": "text",
+            "text": "a.md is not a text file that Zettelblock can read, so it stays unchanged."
+          }
+        ],
+        "isError": true,
+        "structuredContent": {
+          "error": {
+            "code": "fileNotText",
+            "message": "a.md is not a text file that Zettelblock can read, so it stays unchanged."
+          }
+        }
+      }
+    },
+    {
+      "case": "changedOnDisk",
+      "cli": {
+        "exit": 1,
+        "stdout": "",
+        "stderr": "zblock: no tab named, used the focused tab: t1  a.md  <cwd>/a.md\nzblock: Not saved. Another program changed this file just before your save. The tab now holds that change as well, and auto save writes the result. Read the tab again before you edit it.\n"
+      },
+      "cliJson": {
+        "exit": 1,
+        "stdout": "{\"error\":{\"code\":\"changedOnDisk\",\"message\":\"Not saved. Another program changed this file just before your save. The tab now holds that change as well, and auto save writes the result. Read the tab again before you edit it.\"}}\n",
+        "stderr": "zblock: no tab named, used the focused tab: t1  a.md  <cwd>/a.md\nzblock: Not saved. Another program changed this file just before your save. The tab now holds that change as well, and auto save writes the result. Read the tab again before you edit it.\n"
+      },
+      "mcpTool": {
+        "content": [
+          {
+            "type": "text",
+            "text": "Not saved. Another program changed this file just before your save. The tab now holds that change as well, and auto save writes the result. Read the tab again before you edit it."
+          }
+        ],
+        "isError": true,
+        "structuredContent": {
+          "error": {
+            "code": "changedOnDisk",
+            "message": "Not saved. Another program changed this file just before your save. The tab now holds that change as well, and auto save writes the result. Read the tab again before you edit it."
+          }
+        }
+      }
+    },
+    {
+      "case": "unsavedText",
+      "cli": {
+        "exit": 1,
+        "stdout": "",
+        "stderr": "zblock: no tab named, used the focused tab: t1  a.md  <cwd>/a.md\nzblock: a.md has unsaved text and no file, so it stays open. Save it to a path first, or ask the user to close it.\n"
+      },
+      "cliJson": {
+        "exit": 1,
+        "stdout": "{\"error\":{\"code\":\"unsavedText\",\"message\":\"a.md has unsaved text and no file, so it stays open. Save it to a path first, or ask the user to close it.\"}}\n",
+        "stderr": "zblock: no tab named, used the focused tab: t1  a.md  <cwd>/a.md\nzblock: a.md has unsaved text and no file, so it stays open. Save it to a path first, or ask the user to close it.\n"
+      },
+      "mcpTool": {
+        "content": [
+          {
+            "type": "text",
+            "text": "a.md has unsaved text and no file, so it stays open. Save it to a path first, or ask the user to close it."
+          }
+        ],
+        "isError": true,
+        "structuredContent": {
+          "error": {
+            "code": "unsavedText",
+            "message": "a.md has unsaved text and no file, so it stays open. Save it to a path first, or ask the user to close it."
+          }
+        }
+      }
+    },
+    {
+      "case": "editorTimeout",
+      "cli": {
+        "exit": 1,
+        "stdout": "",
+        "stderr": "zblock: no tab named, used the focused tab: t1  a.md  <cwd>/a.md\nzblock: The editor did not load within 15 s.\n"
+      },
+      "cliJson": {
+        "exit": 1,
+        "stdout": "{\"error\":{\"code\":\"editorTimeout\",\"message\":\"The editor did not load within 15 s.\"}}\n",
+        "stderr": "zblock: no tab named, used the focused tab: t1  a.md  <cwd>/a.md\nzblock: The editor did not load within 15 s.\n"
+      },
+      "mcpTool": {
+        "content": [
+          {
+            "type": "text",
+            "text": "The editor did not load within 15 s."
+          }
+        ],
+        "isError": true,
+        "structuredContent": {
+          "error": {
+            "code": "editorTimeout",
+            "message": "The editor did not load within 15 s."
+          }
+        }
+      }
+    },
+    {
+      "case": "other",
+      "cli": {
+        "exit": 1,
+        "stdout": "",
+        "stderr": "zblock: no tab named, used the focused tab: t1  a.md  <cwd>/a.md\nzblock: Access is denied. (os error 5)\n"
+      },
+      "cliJson": {
+        "exit": 1,
+        "stdout": "",
+        "stderr": "zblock: no tab named, used the focused tab: t1  a.md  <cwd>/a.md\nzblock: Access is denied. (os error 5)\n"
+      },
+      "mcpTool": {
+        "content": [
+          {
+            "type": "text",
+            "text": "Access is denied. (os error 5)"
+          }
+        ],
+        "isError": true
+      }
+    }
+  ]
+}

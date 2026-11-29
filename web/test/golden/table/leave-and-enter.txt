@@ -1,0 +1,31 @@
+-- start
+doc "Text above\n\n| Name | Kind | Note |\n| --- | :-: | --: |\n| one | **bold** | `code` |\n| two | [link](https://example.com) | a \\| pipe |\n| three | <b>html</b> | aVeryLongWordThatHasNoBreakAnywhereInItAtAll |\n| short |\n\nText below\n"
+main 0-0
+grid 5 rows, 3 columns
+cell closed
+selected none
+focus none
+-- click 4,0
+main 206-206
+cell 4,0 "short" at 0-0
+focus cell
+-- ArrowDown
+main 215-215
+cell closed
+focus main
+-- click 0,1
+main 21-21
+cell 0,1 "Kind" at 0-0
+focus cell
+-- ArrowUp
+main 11-11
+cell closed
+focus main
+-- click 4,2
+main 213-213
+cell 4,2 "" at 0-0
+focus cell
+-- ArrowRight
+main 215-215
+cell closed
+focus main

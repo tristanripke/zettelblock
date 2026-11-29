@@ -1,0 +1,43 @@
+-- start
+doc "Text above\n\n| Name | Kind | Note |\n| --- | :-: | --: |\n| one | **bold** | `code` |\n| two | [link](https://example.com) | a \\| pipe |\n| three | <b>html</b> | aVeryLongWordThatHasNoBreakAnywhereInItAtAll |\n| short |\n\nText below\n"
+main 0-0
+grid 5 rows, 3 columns
+cell closed
+selected none
+focus none
+-- menu on 2,1
+main 92-92
+cell 2,1 "[link](https://example.com)" at 1-1
+focus zb-menu-item
+menu editor.table.insert_row_above | editor.table.insert_row_below | editor.table.insert_column_left | editor.table.insert_column_right | editor.table.delete_rows#1 | editor.table.delete_columns#1 | editor.table.reset_sizes (disabled) | editor.table.align_left | editor.table.align_center (checked) | editor.table.align_right | editor.table.edit_as_markdown
+-- pick editor.table.insert_row_above
+doc "Text above\n\n| Name  |            Kind             |                                         Note |\n| ----- | :-------------------------: | -------------------------------------------: |\n| one   |          **bold**           |                                       `code` |\n|       |                             |                                              |\n| two   | [link](https://example.com) |                                    a \\| pipe |\n| three |         <b>html</b>         | aVeryLongWordThatHasNoBreakAnywhereInItAtAll |\n| short |                             |                                              |\n\nText below\n"
+main 283-283
+grid 6 rows, 3 columns
+cell 2,1 "" at 0-0
+focus cell
+-- menu on 2,1
+focus zb-menu-item
+menu editor.table.insert_row_above | editor.table.insert_row_below | editor.table.insert_column_left | editor.table.insert_column_right | editor.table.delete_rows#1 | editor.table.delete_columns#1 | editor.table.reset_sizes (disabled) | editor.table.align_left | editor.table.align_center (checked) | editor.table.align_right | editor.table.edit_as_markdown
+-- pick editor.table.insert_row_below
+doc "Text above\n\n| Name  |            Kind             |                                         Note |\n| ----- | :-------------------------: | -------------------------------------------: |\n| one   |          **bold**           |                                       `code` |\n|       |                             |                                              |\n|       |                             |                                              |\n| two   | [link](https://example.com) |                                    a \\| pipe |\n| three |         <b>html</b>         | aVeryLongWordThatHasNoBreakAnywhereInItAtAll |\n| short |                             |                                              |\n\nText below\n"
+main 370-370
+grid 7 rows, 3 columns
+cell 3,1 "" at 0-0
+focus cell
+-- menu on 3,0
+main 362-362
+cell 3,0 "" at 0-0
+focus zb-menu-item
+menu editor.table.insert_row_above | editor.table.insert_row_below | editor.table.insert_column_left | editor.table.insert_column_right | editor.table.delete_rows#1 | editor.table.delete_columns#1 | editor.table.reset_sizes (disabled) | editor.table.align_left | editor.table.align_center | editor.table.align_right | editor.table.edit_as_markdown
+-- pick editor.table.delete_rows#1
+doc "Text above\n\n| Name  |            Kind             |                                         Note |\n| ----- | :-------------------------: | -------------------------------------------: |\n| one   |          **bold**           |                                       `code` |\n|       |                             |                                              |\n| two   | [link](https://example.com) |                                    a \\| pipe |\n| three |         <b>html</b>         | aVeryLongWordThatHasNoBreakAnywhereInItAtAll |\n| short |                             |                                              |\n\nText below\n"
+main 365-365
+grid 6 rows, 3 columns
+cell 3,0 "two" at 3-3
+focus cell
+-- undo in the main view
+doc "Text above\n\n| Name  |            Kind             |                                         Note |\n| ----- | :-------------------------: | -------------------------------------------: |\n| one   |          **bold**           |                                       `code` |\n|       |                             |                                              |\n|       |                             |                                              |\n| two   | [link](https://example.com) |                                    a \\| pipe |\n| three |         <b>html</b>         | aVeryLongWordThatHasNoBreakAnywhereInItAtAll |\n| short |                             |                                              |\n\nText below\n"
+main 362-362
+grid 7 rows, 3 columns
+cell 3,0 "" at 0-0

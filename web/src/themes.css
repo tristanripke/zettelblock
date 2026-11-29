@@ -1,0 +1,409 @@
+/* Zettelblock themes (ARCHITECTURE.md section 11). This file is the only source of
+   color values. The Editor reads the Chrome colors from it at run time and
+   sends them to the Shell (palette.ts).
+
+   Attributes on the root element select the colors:
+   - data-theme: the mode, 'light' or 'dark'.
+   - data-theme-name: the theme, 'blatt', 'papier', 'moos', or 'tinte'.
+
+   The selectors do not use :root, so that a hidden probe element with the
+   same attributes gets the same values. The base blocks set every variable
+   (the 'blatt' values). A theme block changes only what differs.
+
+   Named colors (--c-*) depend only on the mode. Each one has a text value and
+   a highlight tint (--c-*-hl) for the background of ==text==. */
+
+:root,
+[data-theme='light'] {
+  color-scheme: light;
+  --font-text: 'Segoe UI Variable Text', 'Segoe UI Variable', 'Segoe UI', system-ui, sans-serif;
+
+  --bg: #ffffff;
+  --bg-secondary: #f6f6f7;
+  --bg-hover: rgba(0, 0, 0, 0.045);
+  --text: #222222;
+  --text-muted: #5c5c5c;
+  --text-faint: #a0a0a0;
+  --heading: #1b1b1b;
+  --heading-minor: var(--text-muted);
+  --accent: #458e4d; /* Logo green. White on it: 4.0 : 1. */
+  --on-accent: #ffffff;
+  --accent-soft: rgba(69, 142, 77, 0.14);
+  --link: #458e4d; /* Logo green, light mode (Mix 75). */
+  --border: #e6e6e8;
+  --border-strong: #c9c9cd;
+  --code-bg: #f5f5f6;
+  --table-head-bg: #f7f7f8;
+  --highlight-bg: rgba(255, 208, 0, 0.38);
+  --selection: rgba(69, 142, 77, 0.2);
+  --search-current: rgba(69, 142, 77, 0.42);
+  --flash: rgba(69, 142, 77, 0.28);
+  --caret: #222222;
+  --math: #222222;
+  --pill-bg: rgba(69, 142, 77, 0.11);
+  --pill-text: #3a7a41;
+  /* The wavy underline of a spelling error (ARCHITECTURE.md 16). */
+  --spell: #d4553f;
+
+  /* Chrome colors for the Shell: the tab strip and a hovered tab. */
+  --strip: #f0f0f1;
+  --strip-hover: #f7f7f8;
+
+  /* Callout colors as "r, g, b" triples, and the alpha of the box tint. */
+  --callout-blue: 8, 109, 221;
+  --callout-cyan: 0, 191, 188;
+  --callout-green: 8, 185, 78;
+  --callout-orange: 236, 117, 0;
+  --callout-red: 233, 49, 71;
+  --callout-purple: 120, 82, 238;
+  --callout-gray: 158, 158, 158;
+  --callout-alpha: 0.1;
+
+  --code-keyword: hsl(281, 58%, 46%);
+  --code-string: hsl(140, 45%, 32%);
+  --code-comment: #8b8b8b;
+  --code-number: hsl(24, 80%, 42%);
+  --code-function: hsl(212, 72%, 44%);
+  --code-type: hsl(189, 72%, 32%);
+  --code-property: hsl(350, 52%, 46%);
+  --code-punctuation: #6a6a6a;
+  --code-variable: #2b2b2b;
+  --code-meta: #8b8b8b;
+  --code-invalid: #d33;
+
+  --c-violet: #7340d8;
+  --c-blue: #1f5fc4;
+  --c-teal: #0a6e71;
+  --c-green: #287233;
+  --c-amber: #8a5a00;
+  --c-orange: #ad4a0d;
+  --c-red: #c42d2d;
+  --c-pink: #b82d6f;
+  --c-gray: #5d6470;
+  --c-violet-hl: rgba(140, 100, 255, 0.2);
+  --c-blue-hl: rgba(70, 140, 255, 0.22);
+  --c-teal-hl: rgba(0, 180, 170, 0.22);
+  --c-green-hl: rgba(60, 190, 80, 0.24);
+  --c-amber-hl: rgba(255, 195, 0, 0.38);
+  --c-orange-hl: rgba(255, 140, 30, 0.28);
+  --c-red-hl: rgba(255, 70, 70, 0.2);
+  --c-pink-hl: rgba(255, 80, 160, 0.2);
+  --c-gray-hl: rgba(110, 115, 125, 0.18);
+}
+
+[data-theme='dark'] {
+  color-scheme: dark;
+  --font-text: 'Segoe UI Variable Text', 'Segoe UI Variable', 'Segoe UI', system-ui, sans-serif;
+
+  --bg: #1e1e1e;
+  --bg-secondary: #262626;
+  --bg-hover: rgba(255, 255, 255, 0.05);
+  --text: #dcddde;
+  --text-muted: #a8a8a8;
+  --text-faint: #6c6c6c;
+  --heading: #e8e8e8;
+  --heading-minor: var(--text-muted);
+  --accent: #4a9351; /* 4.4 : 1 on #1e1e1e. White on it: 3.8 : 1. */
+  --on-accent: #ffffff;
+  --accent-soft: rgba(74, 147, 81, 0.2);
+  --link: #6ab96d; /* Logo leaf green B2, dark shade. */
+  --border: #333335;
+  --border-strong: #4a4a4e;
+  --code-bg: #262628;
+  --table-head-bg: #242426;
+  --highlight-bg: rgba(255, 208, 0, 0.32);
+  --selection: rgba(74, 147, 81, 0.34);
+  --search-current: rgba(74, 147, 81, 0.5);
+  --flash: rgba(74, 147, 81, 0.38);
+  --caret: #e6e6e6;
+  --math: #dcddde;
+  --pill-bg: rgba(74, 147, 81, 0.2);
+  --pill-text: #93d098;
+  --spell: #e2735f;
+
+  --strip: #161616;
+  --strip-hover: #1a1a1a;
+
+  --callout-blue: 8, 109, 221;
+  --callout-cyan: 0, 191, 188;
+  --callout-green: 8, 185, 78;
+  --callout-orange: 236, 117, 0;
+  --callout-red: 233, 49, 71;
+  --callout-purple: 120, 82, 238;
+  --callout-gray: 158, 158, 158;
+  --callout-alpha: 0.1;
+
+  --code-keyword: hsl(286, 60%, 74%);
+  --code-string: hsl(95, 38%, 64%);
+  --code-comment: #7d7d7d;
+  --code-number: hsl(29, 72%, 66%);
+  --code-function: hsl(207, 82%, 72%);
+  --code-type: hsl(187, 50%, 62%);
+  --code-property: hsl(355, 65%, 72%);
+  --code-punctuation: #a3a3a3;
+  --code-variable: #dcddde;
+  --code-meta: #8a8a8a;
+  --code-invalid: #ff6b6b;
+
+  --c-violet: #b49cff;
+  --c-blue: #7cadff;
+  --c-teal: #4ec9c3;
+  --c-green: #78c97f;
+  --c-amber: #eab54a;
+  --c-orange: #f99a5c;
+  --c-red: #ff7d77;
+  --c-pink: #f38bbf;
+  --c-gray: #a5abb3;
+  --c-violet-hl: rgba(150, 120, 255, 0.32);
+  --c-blue-hl: rgba(80, 140, 255, 0.32);
+  --c-teal-hl: rgba(0, 190, 180, 0.28);
+  --c-green-hl: rgba(70, 190, 90, 0.28);
+  --c-amber-hl: rgba(255, 200, 0, 0.3);
+  --c-orange-hl: rgba(255, 140, 40, 0.3);
+  --c-red-hl: rgba(255, 80, 80, 0.3);
+  --c-pink-hl: rgba(255, 90, 170, 0.28);
+  --c-gray-hl: rgba(160, 165, 175, 0.24);
+}
+
+/* Callouts in the new themes: darker text colors in light mode, so the
+   titles stay readable, and brighter ones in dark mode. */
+[data-theme='light']:is([data-theme-name='papier'], [data-theme-name='moos'], [data-theme-name='tinte']) {
+  --callout-blue: 30, 100, 205;
+  --callout-cyan: 0, 127, 128;
+  --callout-green: 28, 127, 63;
+  --callout-orange: 179, 88, 0;
+  --callout-red: 204, 45, 69;
+  --callout-purple: 111, 79, 220;
+  --callout-gray: 110, 110, 110;
+  --callout-alpha: 0.08;
+}
+[data-theme='dark']:is([data-theme-name='papier'], [data-theme-name='moos'], [data-theme-name='tinte']) {
+  --callout-blue: 92, 157, 255;
+  --callout-cyan: 50, 200, 196;
+  --callout-green: 76, 196, 120;
+  --callout-orange: 240, 150, 60;
+  --callout-red: 240, 96, 110;
+  --callout-purple: 160, 130, 255;
+  --callout-gray: 160, 160, 160;
+  --callout-alpha: 0.12;
+}
+
+/* Papier: warm paper tones, a serif text font, and an amber-brown accent. */
+[data-theme-name='papier'] {
+  --font-text: Georgia, Cambria, 'Times New Roman', serif;
+}
+[data-theme='light'][data-theme-name='papier'] {
+  --bg: #faf6ee;
+  --bg-secondary: #f3eee3;
+  --bg-hover: rgba(90, 64, 30, 0.06);
+  --text: #2d2822;
+  --text-muted: #6b6257;
+  --text-faint: #a39a8c;
+  --heading: #241f19;
+  --accent: #a35f22;
+  --accent-soft: rgba(163, 95, 34, 0.14);
+  --link: #94531a;
+  --border: #e7dfd0;
+  --border-strong: #d1c5b0;
+  --code-bg: #f2ecdf;
+  --table-head-bg: #f4efe4;
+  --highlight-bg: rgba(255, 190, 0, 0.34);
+  --selection: rgba(163, 95, 34, 0.18);
+  --search-current: rgba(163, 95, 34, 0.4);
+  --flash: rgba(163, 95, 34, 0.26);
+  --caret: #2d2822;
+  --math: #2d2822;
+  --pill-bg: rgba(163, 95, 34, 0.1);
+  --pill-text: #8a4d17;
+  --spell: #c4492f;
+  --strip: #efe8da;
+  --strip-hover: #f5efe4;
+  --code-keyword: #8e3d72;
+  --code-string: #4f7a2c;
+  --code-comment: #978c7c;
+  --code-number: #b0561a;
+  --code-function: #2f5f9e;
+  --code-type: #1f6f6c;
+  --code-property: #a2434b;
+  --code-punctuation: #6e655a;
+  --code-variable: #2d2822;
+  --code-meta: #978c7c;
+}
+[data-theme='dark'][data-theme-name='papier'] {
+  --bg: #23201b;
+  --bg-secondary: #2a2621;
+  --bg-hover: rgba(255, 238, 210, 0.05);
+  --text: #e4dccd;
+  --text-muted: #aca291;
+  --text-faint: #786e60;
+  --heading: #f0e8da;
+  --accent: #d49a5c;
+  --on-accent: #1f1a14;
+  --accent-soft: rgba(212, 154, 92, 0.16);
+  --link: #dfa86d;
+  --border: #39332b;
+  --border-strong: #4f473c;
+  --code-bg: #2c2822;
+  --table-head-bg: #29251f;
+  --highlight-bg: rgba(240, 180, 40, 0.3);
+  --selection: rgba(212, 154, 92, 0.28);
+  --search-current: rgba(212, 154, 92, 0.45);
+  --flash: rgba(212, 154, 92, 0.34);
+  --caret: #ede5d6;
+  --math: #e4dccd;
+  --pill-bg: rgba(212, 154, 92, 0.16);
+  --pill-text: #e7b783;
+  --spell: #ec7f68;
+  --strip: #1b1915;
+  --strip-hover: #1f1c18;
+  --code-keyword: #d79bc4;
+  --code-string: #a9c27f;
+  --code-comment: #857b6c;
+  --code-number: #e6a46a;
+  --code-function: #8fb4e0;
+  --code-type: #7cc4bc;
+  --code-property: #e39a92;
+  --code-punctuation: #a89e8e;
+  --code-variable: #e4dccd;
+  --code-meta: #857b6c;
+}
+
+/* Moos: cool neutral grays and a green accent. */
+[data-theme='light'][data-theme-name='moos'] {
+  --bg: #f7f9f8;
+  --bg-secondary: #eef2f0;
+  --bg-hover: rgba(20, 45, 38, 0.05);
+  --text: #1e2423;
+  --text-muted: #56605e;
+  --text-faint: #98a19f;
+  --heading: #14261f;
+  --accent: #2e8259;
+  --accent-soft: rgba(46, 130, 89, 0.14);
+  --link: #1f7650;
+  --border: #dbe2df;
+  --border-strong: #c0cac6;
+  --code-bg: #ebf0ee;
+  --table-head-bg: #eef2f0;
+  --highlight-bg: rgba(255, 208, 0, 0.36);
+  --selection: rgba(46, 130, 89, 0.18);
+  --search-current: rgba(46, 130, 89, 0.4);
+  --flash: rgba(46, 130, 89, 0.26);
+  --caret: #1e2423;
+  --math: #1e2423;
+  --pill-bg: rgba(46, 130, 89, 0.1);
+  --pill-text: #22704b;
+  --spell: #cc4a3c;
+  --strip: #e8edeb;
+  --strip-hover: #f0f3f1;
+  --code-comment: #8a9391;
+  --code-punctuation: #637070;
+  --code-variable: #24302d;
+  --code-meta: #8a9391;
+}
+[data-theme='dark'][data-theme-name='moos'] {
+  --bg: #1b1f1e;
+  --bg-secondary: #222726;
+  --bg-hover: rgba(220, 255, 240, 0.05);
+  --text: #d7dedb;
+  --text-muted: #9ba6a2;
+  --text-faint: #66716d;
+  --heading: #e5ece9;
+  --accent: #5bbf8c;
+  --on-accent: #0e1a14;
+  --accent-soft: rgba(91, 191, 140, 0.16);
+  --link: #72cf9f;
+  --border: #2f3634;
+  --border-strong: #46504d;
+  --code-bg: #232927;
+  --table-head-bg: #212625;
+  --highlight-bg: rgba(255, 214, 40, 0.24);
+  --selection: rgba(91, 191, 140, 0.26);
+  --search-current: rgba(91, 191, 140, 0.45);
+  --flash: rgba(91, 191, 140, 0.32);
+  --caret: #e2e9e6;
+  --math: #d7dedb;
+  --pill-bg: rgba(91, 191, 140, 0.16);
+  --pill-text: #8adbb0;
+  --spell: #ef7c6e;
+  --strip: #151918;
+  --strip-hover: #181c1b;
+  --code-comment: #76817d;
+  --code-punctuation: #9ba6a2;
+  --code-variable: #d7dedb;
+  --code-meta: #76817d;
+}
+
+/* Tinte: slightly blue-tinted grays, an ink-blue accent, high contrast. */
+[data-theme='light'][data-theme-name='tinte'] {
+  --bg: #f6f8fc;
+  --bg-secondary: #edf1f8;
+  --bg-hover: rgba(20, 40, 90, 0.05);
+  --text: #141a26;
+  --text-muted: #445069;
+  --text-faint: #8a93a6;
+  --heading: #0f1d40;
+  --accent: #2550c0;
+  --accent-soft: rgba(37, 80, 192, 0.12);
+  --link: #1f47b0;
+  --border: #d6deeb;
+  --border-strong: #bfc8d8;
+  --code-bg: #e9eef7;
+  --table-head-bg: #edf1f8;
+  --highlight-bg: rgba(255, 214, 0, 0.4);
+  --selection: rgba(37, 80, 192, 0.18);
+  --search-current: rgba(37, 80, 192, 0.38);
+  --flash: rgba(37, 80, 192, 0.24);
+  --caret: #141a26;
+  --math: #141a26;
+  --pill-bg: rgba(37, 80, 192, 0.09);
+  --pill-text: #1f47b0;
+  --spell: #cf3d3d;
+  --strip: #e6ebf4;
+  --strip-hover: #eef1f8;
+  --code-comment: #7d879b;
+  --code-punctuation: #4f5a70;
+  --code-variable: #182033;
+  --code-meta: #7d879b;
+}
+[data-theme='dark'][data-theme-name='tinte'] {
+  --bg: #151922;
+  --bg-secondary: #1b202b;
+  --bg-hover: rgba(200, 215, 255, 0.05);
+  --text: #e6ebf5;
+  --text-muted: #a7b1c5;
+  --text-faint: #687389;
+  --heading: #f2f6ff;
+  --accent: #6f9bff;
+  --on-accent: #0b1020;
+  --accent-soft: rgba(111, 155, 255, 0.16);
+  --link: #8db0ff;
+  --border: #29303e;
+  --border-strong: #3d4658;
+  --code-bg: #1d2330;
+  --table-head-bg: #1b212c;
+  --highlight-bg: rgba(250, 190, 70, 0.3);
+  --selection: rgba(111, 155, 255, 0.3);
+  --search-current: rgba(111, 155, 255, 0.5);
+  --flash: rgba(111, 155, 255, 0.34);
+  --caret: #f0f4fb;
+  --math: #e6ebf5;
+  --pill-bg: rgba(111, 155, 255, 0.16);
+  --pill-text: #a9c2ff;
+  --spell: #ff7f7f;
+  --strip: #0f121a;
+  --strip-hover: #12161e;
+  --code-comment: #737e94;
+  --code-punctuation: #a7b1c5;
+  --code-variable: #e6ebf5;
+  --code-meta: #737e94;
+}
+
+/* The probe elements for palette.ts. They stay out of the layout. */
+.zb-probe {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+  visibility: hidden;
+  pointer-events: none;
+}

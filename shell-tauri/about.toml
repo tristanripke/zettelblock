@@ -1,0 +1,34 @@
+# cargo about: the licenses of the Rust crates that the desktop builds ship
+# The script shell-tauri/scripts/rust-notices.py runs it and
+# writes the Rust part of THIRD_PARTY_NOTICES.md.
+#
+# Only the four shipped targets, so crates for other systems (Android, iOS) stay out.
+targets = [
+    "x86_64-pc-windows-msvc",
+    "aarch64-apple-darwin",
+    "x86_64-apple-darwin",
+    "x86_64-unknown-linux-gnu",
+]
+ignore-build-dependencies = true
+ignore-dev-dependencies = true
+# The built-in fixes of cargo about for crates whose license files it cannot read
+# alone (ring: Apache-2.0 AND ISC, with the BoringSSL parts).
+workarounds = ["ring", "rustls"]
+
+# The order picks one license where a crate offers a choice: MIT first, then the others in order.
+accepted = [
+    "MIT",
+    "Apache-2.0",
+    "Apache-2.0 WITH LLVM-exception",
+    "ISC",
+    "BSD-3-Clause",
+    "BSD-2-Clause",
+    "Zlib",
+    "Unicode-3.0",
+    "BSL-1.0",
+    "MPL-2.0",
+    "CDLA-Permissive-2.0",
+    "0BSD",
+    "CC0-1.0",
+    "Unlicense",
+]

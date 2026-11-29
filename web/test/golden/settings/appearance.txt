@@ -1,0 +1,300 @@
+## Windows, light
+<div class="zb-settings-group is-only" role="group" aria-label="settings.sections.look">
+  <h4 class="zb-settings-group-title">
+    "settings.sections.look"
+  <div class="zb-settings-row" data-row="mode">
+    <div class="zb-settings-row-text">
+      <div class="zb-settings-label" id="zb-settings-l-mode">
+        "settings.sections.mode"
+      <div class="zb-settings-help">
+        "settings.sections.system_follows_the_light_or"
+    <div class="zb-settings-row-control">
+      <div class="zb-settings-seg" role="radiogroup" aria-labelledby="zb-settings-l-mode">
+        <button type="button" role="radio" aria-checked="true" data-fk="mode:system">
+          "settings.sections.system"
+        <button type="button" role="radio" aria-checked="false" data-fk="mode:light">
+          "settings.sections.light"
+        <button type="button" role="radio" aria-checked="false" data-fk="mode:dark">
+          "settings.sections.dark"
+  <div class="zb-settings-row" data-row="language">
+    <div class="zb-settings-row-text">
+      <div class="zb-settings-label" id="zb-settings-l-language">
+        "settings.sections.language"
+      <div class="zb-settings-help">
+        "settings.sections.system_follows_the_language_of"
+    <div class="zb-settings-row-control">
+      <div class="zb-settings-seg" role="radiogroup" aria-labelledby="zb-settings-l-language">
+        <button type="button" role="radio" aria-checked="true" data-fk="language:system">
+          "settings.sections.system"
+        <button type="button" role="radio" aria-checked="false" data-fk="language:en">
+          "English"
+        <button type="button" role="radio" aria-checked="false" data-fk="language:de">
+          "Deutsch"
+  <div class="zb-settings-row zb-settings-row-wide" data-row="theme">
+    <div class="zb-settings-row-text">
+      <div class="zb-settings-label" id="zb-settings-l-theme">
+        "settings.sections.theme"
+    <div class="zb-settings-row-control">
+      <div class="zb-settings-tiles" role="radiogroup" aria-labelledby="zb-settings-l-theme">
+        <button type="button" role="radio" class="zb-settings-tile" aria-checked="true" data-fk="theme:blatt">
+          <span class="zb-settings-tile-card" style="background:#ffffff;border-color:#cccccc">
+            <span class="zb-settings-tile-line accent" style="background:#3366cc">
+            <span class="zb-settings-tile-line" style="background:#222222">
+            <span class="zb-settings-tile-line short" style="background:#888888">
+          <span class="zb-settings-tile-label">
+            "Blatt"
+        <button type="button" role="radio" class="zb-settings-tile" aria-checked="false" data-fk="theme:tinte">
+          <span class="zb-settings-tile-card" style="background:#f4f6fb;border-color:#cccccc">
+            <span class="zb-settings-tile-line accent" style="background:#3366cc">
+            <span class="zb-settings-tile-line" style="background:#1a2233">
+            <span class="zb-settings-tile-line short" style="background:#888888">
+          <span class="zb-settings-tile-label">
+            "Tinte"
+  <div class="zb-settings-row" data-row="leaf">
+    <div class="zb-settings-row-text">
+      <div class="zb-settings-label" id="zb-settings-l-leaf">
+        "settings.sections.show_the_logo"
+      <div class="zb-settings-help">
+        "settings.sections.the_zettelblock_logo_at_the"
+    <div class="zb-settings-row-control">
+      <button type="button" role="switch" class="zb-settings-switch" aria-checked="true" aria-labelledby="zb-settings-l-leaf" data-fk="leaf">
+        <span class="zb-settings-switch-knob">
+<details class="zb-settings-advanced">
+  <summary class="zb-settings-advanced-summary" data-fk="advanced">
+    "settings.sections.advanced"
+  <div class="zb-settings-group" role="group" aria-label="settings.sections.element_colors">
+    <h4 class="zb-settings-group-title">
+      "settings.sections.element_colors"
+    <div class="zb-settings-help zb-settings-group-help">
+      "settings.sections.pick_a_color_for_each"
+    <div class="zb-settings-color-row" role="radiogroup" aria-label="settings.model.links">
+      <span class="zb-settings-color-label">
+        "settings.model.links"
+      <button type="button" role="radio" class="zb-settings-chip" aria-checked="false" aria-label="settings.sections.x_theme {\"label\":\"settings.model.links\"}" data-fk="color:links:theme" title="settings.sections.use_the_theme_color">
+        "settings.sections.theme"
+      <span class="zb-settings-swatches">
+        <button type="button" role="radio" class="zb-settings-swatch" style="--swatch:#c62828" aria-checked="false" aria-label="settings.model.links: Red" title="Red" data-fk="color:links:red">
+        <button type="button" role="radio" class="zb-settings-swatch" style="--swatch:#1565c0" aria-checked="true" aria-label="settings.model.links: Blue" title="Blue" data-fk="color:links:blue">
+    <div class="zb-settings-color-row" role="radiogroup" aria-label="settings.model.headings">
+      <span class="zb-settings-color-label">
+        "settings.model.headings"
+      <button type="button" role="radio" class="zb-settings-chip" aria-checked="true" aria-label="settings.sections.x_theme {\"label\":\"settings.model.headings\"}" data-fk="color:headings:theme" title="settings.sections.use_the_theme_color">
+        "settings.sections.theme"
+      <span class="zb-settings-swatches">
+        <button type="button" role="radio" class="zb-settings-swatch" style="--swatch:#c62828" aria-checked="false" aria-label="settings.model.headings: Red" title="Red" data-fk="color:headings:red">
+        <button type="button" role="radio" class="zb-settings-swatch" style="--swatch:#1565c0" aria-checked="false" aria-label="settings.model.headings: Blue" title="Blue" data-fk="color:headings:blue">
+    <div class="zb-settings-color-row" role="radiogroup" aria-label="settings.model.bold">
+      <span class="zb-settings-color-label">
+        "settings.model.bold"
+      <button type="button" role="radio" class="zb-settings-chip" aria-checked="true" aria-label="settings.sections.x_theme {\"label\":\"settings.model.bold\"}" data-fk="color:bold:theme" title="settings.sections.use_the_theme_color">
+        "settings.sections.theme"
+      <span class="zb-settings-swatches">
+        <button type="button" role="radio" class="zb-settings-swatch" style="--swatch:#c62828" aria-checked="false" aria-label="settings.model.bold: Red" title="Red" data-fk="color:bold:red">
+        <button type="button" role="radio" class="zb-settings-swatch" style="--swatch:#1565c0" aria-checked="false" aria-label="settings.model.bold: Blue" title="Blue" data-fk="color:bold:blue">
+    <div class="zb-settings-color-row" role="radiogroup" aria-label="settings.model.italic">
+      <span class="zb-settings-color-label">
+        "settings.model.italic"
+      <button type="button" role="radio" class="zb-settings-chip" aria-checked="true" aria-label="settings.sections.x_theme {\"label\":\"settings.model.italic\"}" data-fk="color:italic:theme" title="settings.sections.use_the_theme_color">
+        "settings.sections.theme"
+      <span class="zb-settings-swatches">
+        <button type="button" role="radio" class="zb-settings-swatch" style="--swatch:#c62828" aria-checked="false" aria-label="settings.model.italic: Red" title="Red" data-fk="color:italic:red">
+        <button type="button" role="radio" class="zb-settings-swatch" style="--swatch:#1565c0" aria-checked="false" aria-label="settings.model.italic: Blue" title="Blue" data-fk="color:italic:blue">
+    <div class="zb-settings-color-row" role="radiogroup" aria-label="settings.model.highlight">
+      <span class="zb-settings-color-label">
+        "settings.model.highlight"
+      <button type="button" role="radio" class="zb-settings-chip" aria-checked="true" aria-label="settings.sections.x_theme {\"label\":\"settings.model.highlight\"}" data-fk="color:highlight:theme" title="settings.sections.use_the_theme_color">
+        "settings.sections.theme"
+      <span class="zb-settings-swatches">
+        <button type="button" role="radio" class="zb-settings-swatch" style="--swatch:#c62828" aria-checked="false" aria-label="settings.model.highlight: Red" title="Red" data-fk="color:highlight:red">
+        <button type="button" role="radio" class="zb-settings-swatch" style="--swatch:#1565c0" aria-checked="false" aria-label="settings.model.highlight: Blue" title="Blue" data-fk="color:highlight:blue">
+    <div class="zb-settings-color-row" role="radiogroup" aria-label="settings.model.inline_code">
+      <span class="zb-settings-color-label">
+        "settings.model.inline_code"
+      <button type="button" role="radio" class="zb-settings-chip" aria-checked="true" aria-label="settings.sections.x_theme {\"label\":\"settings.model.inline_code\"}" data-fk="color:code:theme" title="settings.sections.use_the_theme_color">
+        "settings.sections.theme"
+      <span class="zb-settings-swatches">
+        <button type="button" role="radio" class="zb-settings-swatch" style="--swatch:#c62828" aria-checked="false" aria-label="settings.model.inline_code: Red" title="Red" data-fk="color:code:red">
+        <button type="button" role="radio" class="zb-settings-swatch" style="--swatch:#1565c0" aria-checked="false" aria-label="settings.model.inline_code: Blue" title="Blue" data-fk="color:code:blue">
+    <div class="zb-settings-row zb-settings-row-errors" data-row="colors">
+      <div class="zb-settings-row-text">
+        <div class="zb-settings-label" id="zb-settings-l-colors">
+      <div class="zb-settings-row-control">
+  <div class="zb-settings-group" role="group" aria-label="settings.sections.agent_changes">
+    <h4 class="zb-settings-group-title">
+      "settings.sections.agent_changes"
+    <div class="zb-settings-row" data-row="flash">
+      <div class="zb-settings-row-text">
+        <div class="zb-settings-label" id="zb-settings-l-flash">
+          "settings.sections.highlight_duration"
+        <div class="zb-settings-help">
+          "settings.sections.how_long_zettelblock_highlights_text"
+      <div class="zb-settings-row-control">
+        <div class="zb-settings-seg" role="radiogroup" aria-labelledby="zb-settings-l-flash">
+          <button type="button" role="radio" aria-checked="false" data-fk="flash:0">
+            "settings.sections.off"
+          <button type="button" role="radio" aria-checked="false" data-fk="flash:1">
+            "1 s"
+          <button type="button" role="radio" aria-checked="true" data-fk="flash:2">
+            "2 s"
+          <button type="button" role="radio" aria-checked="false" data-fk="flash:3">
+            "3 s"
+          <button type="button" role="radio" aria-checked="false" data-fk="flash:5">
+            "5 s"
+    <div class="zb-settings-row" data-row="flash-color">
+      <div class="zb-settings-row-text">
+        <div class="zb-settings-label" id="zb-settings-l-flash-color">
+          "settings.sections.highlight_color"
+        <div class="zb-settings-help">
+          "settings.sections.theme_keeps_the_color_of"
+      <div class="zb-settings-row-control">
+        <div class="zb-settings-color-row zb-settings-color-row-bare" role="radiogroup" aria-labelledby="zb-settings-l-flash-color">
+          <button type="button" role="radio" class="zb-settings-chip" aria-checked="true" aria-label="settings.sections.x_theme {\"label\":\"settings.sections.highlight_color\"}" data-fk="color:flash:theme" title="settings.sections.use_the_theme_color">
+            "settings.sections.theme"
+          <span class="zb-settings-swatches">
+            <button type="button" role="radio" class="zb-settings-swatch" style="--swatch:#c62828" aria-checked="false" aria-label="settings.sections.highlight_color: Red" title="Red" data-fk="color:flash:red">
+            <button type="button" role="radio" class="zb-settings-swatch" style="--swatch:#1565c0" aria-checked="false" aria-label="settings.sections.highlight_color: Blue" title="Blue" data-fk="color:flash:blue">
+
+### the controls of "Windows, light"
+mode:system: apply mode {"mode":"system"}
+mode:light: apply mode {"mode":"light"}
+mode:dark: apply mode {"mode":"dark"}
+language:system: apply language {"language":"system"}
+language:en: apply language {"language":"en"}
+language:de: apply language {"language":"de"}
+theme:blatt: apply theme {"name":"blatt"}
+theme:tinte: apply theme {"name":"tinte"}
+leaf: apply leaf {"showLogo":false}
+advanced: no call
+color:links:theme: apply colors {"colors":{"links":null}}
+color:links:red: apply colors {"colors":{"links":"red"}}
+color:links:blue: apply colors {"colors":{"links":"blue"}}
+color:headings:theme: apply colors {"colors":{"headings":null}}
+color:headings:red: apply colors {"colors":{"headings":"red"}}
+color:headings:blue: apply colors {"colors":{"headings":"blue"}}
+color:bold:theme: apply colors {"colors":{"bold":null}}
+color:bold:red: apply colors {"colors":{"bold":"red"}}
+color:bold:blue: apply colors {"colors":{"bold":"blue"}}
+color:italic:theme: apply colors {"colors":{"italic":null}}
+color:italic:red: apply colors {"colors":{"italic":"red"}}
+color:italic:blue: apply colors {"colors":{"italic":"blue"}}
+color:highlight:theme: apply colors {"colors":{"highlight":null}}
+color:highlight:red: apply colors {"colors":{"highlight":"red"}}
+color:highlight:blue: apply colors {"colors":{"highlight":"blue"}}
+color:code:theme: apply colors {"colors":{"code":null}}
+color:code:red: apply colors {"colors":{"code":"red"}}
+color:code:blue: apply colors {"colors":{"code":"blue"}}
+flash:0: apply flash {"flashSeconds":0}
+flash:1: apply flash {"flashSeconds":1}
+flash:2: apply flash {"flashSeconds":2}
+flash:3: apply flash {"flashSeconds":3}
+flash:5: apply flash {"flashSeconds":5}
+color:flash:theme: apply colors {"colors":{"flash":null}}
+color:flash:red: apply colors {"colors":{"flash":"red"}}
+color:flash:blue: apply colors {"colors":{"flash":"blue"}}
+
+## Windows, dark, Advanced open
+(against "Windows, light")
++39           <span class="zb-settings-tile-card" style="background:#1e1e1e;border-color:#cccccc">
+-39           <span class="zb-settings-tile-card" style="background:#ffffff;border-color:#cccccc">
++41             <span class="zb-settings-tile-line" style="background:#eeeeee">
+-41             <span class="zb-settings-tile-line" style="background:#222222">
++46           <span class="zb-settings-tile-card" style="background:#141a26;border-color:#cccccc">
+-46           <span class="zb-settings-tile-card" style="background:#f4f6fb;border-color:#cccccc">
++48             <span class="zb-settings-tile-line" style="background:#dde3ee">
+-48             <span class="zb-settings-tile-line" style="background:#1a2233">
++61 <details class="zb-settings-advanced" open>
+-61 <details class="zb-settings-advanced">
++75         <button type="button" role="radio" class="zb-settings-swatch" style="--swatch:#ef9a9a" aria-checked="false" aria-label="settings.model.links: Red" title="Red" data-fk="color:links:red">
++76         <button type="button" role="radio" class="zb-settings-swatch" style="--swatch:#90caf9" aria-checked="true" aria-label="settings.model.links: Blue" title="Blue" data-fk="color:links:blue">
+-75         <button type="button" role="radio" class="zb-settings-swatch" style="--swatch:#c62828" aria-checked="false" aria-label="settings.model.links: Red" title="Red" data-fk="color:links:red">
+-76         <button type="button" role="radio" class="zb-settings-swatch" style="--swatch:#1565c0" aria-checked="true" aria-label="settings.model.links: Blue" title="Blue" data-fk="color:links:blue">
++83         <button type="button" role="radio" class="zb-settings-swatch" style="--swatch:#ef9a9a" aria-checked="false" aria-label="settings.model.headings: Red" title="Red" data-fk="color:headings:red">
++84         <button type="button" role="radio" class="zb-settings-swatch" style="--swatch:#90caf9" aria-checked="false" aria-label="settings.model.headings: Blue" title="Blue" data-fk="color:headings:blue">
+-83         <button type="button" role="radio" class="zb-settings-swatch" style="--swatch:#c62828" aria-checked="false" aria-label="settings.model.headings: Red" title="Red" data-fk="color:headings:red">
+-84         <button type="button" role="radio" class="zb-settings-swatch" style="--swatch:#1565c0" aria-checked="false" aria-label="settings.model.headings: Blue" title="Blue" data-fk="color:headings:blue">
++91         <button type="button" role="radio" class="zb-settings-swatch" style="--swatch:#ef9a9a" aria-checked="false" aria-label="settings.model.bold: Red" title="Red" data-fk="color:bold:red">
++92         <button type="button" role="radio" class="zb-settings-swatch" style="--swatch:#90caf9" aria-checked="false" aria-label="settings.model.bold: Blue" title="Blue" data-fk="color:bold:blue">
+-91         <button type="button" role="radio" class="zb-settings-swatch" style="--swatch:#c62828" aria-checked="false" aria-label="settings.model.bold: Red" title="Red" data-fk="color:bold:red">
+-92         <button type="button" role="radio" class="zb-settings-swatch" style="--swatch:#1565c0" aria-checked="false" aria-label="settings.model.bold: Blue" title="Blue" data-fk="color:bold:blue">
++99         <button type="button" role="radio" class="zb-settings-swatch" style="--swatch:#ef9a9a" aria-checked="false" aria-label="settings.model.italic: Red" title="Red" data-fk="color:italic:red">
++100         <button type="button" role="radio" class="zb-settings-swatch" style="--swatch:#90caf9" aria-checked="false" aria-label="settings.model.italic: Blue" title="Blue" data-fk="color:italic:blue">
+-99         <button type="button" role="radio" class="zb-settings-swatch" style="--swatch:#c62828" aria-checked="false" aria-label="settings.model.italic: Red" title="Red" data-fk="color:italic:red">
+-100         <button type="button" role="radio" class="zb-settings-swatch" style="--swatch:#1565c0" aria-checked="false" aria-label="settings.model.italic: Blue" title="Blue" data-fk="color:italic:blue">
++107         <button type="button" role="radio" class="zb-settings-swatch" style="--swatch:#ef9a9a" aria-checked="false" aria-label="settings.model.highlight: Red" title="Red" data-fk="color:highlight:red">
++108         <button type="button" role="radio" class="zb-settings-swatch" style="--swatch:#90caf9" aria-checked="false" aria-label="settings.model.highlight: Blue" title="Blue" data-fk="color:highlight:blue">
+-107         <button type="button" role="radio" class="zb-settings-swatch" style="--swatch:#c62828" aria-checked="false" aria-label="settings.model.highlight: Red" title="Red" data-fk="color:highlight:red">
+-108         <button type="button" role="radio" class="zb-settings-swatch" style="--swatch:#1565c0" aria-checked="false" aria-label="settings.model.highlight: Blue" title="Blue" data-fk="color:highlight:blue">
++115         <button type="button" role="radio" class="zb-settings-swatch" style="--swatch:#ef9a9a" aria-checked="false" aria-label="settings.model.inline_code: Red" title="Red" data-fk="color:code:red">
++116         <button type="button" role="radio" class="zb-settings-swatch" style="--swatch:#90caf9" aria-checked="false" aria-label="settings.model.inline_code: Blue" title="Blue" data-fk="color:code:blue">
+-115         <button type="button" role="radio" class="zb-settings-swatch" style="--swatch:#c62828" aria-checked="false" aria-label="settings.model.inline_code: Red" title="Red" data-fk="color:code:red">
+-116         <button type="button" role="radio" class="zb-settings-swatch" style="--swatch:#1565c0" aria-checked="false" aria-label="settings.model.inline_code: Blue" title="Blue" data-fk="color:code:blue">
++153             <button type="button" role="radio" class="zb-settings-swatch" style="--swatch:#ef9a9a" aria-checked="false" aria-label="settings.sections.highlight_color: Red" title="Red" data-fk="color:flash:red">
++154             <button type="button" role="radio" class="zb-settings-swatch" style="--swatch:#90caf9" aria-checked="false" aria-label="settings.sections.highlight_color: Blue" title="Blue" data-fk="color:flash:blue">
+-153             <button type="button" role="radio" class="zb-settings-swatch" style="--swatch:#c62828" aria-checked="false" aria-label="settings.sections.highlight_color: Red" title="Red" data-fk="color:flash:red">
+-154             <button type="button" role="radio" class="zb-settings-swatch" style="--swatch:#1565c0" aria-checked="false" aria-label="settings.sections.highlight_color: Blue" title="Blue" data-fk="color:flash:blue">
+## Linux, Yaru buttons, the system default logo, no flash setting
+(against "Windows, light")
++59       <button type="button" role="switch" class="zb-settings-switch" aria-checked="false" aria-labelledby="zb-settings-l-leaf" data-fk="leaf">
++60         <span class="zb-settings-switch-knob">
++61   <div class="zb-settings-row" data-row="titlebar">
++62     <div class="zb-settings-row-text">
++63       <div class="zb-settings-label" id="zb-settings-l-titlebar">
++64         "settings.sections.use_system_title_bar"
++65       <div class="zb-settings-help">
++66         "settings.sections.your_desktop_draws_the_title"
++67     <div class="zb-settings-row-control">
++68       <button type="button" role="switch" class="zb-settings-switch" aria-checked="true" aria-labelledby="zb-settings-l-titlebar" data-fk="titlebar">
+-59       <button type="button" role="switch" class="zb-settings-switch" aria-checked="true" aria-labelledby="zb-settings-l-leaf" data-fk="leaf">
++70 <details class="zb-settings-advanced" open>
+-61 <details class="zb-settings-advanced">
+
+### the controls of "Linux, Yaru buttons, the system default logo, no flash setting"
+mode:system: apply mode {"mode":"system"}
+mode:light: apply mode {"mode":"light"}
+mode:dark: apply mode {"mode":"dark"}
+language:system: apply language {"language":"system"}
+language:en: apply language {"language":"en"}
+language:de: apply language {"language":"de"}
+theme:blatt: apply theme {"name":"blatt"}
+theme:tinte: apply theme {"name":"tinte"}
+leaf: apply leaf {"showLogo":true}
+titlebar: apply titlebar {"systemTitleBar":false}
+advanced: no call
+color:links:theme: apply colors {"colors":{"links":null}}
+color:links:red: apply colors {"colors":{"links":"red"}}
+color:links:blue: apply colors {"colors":{"links":"blue"}}
+color:headings:theme: apply colors {"colors":{"headings":null}}
+color:headings:red: apply colors {"colors":{"headings":"red"}}
+color:headings:blue: apply colors {"colors":{"headings":"blue"}}
+color:bold:theme: apply colors {"colors":{"bold":null}}
+color:bold:red: apply colors {"colors":{"bold":"red"}}
+color:bold:blue: apply colors {"colors":{"bold":"blue"}}
+color:italic:theme: apply colors {"colors":{"italic":null}}
+color:italic:red: apply colors {"colors":{"italic":"red"}}
+color:italic:blue: apply colors {"colors":{"italic":"blue"}}
+color:highlight:theme: apply colors {"colors":{"highlight":null}}
+color:highlight:red: apply colors {"colors":{"highlight":"red"}}
+color:highlight:blue: apply colors {"colors":{"highlight":"blue"}}
+color:code:theme: apply colors {"colors":{"code":null}}
+color:code:red: apply colors {"colors":{"code":"red"}}
+color:code:blue: apply colors {"colors":{"code":"blue"}}
+flash:0: apply flash {"flashSeconds":0}
+flash:1: apply flash {"flashSeconds":1}
+flash:2: apply flash {"flashSeconds":2}
+flash:3: apply flash {"flashSeconds":3}
+flash:5: apply flash {"flashSeconds":5}
+color:flash:theme: apply colors {"colors":{"flash":null}}
+color:flash:red: apply colors {"colors":{"flash":"red"}}
+color:flash:blue: apply colors {"colors":{"flash":"blue"}}
+
+## macOS, a Shell without language
+(against "Windows, light")
+-52   <div class="zb-settings-row" data-row="leaf">
+-53     <div class="zb-settings-row-text">
+-54       <div class="zb-settings-label" id="zb-settings-l-leaf">
+-55         "settings.sections.show_the_logo"
+-56       <div class="zb-settings-help">
+-57         "settings.sections.the_zettelblock_logo_at_the"
+-58     <div class="zb-settings-row-control">
+-59       <button type="button" role="switch" class="zb-settings-switch" aria-checked="true" aria-labelledby="zb-settings-l-leaf" data-fk="leaf">
+-60         <span class="zb-settings-switch-knob">

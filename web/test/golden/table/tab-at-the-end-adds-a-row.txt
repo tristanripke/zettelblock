@@ -1,0 +1,24 @@
+-- start
+doc "Text above\n\n| Name | Kind | Note |\n| --- | :-: | --: |\n| one | **bold** | `code` |\n| two | [link](https://example.com) | a \\| pipe |\n| three | <b>html</b> | aVeryLongWordThatHasNoBreakAnywhereInItAtAll |\n| short |\n\nText below\n"
+main 0-0
+grid 5 rows, 3 columns
+cell closed
+selected none
+focus none
+-- click 4,2
+main 213-213
+cell 4,2 "" at 0-0
+focus cell
+-- Tab
+doc "Text above\n\n| Name  |            Kind             |                                         Note |\n| ----- | :-------------------------: | -------------------------------------------: |\n| one   |          **bold**           |                                       `code` |\n| two   | [link](https://example.com) |                                    a \\| pipe |\n| three |         <b>html</b>         | aVeryLongWordThatHasNoBreakAnywhereInItAtAll |\n| short |                             |                                              |\n|       |                             |                                              |\n\nText below\n"
+main 536-536
+grid 6 rows, 3 columns
+cell 5,0 "" at 0-0
+-- type "new"
+doc "Text above\n\n| Name  |            Kind             |                                         Note |\n| ----- | :-------------------------: | -------------------------------------------: |\n| one   |          **bold**           |                                       `code` |\n| two   | [link](https://example.com) |                                    a \\| pipe |\n| three |         <b>html</b>         | aVeryLongWordThatHasNoBreakAnywhereInItAtAll |\n| short |                             |                                              |\n| new      |                             |                                              |\n\nText below\n"
+main 539-539
+cell 5,0 "new" at 3-3
+-- undo in the main view
+doc "Text above\n\n| Name  |            Kind             |                                         Note |\n| ----- | :-------------------------: | -------------------------------------------: |\n| one   |          **bold**           |                                       `code` |\n| two   | [link](https://example.com) |                                    a \\| pipe |\n| three |         <b>html</b>         | aVeryLongWordThatHasNoBreakAnywhereInItAtAll |\n| short |                             |                                              |\n|       |                             |                                              |\n\nText below\n"
+main 536-536
+cell 5,0 "" at 0-0

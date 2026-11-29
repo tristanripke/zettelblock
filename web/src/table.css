@@ -1,0 +1,415 @@
+/* Table editor (ARCHITECTURE.md 12). All colors come from the theme
+   variables in themes.css. The hover controls sit in a fixed gutter around
+   the table, so they do not move the layout when they show. */
+
+.cm-table-widget {
+  position: relative;
+  cursor: text;
+}
+.cm-table-widget:focus {
+  outline: none;
+}
+
+/* The browser's own selection never shows in an open cell: the cell editor draws its selection in the highlight
+   colour. The cell editor is a focused element inside the text of the main editor, and
+   CodeMirror gives such an element the browser's selection colour (meant for a text field in a widget). That rule
+   beat the cell editor's own hiding. This one is stronger. */
+.cm-editor .cm-content .cm-table-widget .cm-editor .cm-line::selection,
+.cm-editor .cm-content .cm-table-widget .cm-editor .cm-line ::selection {
+  background-color: transparent !important;
+}
+/* The cell editor draws its highlight hugging the text (md/selection.ts), like the main view. The full-width layer
+   of drawSelection() stays hidden, but drawSelection() still draws the caret. */
+.cm-table-widget .cm-editor > .cm-scroller > .cm-selectionLayer {
+  display: none;
+}
+
+/* The left table edge is on the column edge, like the text. The gutter is a
+   16 px strip left of the box for the row handles and the row markers, a
+   strip above for the column handles, and strips right and below for the add
+   bars. The width handles sit 48 px outside the column, so they never cover
+   the left strip. The hover controls live in the gutter, not in the box. */
+.cm-table-gutter {
+  position: relative;
+  margin-left: -16px;
+  padding: 14px 18px 20px 16px;
+}
+
+/* The box: the border and the 8 px corners belong to it, not to the table.
+   A table wider than the column scrolls sideways inside the box, and the box
+   clips it, so the box is always closed and rounded on all four corners
+   (12.1). A table that fits makes the box exactly as wide as the table. */
+.cm-table-scroll {
+  position: relative;
+  box-sizing: border-box;
+  width: fit-content;
+  min-width: 40%;
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-l);
+}
+
+.cm-table-widget table {
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 0.94em;
+  line-height: 1.5;
+  min-width: 100%;
+}
+.cm-table-widget th,
+.cm-table-widget td {
+  padding: 6px 14px;
+  border-right: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+  vertical-align: top;
+}
+.cm-table-widget tr > :last-child {
+  border-right: none;
+}
+.cm-table-widget tbody tr:last-child > * {
+  border-bottom: none;
+}
+.cm-table-widget th {
+  background: var(--table-head-bg);
+  font-weight: 600;
+}
+/* The box clips the cells to its rounded corners, so the cells need no radius. */
+
+/* Column widths and row heights (12.1). With widths, the table uses fixed
+   columns and its own width, and text wraps inside the columns. */
+.cm-table-scroll.has-widths {
+  min-width: 0;
+}
+.cm-table-widget table.has-widths {
+  table-layout: fixed;
+  min-width: 0;
+}
+.cm-table-widget table.has-widths .cm-table-cell,
+.cm-table-widget.is-csv table.has-widths .cm-table-cell {
+  min-width: 0;
+  max-width: none;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.cm-table-widget table.has-widths .cm-table-cell:not(:has(.cm-editor)) {
+  overflow: hidden;
+}
+/* A table without stored widths keeps the widths measured when it was drawn (heldWidths in table.ts). The layout is fixed, so text wraps inside the columns, and a drawn cell never
+   shows outside its column. */
+.cm-table-widget table.is-held {
+  table-layout: fixed;
+}
+.cm-table-widget.is-csv table.is-held .cm-table-cell {
+  min-width: 0;
+  max-width: none;
+  white-space: pre-wrap;
+}
+/* The class of the open cell, not :has(.cm-editor): with :has, each key in a big table restyled every cell. */
+.cm-table-widget table.is-held :not(.is-editing) > .cm-table-cell {
+  overflow: hidden;
+}
+/* A word longer than 30 characters (a URL, pasted code) breaks inside its column. It does not make the
+   measured column wider. Normal words stay whole. */
+.cm-table-cell .cm-long-word {
+  overflow-wrap: anywhere;
+}
+/* The resize zone: 9 px wide around a border, with a thin accent line in its middle. */
+.cm-table-resize {
+  position: absolute;
+  display: none;
+  z-index: 3;
+}
+.cm-table-resize.is-visible {
+  display: block;
+}
+.cm-table-resize::after {
+  content: '';
+  position: absolute;
+  background: var(--accent);
+  border-radius: 1px;
+}
+.cm-table-resize-col {
+  width: 9px;
+  cursor: col-resize;
+}
+.cm-table-resize-col::after {
+  top: 0;
+  bottom: 0;
+  left: 4px;
+  width: 2px;
+}
+.cm-table-resize-row {
+  height: 9px;
+  cursor: row-resize;
+}
+.cm-table-resize-row::after {
+  left: 0;
+  right: 0;
+  top: 4px;
+  height: 2px;
+}
+body.zb-table-resizing,
+body.zb-table-resizing * {
+  user-select: none !important;
+}
+body.zb-table-resizing.is-col,
+body.zb-table-resizing.is-col * {
+  cursor: col-resize !important;
+}
+body.zb-table-resizing.is-row,
+body.zb-table-resizing.is-row * {
+  cursor: row-resize !important;
+}
+
+.cm-table-cell {
+  min-height: 1.5em;
+  min-width: 1em;
+}
+/* A CSV field shows its text as is, with its line breaks (17.4). A short
+   value (a date, a number, a name) stays on one line, and a wide grid
+   scrolls sideways. Only a long text field wraps, up to 32em wide. */
+.cm-table-widget.is-csv .cm-table-cell {
+  white-space: pre;
+}
+.cm-table-widget.is-csv .cm-table-cell.is-long {
+  white-space: pre-wrap;
+  min-width: 14em;
+  max-width: 32em;
+}
+.cm-table-widget.is-csv table {
+  font-size: 0.9em;
+}
+
+/* The cell being edited and the selected cells. */
+.cm-table-widget .is-editing {
+  box-shadow: inset 0 0 0 2px var(--accent-soft);
+}
+.cm-table-widget .is-selected {
+  background-image: linear-gradient(var(--selection), var(--selection));
+}
+/* The outline of the selected rectangle: one inset line on each outer side. */
+.cm-table-widget .is-selected {
+  box-shadow:
+    inset var(--sel-l, 0) 0 0 var(--accent),
+    inset calc(-1 * var(--sel-r, 0px)) 0 0 var(--accent),
+    inset 0 var(--sel-t, 0) 0 var(--accent),
+    inset 0 calc(-1 * var(--sel-b, 0px)) 0 var(--accent);
+}
+.cm-table-widget .sel-left { --sel-l: 2px; }
+.cm-table-widget .sel-right { --sel-r: 2px; }
+.cm-table-widget .sel-top { --sel-t: 2px; }
+.cm-table-widget .sel-bottom { --sel-b: 2px; }
+.cm-table-widget.has-selection table,
+.cm-table-widget.is-dragging table {
+  user-select: none;
+}
+
+/* The cell editor: a nested CodeMirror view. Undo the main view styles. */
+.zb-view .cm-table-cell .cm-editor {
+  height: auto;
+  background: transparent;
+  color: inherit;
+  font-family: inherit;
+  font-size: inherit;
+}
+.zb-view .cm-table-cell .cm-editor.cm-focused {
+  outline: none;
+}
+.zb-view .cm-table-cell .cm-scroller {
+  overflow: visible;
+  font-family: inherit;
+  line-height: inherit;
+}
+.zb-view .cm-table-cell .cm-content {
+  flex: 1 1 auto;
+  width: auto;
+  /* As a flex item it was never narrower than its longest word: a long word ran out of a fixed column and
+     over the next cells.
+     Now the text wraps inside the cell. */
+  min-width: 0;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+}
+.zb-view .cm-table-cell .cm-line {
+  padding: 0;
+}
+
+/* Row and column handles. They show on hover only. */
+.cm-table-handle {
+  position: absolute;
+  display: none;
+  border-radius: 3px;
+  background: var(--border-strong);
+  cursor: pointer;
+  z-index: 2;
+}
+.cm-table-handle::before {
+  content: '';
+  position: absolute;
+  inset: -5px;
+}
+.cm-table-handle.is-visible {
+  display: block;
+}
+.cm-table-handle:hover {
+  background: var(--accent);
+}
+.cm-table-row-handle {
+  width: 5px;
+  height: 18px;
+}
+.cm-table-col-handle {
+  width: 18px;
+  height: 6px;
+}
+
+/* The "+" marker between rows and between columns, and its guide line. */
+.cm-table-insert {
+  position: absolute;
+  display: none;
+  box-sizing: border-box;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 1px solid var(--border-strong);
+  background: var(--bg);
+  color: var(--text-muted);
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 3;
+}
+.cm-table-insert.is-visible {
+  display: flex;
+}
+.cm-table-insert:hover {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--on-accent);
+}
+.cm-table-insert svg {
+  width: 8px;
+  height: 8px;
+}
+.cm-table-insert-line {
+  position: absolute;
+  display: none;
+  background: var(--accent);
+  opacity: 0.45;
+  pointer-events: none;
+  z-index: 2;
+}
+.cm-table-insert-line.is-visible {
+  display: block;
+}
+
+/* The "+" bars below the last row and right of the last column. */
+.cm-table-add {
+  position: absolute;
+  display: flex;
+  box-sizing: border-box;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-m);
+  background: var(--bg-hover);
+  color: var(--text-faint);
+  opacity: 0;
+  cursor: pointer;
+  transition: opacity var(--zb-duration-s), background-color var(--zb-duration-s), color var(--zb-duration-s);
+}
+.cm-table-add-row {
+  height: 12px;
+}
+.cm-table-add-col {
+  width: 12px;
+}
+.cm-table-gutter:hover .cm-table-add {
+  opacity: 1;
+}
+.cm-table-add:hover {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+/* Flash for cells that an agent or the disk changed (like .cm-flash). */
+.cm-table-widget td.cm-flash,
+.cm-table-widget th.cm-flash {
+  animation: zb-flash var(--zb-flash-duration, 2s) ease-out forwards;
+  border-radius: 0;
+}
+
+/* Moving rows and columns with their handles. */
+.cm-table-handle {
+  cursor: grab;
+}
+.cm-table-widget.is-moving-lines,
+.cm-table-widget.is-moving-lines * {
+  cursor: grabbing !important;
+  user-select: none;
+}
+.cm-table-widget .is-moving {
+  opacity: 0.35;
+}
+.cm-table-drop-line {
+  opacity: 1;
+  z-index: 4;
+}
+.cm-table-ghost {
+  position: fixed;
+  z-index: var(--zb-layer-float);
+  pointer-events: none;
+  overflow: hidden;
+  background: var(--bg);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-m);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.18), 0 2px 6px rgba(0, 0, 0, 0.1);
+  opacity: 0.94;
+}
+.cm-table-widget .cm-table-ghost table {
+  min-width: 0;
+  border: 0;
+  border-radius: 0;
+}
+.cm-table-widget .cm-table-ghost tr:last-child > * {
+  border-bottom: none;
+}
+
+/* Narrow columns: words break only at word boundaries (CodeMirror's content
+   breaks anywhere, so set both properties back). A table that is then wider
+   than the column scrolls sideways inside .cm-table-scroll. */
+.cm-table-widget th,
+.cm-table-widget td,
+.zb-view .cm-table-cell .cm-lineWrapping {
+  word-break: normal;
+  overflow-wrap: break-word;
+}
+/* A slim, rounded scrollbar like the editor's, with no arrow buttons. It sits
+   inside the box at its bottom edge, inset from the rounded corners, so it
+   reads as part of the box. */
+.cm-table-scroll::-webkit-scrollbar {
+  height: 10px;
+}
+.cm-table-scroll::-webkit-scrollbar-track,
+.cm-table-scroll::-webkit-scrollbar-corner {
+  background: transparent;
+}
+.cm-table-scroll::-webkit-scrollbar-track {
+  margin: 0 var(--radius-l);
+}
+.cm-table-scroll::-webkit-scrollbar-button {
+  display: none;
+}
+.cm-table-scroll::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border: 3px solid transparent;
+  border-radius: 6px;
+  background-clip: padding-box;
+}
+.cm-table-scroll::-webkit-scrollbar-thumb:hover {
+  background-color: var(--text-faint, var(--border-strong));
+  border-width: 2px;
+}

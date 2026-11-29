@@ -1,0 +1,47 @@
+-- start
+doc "Text above\n\n| Name | Kind | Note |\n| --- | :-: | --: |\n| one | **bold** | `code` |\n| two | [link](https://example.com) | a \\| pipe |\n| three | <b>html</b> | aVeryLongWordThatHasNoBreakAnywhereInItAtAll |\n| short |\n\nText below\n"
+main 0-0
+grid 5 rows, 3 columns
+cell closed
+selected none
+focus none
+-- menu on 1,0
+main 57-57
+cell 1,0 "one" at 0-0
+focus zb-menu-item
+menu editor.table.insert_row_above | editor.table.insert_row_below | editor.table.insert_column_left | editor.table.insert_column_right | editor.table.delete_rows#1 | editor.table.delete_columns#1 | editor.table.reset_sizes (disabled) | editor.table.align_left | editor.table.align_center | editor.table.align_right | editor.table.edit_as_markdown
+-- pick editor.table.align_right
+doc "Text above\n\n|  Name |            Kind             |                                         Note |\n| ----: | :-------------------------: | -------------------------------------------: |\n|   one |          **bold**           |                                       `code` |\n|   two | [link](https://example.com) |                                    a \\| pipe |\n| three |         <b>html</b>         | aVeryLongWordThatHasNoBreakAnywhereInItAtAll |\n| short |                             |                                              |\n\nText below\n"
+main 193-193
+cell 1,0 "one" at 3-3
+focus cell
+-- menu on 1,2
+main 265-265
+cell 1,2 "`code`" at 1-1
+focus zb-menu-item
+menu editor.table.insert_row_above | editor.table.insert_row_below | editor.table.insert_column_left | editor.table.insert_column_right | editor.table.delete_rows#1 | editor.table.delete_columns#1 | editor.table.reset_sizes (disabled) | editor.table.align_left | editor.table.align_center | editor.table.align_right (checked) | editor.table.edit_as_markdown
+-- pick editor.table.align_center
+doc "Text above\n\n|  Name |            Kind             |                     Note                     |\n| ----: | :-------------------------: | :------------------------------------------: |\n|   one |          **bold**           |                    `code`                    |\n|   two | [link](https://example.com) |                  a \\| pipe                   |\n| three |         <b>html</b>         | aVeryLongWordThatHasNoBreakAnywhereInItAtAll |\n| short |                             |                                              |\n\nText below\n"
+main 251-251
+cell 1,2 "`code`" at 6-6
+focus cell
+-- menu on 0,0
+main 15-15
+cell 0,0 "Name" at 0-0
+focus zb-menu-item
+menu editor.table.insert_row_above (disabled) | editor.table.insert_row_below | editor.table.insert_column_left | editor.table.insert_column_right | editor.table.delete_rows#1 (disabled) | editor.table.delete_columns#1 | editor.table.reset_sizes (disabled) | editor.table.align_left | editor.table.align_center | editor.table.align_right (checked) | editor.table.edit_as_markdown
+-- pick editor.table.align_left
+doc "Text above\n\n| Name  |            Kind             |                     Note                     |\n| :---- | :-------------------------: | :------------------------------------------: |\n| one   |          **bold**           |                    `code`                    |\n| two   | [link](https://example.com) |                  a \\| pipe                   |\n| three |         <b>html</b>         | aVeryLongWordThatHasNoBreakAnywhereInItAtAll |\n| short |                             |                                              |\n\nText below\n"
+main 18-18
+cell 0,0 "Name" at 4-4
+focus cell
+-- menu on 2,2
+main 330-330
+cell 2,2 "a | pipe" at 0-0
+focus zb-menu-item
+menu editor.table.insert_row_above | editor.table.insert_row_below | editor.table.insert_column_left | editor.table.insert_column_right | editor.table.delete_rows#1 | editor.table.delete_columns#1 | editor.table.reset_sizes (disabled) | editor.table.align_left | editor.table.align_center (checked) | editor.table.align_right | editor.table.edit_as_markdown
+-- pick editor.table.edit_as_markdown
+main 339-339
+grid none
+cell closed
+focus main

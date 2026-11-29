@@ -1,0 +1,2 @@
+# The CRLF sample keeps its line ends in the repository and in every checkout.
+ok-crlf.md -text

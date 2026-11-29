@@ -1,0 +1,15 @@
+[package]
+name = "zblock"
+description = "zblock, the command line and MCP server of Zettelblock"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+
+[[bin]]
+name = "zblock"
+path = "src/main.rs"
+
+[dependencies]
+serde_json = { version = "1", features = ["preserve_order"] }
+zettelblock-core = { path = "../zettelblock-core" }

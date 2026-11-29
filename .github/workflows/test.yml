@@ -1,0 +1,72 @@
+# The tests on every push: the editor (Vitest) and its test page, and the Rust
+# workspace, the same suites as the checks job of the release build (ARCHITECTURE.md
+# 18.9), on Windows, and the core tests on Linux. It reads the code only and uses no
+# secrets. It can also be started by hand.
+# Every action is pinned to a full commit SHA, with its tag as a comment.
+name: Tests
+
+on:
+  push:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: tests-${{ github.ref }}
+  cancel-in-progress: false
+
+defaults:
+  run:
+    shell: bash
+
+env:
+  CARGO_TERM_COLOR: never
+
+jobs:
+  tests:
+    runs-on: windows-2022
+    timeout-minutes: 60
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - name: Rust and Node
+        uses: ./.github/actions/setup
+      # The app crate embeds web/dist, so the web layer is built before cargo test.
+      - name: Web layer, build and tests
+        working-directory: web
+        run: |
+          npm ci --no-audit --no-fund
+          npm run build
+          npx vitest run
+      # The checks of the test page in a real browser (the Chrome of the runner). With
+      # --frame-limits the measured frame times are limits, not only information. CI=true
+      # makes the runner strict: a failing group fails the job.
+      - name: Test page in the browser
+        working-directory: web
+        timeout-minutes: 25
+        run: npm run harness -- --frame-limits
+      - name: Rust tests
+        working-directory: shell-tauri
+        timeout-minutes: 30
+        run: cargo test --locked --workspace
+      - name: Release-note checker over the format samples
+        run: node --test shell-tauri/scripts/check-release-notes.test.mjs
+
+  # The Unix halves of the core: the socket transport of the control channel, the
+  # network guard, the file paths. The core needs no web layer and no WebKit.
+  core-linux:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 30
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - name: Rust (no Node)
+        uses: ./.github/actions/setup
+        with:
+          node: "false"
+      - name: Core tests
+        working-directory: shell-tauri
+        run: cargo test --locked -p zettelblock-core

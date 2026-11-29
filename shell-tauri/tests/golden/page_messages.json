@@ -1,0 +1,488 @@
+{
+  "messages": {
+    "host": {
+      "type": "host",
+      "platform": "windows",
+      "version": "0.0.0",
+      "fileUrlBase": "https://zettelblockfile.localhost/",
+      "instance": "wiregolden",
+      "locale": "en-US",
+      "updatedFrom": null,
+      "privacyNoticeSeen": "<privacyNoticeSeen>",
+      "writeAcks": true
+    },
+    "theme": {
+      "type": "theme",
+      "mode": "dark",
+      "name": "blatt"
+    },
+    "settings": {
+      "type": "settings",
+      "spellcheck": true,
+      "colors": {
+        "links": null,
+        "headings": null,
+        "bold": null,
+        "italic": null,
+        "highlight": null,
+        "code": null,
+        "flash": null
+      },
+      "flashSeconds": 2,
+      "formatToolbar": true,
+      "zoom": 1.0
+    },
+    "keymap": {
+      "type": "keymap",
+      "forward": [
+        "ctrl+n",
+        "ctrl+o",
+        "ctrl+s",
+        "ctrl+shift+s",
+        "ctrl+w",
+        "ctrl+shift+t",
+        "ctrl+tab",
+        "ctrl+shift+tab",
+        "ctrl+comma",
+        "ctrl+plus",
+        "ctrl+minus",
+        "ctrl+0",
+        "ctrl+1",
+        "ctrl+2",
+        "ctrl+3",
+        "ctrl+4",
+        "ctrl+5",
+        "ctrl+6",
+        "ctrl+7",
+        "ctrl+8",
+        "ctrl+9"
+      ],
+      "editor": {
+        "find": "ctrl+f",
+        "findReplace": "ctrl+h",
+        "widthNarrower": "ctrl+alt+arrowleft",
+        "widthWider": "ctrl+alt+arrowright",
+        "widthFull": "ctrl+alt+f",
+        "undoAgentChange": "ctrl+alt+z",
+        "redoAgentChange": "ctrl+alt+shift+z",
+        "agentHistory": null,
+        "bold": "ctrl+b",
+        "italic": "ctrl+i",
+        "strikethrough": "ctrl+shift+x",
+        "highlight": "ctrl+shift+h",
+        "inlineCode": "ctrl+e",
+        "link": "ctrl+k",
+        "heading1": "ctrl+shift+1",
+        "heading2": "ctrl+shift+2",
+        "heading3": "ctrl+shift+3",
+        "heading4": "ctrl+shift+4",
+        "heading5": "ctrl+shift+5",
+        "heading6": "ctrl+shift+6",
+        "normalText": "ctrl+shift+0",
+        "bulletList": "ctrl+shift+8",
+        "numberedList": "ctrl+shift+7",
+        "taskList": "ctrl+shift+9",
+        "quote": "ctrl+shift+period",
+        "pastePlainText": "ctrl+shift+v",
+        "toggleLineNumbers": null,
+        "toggleWordCount": null
+      }
+    },
+    "layout": {
+      "type": "layout",
+      "contentWidth": 750.0
+    },
+    "settingsChanged": {
+      "mode": "system",
+      "name": "blatt",
+      "colors": {
+        "links": null,
+        "headings": null,
+        "bold": null,
+        "italic": null,
+        "highlight": null,
+        "code": null,
+        "flash": null
+      },
+      "zoom": 1.0,
+      "spellcheck": {
+        "enabled": true,
+        "languages": [],
+        "words": []
+      },
+      "showLogo": true,
+      "flashSeconds": 2,
+      "formatToolbar": true,
+      "lineNumbers": false,
+      "wordCount": false,
+      "renderHtml": true,
+      "whatsNew": true,
+      "language": "system",
+      "contentWidth": 750.0,
+      "keymap": {
+        "newTab": "ctrl+n",
+        "openFiles": "ctrl+o",
+        "save": "ctrl+s",
+        "saveAs": "ctrl+shift+s",
+        "closeTab": "ctrl+w",
+        "reopenClosedTab": "ctrl+shift+t",
+        "nextTab": "ctrl+tab",
+        "previousTab": "ctrl+shift+tab",
+        "settings": "ctrl+comma",
+        "zoomIn": "ctrl+plus",
+        "zoomOut": "ctrl+minus",
+        "zoomReset": "ctrl+0",
+        "find": "ctrl+f",
+        "findReplace": "ctrl+h",
+        "widthNarrower": "ctrl+alt+arrowleft",
+        "widthWider": "ctrl+alt+arrowright",
+        "widthFull": "ctrl+alt+f",
+        "undoAgentChange": "ctrl+alt+z",
+        "redoAgentChange": "ctrl+alt+shift+z",
+        "agentHistory": null,
+        "bold": "ctrl+b",
+        "italic": "ctrl+i",
+        "strikethrough": "ctrl+shift+x",
+        "highlight": "ctrl+shift+h",
+        "inlineCode": "ctrl+e",
+        "link": "ctrl+k",
+        "heading1": "ctrl+shift+1",
+        "heading2": "ctrl+shift+2",
+        "heading3": "ctrl+shift+3",
+        "heading4": "ctrl+shift+4",
+        "heading5": "ctrl+shift+5",
+        "heading6": "ctrl+shift+6",
+        "normalText": "ctrl+shift+0",
+        "bulletList": "ctrl+shift+8",
+        "numberedList": "ctrl+shift+7",
+        "taskList": "ctrl+shift+9",
+        "quote": "ctrl+shift+period",
+        "pastePlainText": "ctrl+shift+v",
+        "toggleLineNumbers": null,
+        "toggleWordCount": null
+      },
+      "newSheet": {
+        "location": "ask",
+        "folder": "<home>/Documents/Zettelblock"
+      },
+      "systemTitleBar": false,
+      "updateMode": null,
+      "version": "0.0.0",
+      "update": {
+        "state": "idle",
+        "available": null
+      },
+      "agentPermissions": {
+        "tabs": true,
+        "read": true,
+        "outline": true,
+        "selection": true,
+        "settings": true,
+        "replace": true,
+        "insert": true,
+        "setText": true,
+        "open": true,
+        "focus": true,
+        "scroll": true,
+        "select": true,
+        "arrange": true,
+        "save": true,
+        "close": true,
+        "rename": true,
+        "new": true,
+        "set": true,
+        "keymap": false,
+        "theme": true,
+        "width": true,
+        "zoom": true,
+        "mode": true,
+        "window": true
+      },
+      "type": "settingsChanged"
+    },
+    "tabState": {
+      "type": "tabState",
+      "tabs": [],
+      "activeTabId": null,
+      "layout": {
+        "type": "pane",
+        "id": "p1",
+        "tabIds": [],
+        "showing": null
+      }
+    },
+    "windowState": {
+      "type": "windowState",
+      "maximized": false,
+      "fullscreen": false,
+      "focused": false,
+      "tiled": false,
+      "titleBar": "custom",
+      "insetLeft": 0,
+      "buttonLayout": {
+        "side": "right",
+        "buttons": [
+          "minimize",
+          "maximize",
+          "close"
+        ],
+        "style": "windows"
+      },
+      "doubleClick": "maximize",
+      "accentColor": null,
+      "edgeResize": false
+    },
+    "updateState": {
+      "type": "updateState",
+      "mode": null,
+      "state": "idle",
+      "current": "0.0.0",
+      "version": null,
+      "notes": null,
+      "notesDe": null,
+      "progress": null,
+      "error": null,
+      "errorCode": null,
+      "lastCheck": null,
+      "canInstall": false,
+      "downloadUrl": "https://zettelblock.app/#download"
+    },
+    "open": {
+      "type": "open",
+      "docId": "<tab4>",
+      "text": "Agent line.\nAgent line.\nAgent line.\nAgent line.\n# Held\n\nText.\nFrom another program.\nAgain from another program.\nThird from another program.\nFourth from another program.\n",
+      "path": "<work>/held.md",
+      "dir": "<work>",
+      "mode": "markdown",
+      "fileType": "md",
+      "tooLarge": false,
+      "version": 0,
+      "recovery": {
+        "text": "# Held\n\nKept edits.\n",
+        "cause": "changedOnDisk"
+      }
+    },
+    "show": {
+      "type": "show",
+      "docId": "<tab4>"
+    },
+    "close": {
+      "type": "close",
+      "docId": "<tab2>"
+    },
+    "mode": {
+      "type": "mode",
+      "docId": "<tab1>",
+      "mode": "plain",
+      "fileType": "md",
+      "tooLarge": false
+    },
+    "external": {
+      "type": "external",
+      "docId": "<tab10>",
+      "text": "Agent line.\nAgent line.\nAgent line.\n# Held\n\nText.\nFrom another program.\nAgain from another program.\nThird from another program.\nFourth from another program.\n",
+      "version": 0,
+      "ackSeq": 6,
+      "reason": "close"
+    },
+    "written": {
+      "type": "written",
+      "docId": "<tab1>",
+      "seq": 1
+    },
+    "writeFailed": {
+      "type": "writeFailed",
+      "docId": "<tab9>",
+      "seq": 1,
+      "error": "<system error>"
+    },
+    "saved": {
+      "type": "saved",
+      "docId": "<tab3>",
+      "path": "<work>/d.csv",
+      "dir": "<work>"
+    },
+    "request": {
+      "type": "request",
+      "reqId": "r1",
+      "op": "read",
+      "docId": "<tab1>",
+      "args": {}
+    },
+    "command": {
+      "type": "command",
+      "action": "settings"
+    },
+    "shellReply": {
+      "type": "shellReply",
+      "callId": 900007,
+      "result": {
+        "mode": "dark",
+        "name": "moos",
+        "colors": {
+          "links": null,
+          "headings": null,
+          "bold": null,
+          "italic": null,
+          "highlight": null,
+          "code": null,
+          "flash": null
+        },
+        "zoom": 1.1,
+        "spellcheck": {
+          "enabled": true,
+          "languages": [
+            "en-GB",
+            "en-US",
+            "de-DE"
+          ],
+          "words": []
+        },
+        "showLogo": true,
+        "flashSeconds": 2,
+        "formatToolbar": true,
+        "lineNumbers": false,
+        "wordCount": false,
+        "renderHtml": true,
+        "whatsNew": true,
+        "language": "system",
+        "contentWidth": 400.0,
+        "keymap": {
+          "newTab": "ctrl+n",
+          "openFiles": "ctrl+o",
+          "save": "ctrl+s",
+          "saveAs": "ctrl+shift+s",
+          "closeTab": "ctrl+w",
+          "reopenClosedTab": "ctrl+shift+t",
+          "nextTab": "ctrl+tab",
+          "previousTab": "ctrl+shift+tab",
+          "settings": "ctrl+comma",
+          "zoomIn": "ctrl+plus",
+          "zoomOut": "ctrl+minus",
+          "zoomReset": "ctrl+0",
+          "find": "ctrl+f",
+          "findReplace": "ctrl+h",
+          "widthNarrower": "ctrl+alt+arrowleft",
+          "widthWider": "ctrl+alt+arrowright",
+          "widthFull": "ctrl+alt+f",
+          "undoAgentChange": "ctrl+alt+z",
+          "redoAgentChange": "ctrl+alt+shift+z",
+          "agentHistory": null,
+          "bold": "ctrl+b",
+          "italic": "ctrl+i",
+          "strikethrough": "ctrl+shift+x",
+          "highlight": "ctrl+shift+h",
+          "inlineCode": "ctrl+e",
+          "link": "ctrl+k",
+          "heading1": "ctrl+shift+1",
+          "heading2": "ctrl+shift+2",
+          "heading3": "ctrl+shift+3",
+          "heading4": "ctrl+shift+4",
+          "heading5": "ctrl+shift+5",
+          "heading6": "ctrl+shift+6",
+          "normalText": "ctrl+shift+0",
+          "bulletList": "ctrl+shift+8",
+          "numberedList": "ctrl+shift+7",
+          "taskList": "ctrl+shift+9",
+          "quote": "ctrl+shift+period",
+          "pastePlainText": "ctrl+shift+v",
+          "toggleLineNumbers": null,
+          "toggleWordCount": null
+        },
+        "newSheet": {
+          "location": "ask",
+          "folder": "<home>/Documents/Zettelblock"
+        },
+        "systemTitleBar": false,
+        "updateMode": null,
+        "version": "0.0.0",
+        "update": {
+          "state": "idle",
+          "available": null
+        },
+        "agentPermissions": {
+          "tabs": true,
+          "read": true,
+          "outline": true,
+          "selection": true,
+          "settings": true,
+          "replace": true,
+          "insert": true,
+          "setText": true,
+          "open": true,
+          "focus": true,
+          "scroll": true,
+          "select": true,
+          "arrange": true,
+          "save": true,
+          "close": true,
+          "rename": true,
+          "new": true,
+          "set": true,
+          "keymap": false,
+          "theme": true,
+          "width": true,
+          "zoom": true,
+          "mode": true,
+          "window": true
+        }
+      }
+    },
+    "dialog": {
+      "kind": "unsavedClose",
+      "name": "Untitled 2",
+      "type": "dialog",
+      "dialogId": "d1"
+    },
+    "fileDrag": {
+      "type": "fileDrag",
+      "phase": "over",
+      "x": 10,
+      "y": 10
+    },
+    "spellResult": {
+      "type": "spellResult",
+      "reqId": "wg-spell",
+      "results": [
+        {
+          "id": "c1",
+          "errors": [
+            {
+              "start": 0,
+              "length": 4
+            },
+            {
+              "start": 5,
+              "length": 4
+            }
+          ]
+        }
+      ]
+    },
+    "spellSuggestResult": {
+      "type": "spellSuggestResult",
+      "reqId": "wg-suggest",
+      "suggestions": [
+        "hello",
+        "Halo",
+        "halo",
+        "hell",
+        "helot",
+        "Helot",
+        "hele",
+        "Hello"
+      ]
+    },
+    "spellChanged": {
+      "type": "spellChanged"
+    },
+    "recoveryDone": {
+      "type": "recoveryDone",
+      "docId": "<tab4>"
+    }
+  },
+  "notCaptured": {
+    "captionHover": "needs a real pointer over the maximize button"
+  },
+  "missing": []
+}

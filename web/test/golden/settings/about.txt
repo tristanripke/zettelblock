@@ -1,0 +1,142 @@
+## default
+<div class="zb-settings-group is-only" role="group" aria-label="Zettelblock">
+  <h4 class="zb-settings-group-title">
+    "Zettelblock"
+  <div class="zb-settings-row" data-row="version">
+    <div class="zb-settings-row-text">
+      <div class="zb-settings-label" id="zb-settings-l-version">
+        "settings.sections.version"
+    <div class="zb-settings-row-control">
+      <span class="zb-settings-value">
+        "Zettelblock 1.2.3"
+  <div class="zb-settings-row" data-row="license">
+    <div class="zb-settings-row-text">
+      <div class="zb-settings-label" id="zb-settings-l-license">
+        "settings.sections.license"
+      <div class="zb-settings-help">
+        "settings.sections.free_for_personal_and_other"
+    <div class="zb-settings-row-control">
+      <span class="zb-settings-stack-inline">
+        <span>
+          "MIT"
+        <button type="button" class="zb-settings-link" data-fk="license-view">
+          "settings.sections.view_the_license"
+  <div class="zb-settings-help zb-settings-group-help" data-row="legal-notice">
+    "settings.sections.legal_notice"
+  <div class="zb-settings-row" data-row="whatsnew-open">
+    <div class="zb-settings-row-text">
+      <div class="zb-settings-label" id="zb-settings-l-whatsnew-open">
+        "settings.sections.whats_new"
+      <div class="zb-settings-help">
+        "settings.sections.the_highlights_of_this_version"
+    <div class="zb-settings-row-control">
+      <button type="button" class="zb-settings-button" data-fk="whatsnew-open">
+        "settings.sections.show"
+  <div class="zb-settings-row" data-row="website">
+    <div class="zb-settings-row-text">
+      <div class="zb-settings-label" id="zb-settings-l-website">
+        "settings.sections.website"
+    <div class="zb-settings-row-control">
+      <button type="button" class="zb-settings-link" data-fk="link:zettelblock.app">
+        "zettelblock.app"
+  <div class="zb-settings-row" data-row="thank-you-note">
+    <div class="zb-settings-row-text">
+      <div class="zb-settings-label" id="zb-settings-l-thank-you-note">
+        "settings.sections.thank_you_note"
+      <div class="zb-settings-help">
+        "settings.sections.zettelblock_is_free_and_open_source"
+    <div class="zb-settings-row-control">
+      <button type="button" class="zb-settings-link" data-fk="link:settings.sections.support_zettelblock">
+        "settings.sections.support_zettelblock"
+  <div class="zb-settings-row" data-row="privacy">
+    <div class="zb-settings-row-text">
+      <div class="zb-settings-label" id="zb-settings-l-privacy">
+        "settings.sections.privacy"
+      <div class="zb-settings-help">
+        "settings.sections.zettelblock_has_no_telemetry"
+    <div class="zb-settings-row-control">
+      <button type="button" class="zb-settings-link" data-fk="link:settings.sections.privacy_policy">
+        "settings.sections.privacy_policy"
+  <div class="zb-settings-row" data-row="notices">
+    <div class="zb-settings-row-text">
+      <div class="zb-settings-label" id="zb-settings-l-notices">
+        "settings.sections.third_party_licenses"
+      <div class="zb-settings-help">
+        "settings.sections.the_licenses_of_the_parts"
+    <div class="zb-settings-row-control">
+      <button type="button" class="zb-settings-button" data-fk="notices">
+        "settings.sections.show"
+
+### the controls of "default"
+license-view: rerender
+whatsnew-open: close | openWhatsNew
+link:zettelblock.app: call openExternal {"target":"https://zettelblock.app"} | setError website null
+link:settings.sections.support_zettelblock: call openExternal {"target":"https://zettelblock.app/support/"} | setError thank-you-note null
+link:settings.sections.privacy_policy: call openExternal {"target":"https://zettelblock.app/privacy/"} | setError privacy null
+notices: call readNotices {} | rerender
+
+## German
+(against "default")
+## a dev instance, no version
+(against "default")
++10         "Zettelblock  (dev)"
+-10         "Zettelblock 1.2.3"
+## the license
+> rerender
+<div class="zb-settings-notices">
+  <button type="button" class="zb-settings-button" data-fk="notices-back">
+    "settings.sections.back"
+  <div class="zb-settings-notices-text" tabindex="0" role="document" aria-label="settings.sections.license" data-scroll="notices">
+    <div class="md">
+      <h4 class="md-h md-h1">
+        "MIT License"
+      <p>
+        "Permission is hereby granted, free of charge."
+
+### the controls of "the license"
+notices-back: rerender
+
+## the license, Back
+> rerender
+> rerender
+(against "default")
+## the third-party licenses
+> call readNotices {}
+> rerender
+<div class="zb-settings-notices">
+  <button type="button" class="zb-settings-button" data-fk="notices-back">
+    "settings.sections.back"
+  <div class="zb-settings-notices-text" tabindex="0" role="document" aria-label="settings.sections.third_party_licenses" data-scroll="notices">
+    <div class="md">
+      <h4 class="md-h md-h1">
+        "Third-party licenses"
+      <h5 class="md-h md-h2">
+        "A library"
+      <p>
+        "MIT License, see "
+        <a class="md-link" role="link" tabindex="0" title="https://example.com/">
+          "the page"
+        "."
+
+### the controls of "the third-party licenses"
+notices-back: rerender
+
+## the third-party licenses fail
+> call readNotices {}
+> setError notices "No notices file."
+(against "default")
++68     <div class="zb-settings-error" role="alert">
++69       "No notices file."
+## a link fails
+> call openExternal {"target":"https://zettelblock.app"}
+> setError website "No browser."
+(against "default")
++41     <div class="zb-settings-error" role="alert">
++42       "No browser."
+## long third-party licenses
+> call readNotices {}
+> rerender
+<div class="zb-settings-notices">
+  <button type="button" class="zb-settings-button" data-fk="notices-back">
+    "settings.sections.back"
+  <div class="zb-settings-notices-text" tabindex="0" role="document" aria-label="settings.sections.third_party_licenses" data-scroll="notices"> [1400 blocks, 1400 laid out lazily, 69890 characters, starts "Part 0The text of a license. T"]

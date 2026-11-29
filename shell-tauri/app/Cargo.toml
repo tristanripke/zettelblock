@@ -1,0 +1,74 @@
+[package]
+name = "zettelblock-app"
+description = "Zettelblock, a markdown viewer and editor with live preview"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+
+[lib]
+name = "zettelblock_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+# Cargo builds `zettelblock`, and the bundles rename it with `mainBinaryName`
+# (Zettelblock.exe, Zettelblock.app, /usr/bin/zettelblock).
+[[bin]]
+name = "zettelblock"
+path = "src/main.rs"
+
+[build-dependencies]
+tauri-build = { version = "~2.7", features = [] }
+
+[dependencies]
+tauri = { version = "~2.12", features = [] }
+tauri-runtime = "~2.12"
+tauri-plugin-clipboard-manager = "2"
+# The clipboard plugin reads only plain text. clipboardRead reads the HTML
+# flavor with the same arboard crate that the plugin uses (18.4).
+arboard = { version = "3.6", default-features = false }
+tauri-plugin-dialog = "2"
+# The message box of a start without a web view (start_failure.rs), as the dialog plugin builds it.
+rfd = { version = "0.17", default-features = false, features = ["common-controls-v6"] }
+tauri-plugin-opener = "2"
+log = "0.4"
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["preserve_order"] }
+url = "2"
+zettelblock-core = { path = "../crates/zettelblock-core" }
+tauri-plugin-updater = "~2.14"
+time = { version = "0.3", features = ["formatting"] }
+
+[target.'cfg(windows)'.dependencies]
+windows = { version = "0.62", features = [
+    "Wdk_System_Threading",
+    "Win32_Foundation",
+    "Win32_Globalization",
+    "Win32_Security",
+    "Win32_System_Com",
+    "Win32_System_Console",
+    "Win32_System_Diagnostics_ToolHelp",
+    "Win32_System_LibraryLoader",
+    "Win32_System_Registry",
+    "Win32_System_StationsAndDesktops",
+    "Win32_System_Threading",
+    "Win32_Storage_FileSystem",
+    "Win32_UI_Accessibility",
+    "Win32_UI_Input_KeyboardAndMouse",
+    "Win32_UI_Shell",
+    "Win32_UI_WindowsAndMessaging",
+] }
+# The key events of the WebView2 controller (Alt+Space, window_menu.rs). Tauri already brings it into the tree.
+webview2-com = "0.39"
+# The error type of a web view that cannot be created (start_failure.rs). Tauri brings it into the tree.
+wry = { version = "0.57", default-features = false }
+
+# GTK, GIO, and GDK of the Linux title bar (already in the tree through tauri).
+[target.'cfg(target_os = "linux")'.dependencies]
+gtk = "0.18"
+
+# NSSpellChecker (already in the tree through tauri).
+[target.'cfg(target_os = "macos")'.dependencies]
+block2 = "0.6"
+objc2 = "0.6"
+objc2-app-kit = { version = "0.3", default-features = false, features = ["std", "NSSpellChecker"] }
+objc2-foundation = { version = "0.3", default-features = false, features = ["std", "NSArray", "NSLocale", "NSNotification", "NSOperation", "NSObjCRuntime", "NSRange", "NSString", "NSUserDefaults", "block2"] }

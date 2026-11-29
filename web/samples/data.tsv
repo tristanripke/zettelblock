@@ -1,0 +1,5 @@
+id	metric	value	unit
+1	latency p50	12.4	ms
+2	latency p99	88.0	ms
+3	error rate	0.02	%
+4	throughput	1840	req/s

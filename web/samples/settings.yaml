@@ -1,0 +1,13 @@
+# Deployment settings
+name: zettelblock-demo
+replicas: 3
+env:
+  LOG_LEVEL: info
+  FEATURE_TABLES: true
+ports:
+  - 8080
+  - 8443
+owner: ~
+description: >
+  A folded block of text
+  that YAML joins into one line.

@@ -1,0 +1,1113 @@
+/* Zettelblock editor look. All colors are CSS variables. The text column sits
+   directly on the editor background: no sheet, card, shadow, or border. */
+
+@import './tokens.css';
+
+:root {
+  /* The content zoom (zoom.ts, 11.3) scales the text, and the em sizes of the content follow. */
+  --font-size: calc(16px * var(--zb-zoom, 1));
+  --line-height: 1.6;
+  --radius-s: 4px;
+  --radius-m: 6px;
+  --radius-l: 8px;
+  --zb-column: min(750px, calc(100% - 2 * min(56px, 10%)));
+}
+
+/* The colors and the text font are in themes.css. */
+
+html,
+body {
+  margin: 0;
+  height: 100%;
+  background: var(--bg);
+  color: var(--text);
+  overflow: hidden;
+}
+
+/* Views: all views stay laid out, so each keeps its scroll position.
+   Only the active one is visible. */
+.zb-app {
+  position: relative;
+  height: 100%;
+  overflow: hidden;
+  background: var(--bg);
+}
+.zb-view {
+  position: absolute;
+  inset: 0;
+  visibility: hidden;
+}
+.zb-view.is-active {
+  visibility: visible;
+  z-index: 1;
+}
+
+.zb-view .cm-editor {
+  height: 100%;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-text);
+  font-size: var(--font-size);
+}
+.zb-view .cm-editor.cm-focused {
+  outline: none;
+}
+.zb-view .cm-scroller {
+  font-family: var(--font-text);
+  line-height: var(--line-height);
+}
+/* A slim, rounded scrollbar with no arrow buttons. Do not set scrollbar-color:
+   in Chromium it turns off these rules and brings back the classic arrows. */
+.zb-view .cm-scroller::-webkit-scrollbar {
+  width: 12px;
+  height: 12px;
+}
+.zb-view .cm-scroller::-webkit-scrollbar-track,
+.zb-view .cm-scroller::-webkit-scrollbar-corner {
+  background: transparent;
+}
+.zb-view .cm-scroller::-webkit-scrollbar-button {
+  display: none;
+}
+.zb-view .cm-scroller::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border: 3px solid transparent;
+  border-radius: 6px;
+  background-clip: padding-box;
+  min-height: 40px;
+}
+.zb-view .cm-scroller::-webkit-scrollbar-thumb:hover {
+  background-color: var(--text-faint, var(--border-strong));
+  border-width: 2px;
+}
+.zb-view .cm-content {
+  box-sizing: border-box;
+  flex: 0 1 auto;
+  width: var(--zb-column);
+  margin: 0 auto;
+  padding: 36px 0 40vh;
+  caret-color: var(--caret);
+}
+.zb-view .cm-line {
+  padding: 0 2px;
+}
+.zb-view .cm-cursor,
+.zb-view .cm-dropCursor {
+  border-left: 2px solid var(--caret);
+}
+.zb-view .cm-selectionLayer .cm-selectionBackground,
+.zb-view.is-active .cm-focused > .cm-scroller > .cm-selectionLayer .cm-selectionBackground,
+.zb-view .zb-selectionLayer .cm-selectionBackground {
+  background: var(--selection);
+}
+/* The main view draws its selection in its own layer, hugging the text (md/selection.ts). The layer of
+   drawSelection() stays for the cell editors of tables, which are not direct children. */
+.zb-view > .cm-editor > .cm-scroller > .cm-selectionLayer {
+  display: none;
+}
+.zb-view .zb-selectionLayer {
+  pointer-events: none;
+}
+.zb-view .zb-selectionLayer .cm-selectionBackground {
+  border-radius: 2px;
+}
+.zb-view .cm-selectionMatch {
+  background: var(--accent-soft);
+  border-radius: 2px;
+}
+.zb-view .cm-searchMatch {
+  background: var(--highlight-bg);
+  border-radius: 2px;
+}
+.zb-view .cm-searchMatch-selected {
+  background: var(--search-current);
+}
+
+/* Headings, sized in clear steps */
+.cm-line.cm-h {
+  color: var(--heading);
+  line-height: 1.3;
+  font-weight: 700;
+}
+.cm-line.cm-h1 { font-size: 1.8em; padding-top: 0.55em; padding-bottom: 0.15em; letter-spacing: -0.01em; }
+.cm-line.cm-h2 { font-size: 1.6em; padding-top: 0.5em; padding-bottom: 0.1em; letter-spacing: -0.005em; }
+.cm-line.cm-h3 { font-size: 1.42em; padding-top: 0.45em; padding-bottom: 0.05em; }
+.cm-line.cm-h4 { font-size: 1.26em; padding-top: 0.4em; }
+.cm-line.cm-h5 { font-size: 1.12em; padding-top: 0.35em; }
+.cm-line.cm-h6 { font-size: 1em; padding-top: 0.3em; color: var(--heading-minor); }
+.cm-line.cm-setext-mark-hidden {
+  line-height: 0.5;
+  font-size: 0.5em;
+}
+
+/* Inline formatting */
+.cm-highlight {
+  background: var(--highlight-bg);
+  color: inherit;
+  border-radius: 3px;
+  padding: 0.05em 0;
+}
+.cm-inline-code {
+  font-family: var(--font-mono);
+  font-size: 0.86em;
+  background: var(--code-bg);
+  border-radius: var(--radius-s);
+  padding: 0.12em 0.3em;
+  color: var(--inline-code, var(--text));
+}
+/* Bold and italic in rendered widgets (table cells, properties). The
+   variables exist only when the user picks a color. */
+.zb-view strong {
+  color: var(--bold);
+}
+.zb-view em {
+  color: var(--italic);
+}
+.cm-rendered-link {
+  color: var(--link);
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--link) 40%, transparent);
+  text-underline-offset: 2px;
+  cursor: pointer;
+}
+.cm-rendered-link:hover {
+  text-decoration-color: var(--link);
+}
+.cm-external-link::after {
+  content: '';
+  display: inline-block;
+  width: 0.62em;
+  height: 0.62em;
+  margin-left: 0.18em;
+  vertical-align: 0.05em;
+  background: currentColor;
+  opacity: 0.6;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+.cm-link-label,
+.cm-wikilink-source {
+  color: var(--link);
+}
+.cm-link-url {
+  color: var(--text-faint);
+}
+.cm-wikilink {
+  text-decoration-style: solid;
+}
+.cm-wiki-embed {
+  font-style: italic;
+}
+.cm-math-source {
+  font-family: var(--font-mono);
+  font-size: 0.9em;
+  color: var(--math);
+}
+.cm-math-inline {
+  color: var(--math);
+  cursor: text;
+}
+.cm-math-display-inline {
+  display: inline-block;
+}
+.cm-math-error {
+  color: var(--code-invalid);
+  font-family: var(--font-mono);
+  font-size: 0.85em;
+}
+.cm-html {
+  color: var(--text-faint);
+  font-family: var(--font-mono);
+  font-size: 0.88em;
+}
+
+/* Horizontal rule */
+.cm-line.cm-hr-line {
+  background: linear-gradient(var(--border-strong), var(--border-strong)) center / 100% 1px no-repeat;
+}
+
+/* Lists */
+.cm-bullet {
+  display: inline-block;
+  width: 0.62em;
+  text-align: center;
+  vertical-align: baseline;
+}
+.cm-bullet-dot {
+  display: inline-block;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--text-muted);
+  vertical-align: 0.22em;
+}
+.cm-bullet-dot.cm-bullet-depth-1 {
+  background: transparent;
+  box-shadow: inset 0 0 0 1.2px var(--text-muted);
+}
+.cm-bullet-dot.cm-bullet-depth-2 {
+  border-radius: 1px;
+}
+.cm-list-mark,
+.cm-list-number {
+  color: var(--text-muted);
+}
+.cm-task-checkbox {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  /* 15 px at 100 %. The em unit follows the content zoom, so the hanging indent of a task line stays right. */
+  width: 0.94em;
+  height: 0.94em;
+  margin: 0 0.32em 0 0.05em;
+  border: 1.5px solid var(--border-strong);
+  border-radius: var(--radius-s);
+  vertical-align: -0.12em;
+  color: transparent;
+  cursor: pointer;
+  transition: background-color var(--zb-duration-s), border-color var(--zb-duration-s);
+}
+.cm-task-checkbox:hover {
+  border-color: var(--accent);
+}
+.cm-task-checkbox.is-checked {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--on-accent);
+}
+.cm-task-done {
+  color: var(--text-muted);
+  text-decoration: line-through;
+  text-decoration-color: var(--text-faint);
+}
+
+/* Block quotes and callouts */
+.cm-line.cm-quote {
+  /* --zb-line-pad: the left padding that a list line inside the quote adds its indent to. */
+  --zb-line-pad: 22px;
+  border-left: 2px solid var(--accent);
+  padding-left: 22px;
+  color: var(--text);
+}
+.cm-quote-mark {
+  color: var(--text-faint);
+}
+.cm-line.cm-callout {
+  --zb-line-pad: 18px;
+  background: rgba(var(--callout-color), var(--callout-alpha));
+  padding: 0 18px;
+}
+
+/* Lists in live preview: a hanging indent. The level sets the indent. The mark and its gap sit in a box of --zb-list-hang,
+   and the first line moves back by that width, so a wrapped line starts under the text. Em units
+   follow the content zoom. */
+.zb-view {
+  --zb-list-step: 1.75em;
+  --zb-list-mark: 1.4em;
+  --zb-task-mark: 1.6em;
+}
+.cm-line.cm-list-line,
+.cm-line.cm-list-cont {
+  --zb-list-hang: var(--zb-list-mark);
+}
+.cm-line.cm-list-kind-task {
+  --zb-list-hang: var(--zb-task-mark);
+}
+/* A numbered list whose widest number has two digits or more (md/inline.ts): the box takes that many digit widths
+   and 0.85em for the dot and the space, never less than the fixed box. 1ch is the width of a digit in the line's
+   font and follows the content zoom, so the mark fits in any font and every item's text starts at the same place. */
+.cm-list-digits-2 { --zb-list-digits: 2; }
+.cm-list-digits-3 { --zb-list-digits: 3; }
+.cm-list-digits-4 { --zb-list-digits: 4; }
+.cm-list-digits-5 { --zb-list-digits: 5; }
+.cm-list-digits-6 { --zb-list-digits: 6; }
+.cm-list-digits-7 { --zb-list-digits: 7; }
+.cm-list-digits-8 { --zb-list-digits: 8; }
+.cm-list-digits-9 { --zb-list-digits: 9; }
+.cm-line.cm-list-wide {
+  --zb-list-hang: max(var(--zb-list-mark), calc(var(--zb-list-digits) * 1ch + 0.85em));
+}
+/* listDepth counts from 0 for a top-level list. */
+.cm-list-depth-1 { --zb-list-level: 1; }
+.cm-list-depth-2 { --zb-list-level: 2; }
+.cm-list-depth-3 { --zb-list-level: 3; }
+.cm-list-depth-4 { --zb-list-level: 4; }
+.cm-list-depth-5 { --zb-list-level: 5; }
+.cm-list-depth-6 { --zb-list-level: 6; }
+.zb-view .cm-line.cm-list-line,
+.zb-view .cm-line.cm-list-cont {
+  padding-left: calc(var(--zb-line-pad, 2px) + var(--zb-list-level, 0) * var(--zb-list-step) + var(--zb-list-hang));
+}
+.zb-view .cm-line.cm-list-line {
+  text-indent: calc(-1 * var(--zb-list-hang));
+}
+.cm-list-prefix {
+  display: inline-block;
+  min-width: var(--zb-list-hang);
+  text-indent: 0;
+  white-space: pre;
+}
+.cm-line.cm-callout-first {
+  border-top-left-radius: var(--radius-l);
+  border-top-right-radius: var(--radius-l);
+  padding-top: 10px;
+}
+.cm-line.cm-callout-last {
+  border-bottom-left-radius: var(--radius-l);
+  border-bottom-right-radius: var(--radius-l);
+  padding-bottom: 10px;
+}
+.cm-callout-head {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-right: 8px;
+  color: rgb(var(--callout-color));
+  vertical-align: -0.12em;
+}
+.cm-callout-icon {
+  display: inline-flex;
+}
+.cm-callout-title,
+.cm-callout-default-title {
+  color: rgb(var(--callout-color));
+  font-weight: 600;
+}
+.cm-callout-default-title {
+  line-height: 1;
+}
+.cm-callout-title-source,
+.cm-callout-title-source span {
+  color: rgb(var(--callout-color));
+}
+.cm-callout-fold {
+  display: inline-flex;
+  margin-left: 6px;
+  color: rgb(var(--callout-color));
+  vertical-align: -0.15em;
+  cursor: pointer;
+  transform: rotate(90deg);
+  opacity: 0.8;
+}
+.cm-callout-fold.is-collapsed {
+  transform: none;
+}
+.cm-callout-fold:hover {
+  opacity: 1;
+}
+.cm-hidden-block {
+  height: 0;
+}
+
+/* The selection over text with its own background (md/selection.ts): a code block line, inline code and a
+   highlight paint over the selection layer, so the selected text there carries the selection color itself. */
+.zb-view .zb-selected-on-bg,
+.zb-view .zb-selected-on-bg :is(.cm-inline-code, .cm-highlight),
+.zb-view :is(.cm-inline-code, .cm-highlight) .zb-selected-on-bg {
+  background: var(--selection);
+}
+
+/* Code blocks */
+.cm-line.cm-codeblock {
+  background: var(--code-bg);
+  font-family: var(--font-mono);
+  font-size: 0.875em;
+  line-height: 1.55;
+  padding: 0 18px;
+}
+.cm-line.cm-codeblock-begin {
+  border-top-left-radius: var(--radius-l);
+  border-top-right-radius: var(--radius-l);
+}
+.cm-line.cm-codeblock-end {
+  border-bottom-left-radius: var(--radius-l);
+  border-bottom-right-radius: var(--radius-l);
+}
+.cm-line.cm-codeblock-fence {
+  color: var(--text-faint);
+}
+.cm-line.cm-codeblock-begin.cm-codeblock-fence-hidden {
+  display: flex;
+  justify-content: flex-end;
+  font-size: 0.72em;
+  line-height: 1;
+  padding-top: 8px;
+  padding-bottom: 2px;
+}
+.cm-line.cm-codeblock-end.cm-codeblock-fence-hidden {
+  font-size: 0.5em;
+  line-height: 1.2;
+}
+.cm-code-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--text-faint);
+  font-family: var(--font-text);
+  user-select: none;
+}
+.cm-code-copy {
+  display: inline-flex;
+  cursor: pointer;
+  opacity: 0.55;
+  border-radius: var(--radius-s);
+  padding: 2px;
+}
+.cm-code-copy:hover {
+  opacity: 1;
+  background: var(--bg-hover);
+}
+.cm-code-copy.is-done {
+  color: var(--accent);
+  opacity: 1;
+}
+
+/* Tables: the grid editor styles are in table.css. */
+.cm-line.cm-table-source,
+.cm-line.cm-frontmatter-source,
+.cm-line.cm-math-source-line {
+  font-variant-ligatures: none;
+}
+.cm-line.cm-table-source {
+  font-family: var(--font-mono);
+  font-size: 0.875em;
+}
+
+/* Math blocks */
+.cm-math-block {
+  padding: 10px 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  color: var(--math);
+  cursor: text;
+}
+.cm-math-block .katex-display {
+  margin: 0;
+}
+.cm-math-preview {
+  margin: 4px 0 8px;
+  border: 1px dashed var(--border-strong);
+  border-radius: var(--radius-m);
+  opacity: 0.9;
+}
+.cm-line.cm-math-source-line {
+  font-family: var(--font-mono);
+  font-size: 0.9em;
+  color: var(--math);
+}
+
+/* Frontmatter */
+.cm-properties {
+  margin: 0 0 14px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--border);
+  font-size: 0.875em;
+  cursor: text;
+}
+.cm-properties-heading {
+  color: var(--text-muted);
+  font-weight: 600;
+  padding: 2px 6px 6px;
+}
+.cm-property {
+  display: grid;
+  grid-template-columns: minmax(120px, 30%) 1fr;
+  align-items: center;
+  gap: 8px;
+  padding: 3px 6px;
+  border-radius: var(--radius-m);
+}
+.cm-property:hover {
+  background: var(--bg-hover);
+}
+.cm-property-key {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--text-muted);
+  min-width: 0;
+}
+.cm-property-key span:last-child {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.cm-property-icon {
+  display: inline-flex;
+  color: var(--text-faint);
+}
+.cm-property-value {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  align-items: center;
+  min-width: 0;
+  white-space: normal;
+}
+.cm-property-value.is-empty {
+  color: var(--text-faint);
+}
+.cm-property-value.is-raw {
+  font-family: var(--font-mono);
+  font-size: 0.92em;
+}
+.cm-property-pill {
+  padding: 1px 8px;
+  border-radius: var(--radius-m);
+  background: var(--bg-hover);
+  line-height: 1.5;
+}
+.cm-property-pill.cm-tag-pill {
+  background: var(--pill-bg);
+  color: var(--pill-text);
+}
+.cm-line.cm-frontmatter-source {
+  font-family: var(--font-mono);
+  font-size: 0.85em;
+  color: var(--text-muted);
+}
+
+/* Images */
+.cm-image-wrap {
+  display: inline-block;
+  max-width: 100%;
+  vertical-align: bottom;
+  cursor: default;
+}
+.cm-image-wrap img,
+.cm-image-block img,
+.cm-inline-image {
+  display: block;
+  max-width: 100%;
+  border-radius: var(--radius-m);
+}
+/* An image without a set width: its natural width times the content zoom (zoom.ts). */
+img.zb-zoom-img {
+  width: calc(var(--zb-img-w) * var(--zb-zoom, 1));
+}
+.cm-image-block {
+  padding: 6px 0;
+}
+/* A <br> in text (inline.ts): it ends the visual line. */
+.cm-br {
+  display: block;
+  height: 0;
+}
+/* The safe HTML subset (safehtml.ts): images, a <picture> chosen by the theme, links around images, centred lines. */
+.cm-html-block {
+  padding: 6px 0;
+  cursor: default;
+  /* The editor keeps white space (pre-wrap). HTML folds it, as a browser does. */
+  white-space: normal;
+}
+.cm-html-block pre {
+  white-space: pre-wrap;
+  font-family: var(--font-mono);
+}
+.cm-html-block > :first-child {
+  margin-top: 0;
+}
+.cm-html-block > :last-child {
+  margin-bottom: 0;
+}
+/* HTML headings look like the editor's headings (.cm-line.cm-h above): the same color, weight and steps. */
+.cm-html-block h1,
+.cm-html-block h2,
+.cm-html-block h3,
+.cm-html-block h4,
+.cm-html-block h5,
+.cm-html-block h6 {
+  margin: 0.55em 0 0.2em;
+  color: var(--heading);
+  font-weight: 700;
+  line-height: 1.3;
+}
+.cm-html-block h1 { font-size: 1.8em; letter-spacing: -0.01em; }
+.cm-html-block h2 { font-size: 1.6em; letter-spacing: -0.005em; }
+.cm-html-block h3 { font-size: 1.42em; }
+.cm-html-block h4 { font-size: 1.26em; }
+.cm-html-block h5 { font-size: 1.12em; }
+.cm-html-block h6 { font-size: 1em; color: var(--heading-minor); }
+.cm-html-block p,
+.cm-html-block ul,
+.cm-html-block ol,
+.cm-html-block pre,
+.cm-html-block blockquote {
+  margin: 0.4em 0;
+}
+.cm-html-block blockquote {
+  padding-left: 0.9em;
+  border-left: 3px solid var(--border-strong);
+  color: var(--text-muted, inherit);
+}
+.cm-html-block hr {
+  border: none;
+  border-top: 1px solid var(--border-strong);
+  margin: 0.8em 0;
+}
+.cm-html-block code,
+.cm-html-block kbd {
+  font-family: var(--font-mono);
+  font-size: 0.92em;
+}
+.cm-html-block .is-center {
+  text-align: center;
+}
+/* HTML in a table cell (render.ts): real headings, paragraphs and links in cells, adapted to the design: the editor's heading look, its steps scaled down to the cell, and spacing tight for a table. They are
+   not document headings: no outline. */
+.cm-html-block.is-cell {
+  padding: 0;
+}
+/* The cell scale: the editor's steps compressed, relative to the cell text (0.94em). */
+.cm-html-block.is-cell h1,
+.cm-html-block.is-cell h2,
+.cm-html-block.is-cell h3,
+.cm-html-block.is-cell h4,
+.cm-html-block.is-cell h5,
+.cm-html-block.is-cell h6 {
+  margin: 0.5em 0 0.2em;
+}
+.cm-html-block.is-cell h1 { font-size: 1.3em; letter-spacing: -0.01em; }
+.cm-html-block.is-cell h2 { font-size: 1.2em; letter-spacing: -0.005em; }
+.cm-html-block.is-cell h3 { font-size: 1.12em; letter-spacing: 0; }
+.cm-html-block.is-cell h4 { font-size: 1.06em; font-weight: 600; }
+.cm-html-block.is-cell h5 { font-size: 1em; font-weight: 600; }
+.cm-html-block.is-cell h6 { font-size: 1em; font-weight: 600; }
+.cm-table-widget th .cm-html-block.is-cell :is(h1, h2, h3, h4, h5, h6) {
+  font-weight: inherit;
+}
+/* Paragraphs tight, so a cell stays a cell. The first and last block sit flush with the cell padding. */
+.cm-html-block.is-cell p,
+.cm-html-block.is-cell ul,
+.cm-html-block.is-cell ol,
+.cm-html-block.is-cell pre,
+.cm-html-block.is-cell blockquote {
+  margin: 0 0 0.45em;
+}
+/* Lists: a narrower indent than the browser's 40 px, for a cell. */
+.cm-html-block.is-cell :is(ul, ol) {
+  margin: 0.2em 0 0.45em;
+  padding-left: 1.3em;
+}
+.cm-html-block.is-cell li {
+  margin: 0.1em 0;
+}
+.cm-html-block.is-cell > :first-child {
+  margin-top: 0;
+}
+.cm-html-block.is-cell > :last-child {
+  margin-bottom: 0;
+}
+.cm-html-image {
+  display: inline-block;
+  max-width: 100%;
+  vertical-align: middle;
+}
+.cm-html-image + .cm-html-image {
+  margin-left: 4px;
+}
+.cm-html-image img {
+  display: block;
+  max-width: 100%;
+}
+.cm-html-image.is-link {
+  cursor: pointer;
+}
+[data-theme='dark'] .cm-html-image img.is-light,
+:root:not([data-theme='dark']) .cm-html-image img.is-dark {
+  display: none;
+}
+.cm-image-missing {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border: 1px dashed var(--border-strong);
+  border-radius: var(--radius-m);
+  color: var(--text-faint);
+  font-size: 0.875em;
+}
+.cm-image-missing-icon {
+  display: inline-flex;
+}
+
+/* Flash for text that came from the disk or an agent. An inset shadow
+   draws over the line background, so callouts and code keep their color. */
+@keyframes zb-flash {
+  from { box-shadow: inset 0 0 0 100vmax var(--flash); }
+  to { box-shadow: inset 0 0 0 100vmax transparent; }
+}
+/* The Settings key flashSeconds (3.5) sets --zb-flash-duration on the root. */
+.cm-flash {
+  animation: zb-flash var(--zb-flash-duration, 2s) ease-out forwards;
+  border-radius: 3px;
+}
+.cm-line.cm-flash-line {
+  animation: zb-flash var(--zb-flash-duration, 2s) ease-out forwards;
+}
+
+/* Panels at the top: the notice of a large file, and the Find card. */
+.zb-view .cm-panels {
+  background: var(--bg-secondary);
+  color: var(--text);
+  border-color: var(--border);
+}
+.zb-view .cm-panels.cm-panels-top {
+  border-bottom: 1px solid var(--border);
+}
+/* The Find card sits on the page, not on a gray strip. */
+.zb-view .cm-panels.cm-panels-top:has(> .zb-find) {
+  border-bottom: none;
+  background: var(--bg);
+}
+/* Every view mounts the edit bar of 3.5, hidden until an outside change. While all top
+   panels are hidden, no line and no strip show: the active tab flows into the page. */
+.zb-view .cm-panels.cm-panels-top:not(:has(> :not([hidden]))) {
+  border-bottom: none;
+  background: var(--bg);
+}
+/* The edit bar draws its own line, and the strip adds none (no double line). */
+.zb-view .cm-panels.cm-panels-top:has(> .zb-agentbar:not([hidden])):not(:has(> .zb-notice)) {
+  border-bottom: none;
+  background: var(--bg);
+}
+
+/* The Find card, design C (13.1): in the text column, labels, Find above Replace,
+   both fields the same width, the options as word chips. */
+.zb-find {
+  box-sizing: border-box;
+  width: var(--zb-column);
+  margin: 10px auto 2px;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg-secondary);
+  font-family: var(--font-ui);
+  font-size: var(--zb-font-ui-l);
+  container-type: inline-size;
+}
+.zb-find-row {
+  display: grid;
+  grid-template-columns: 64px minmax(0, 1fr) 112px;
+  align-items: center;
+  gap: 10px;
+}
+.zb-find-row + .zb-find-row {
+  margin-top: 8px;
+}
+/* After the grid rule, and stronger: a hidden Replace row stays hidden. */
+.zb-find .zb-find-row[hidden] {
+  display: none;
+}
+.zb-find-label {
+  color: var(--text-muted);
+  font-size: var(--zb-font-ui-m);
+}
+.zb-find-box {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  height: 30px;
+  padding: 0 8px;
+  border: 1px solid var(--border-strong);
+  border-radius: 6px;
+  background: var(--bg);
+  color: var(--text-muted);
+}
+.zb-find-box:focus-within {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px var(--accent-soft);
+}
+.zb-find-box svg {
+  flex: none;
+  width: 14px;
+  height: 14px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+}
+.zb-find-field {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  padding: 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: var(--text);
+  font: 13.5px var(--font-ui);
+}
+/* The field keeps room for a few letters, so the query never ends under the count. When even that is too
+   little, the count gives way and ends with an ellipsis (a screen reader still hears it whole). */
+.zb-find .zb-find-field {
+  min-width: 48px;
+}
+.zb-find-count {
+  flex: 0 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: var(--text-muted);
+  font-size: var(--zb-font-ui-s);
+  white-space: nowrap;
+}
+/* A narrow Find card: the labels go (the fields keep their names for screen readers), and in a very narrow
+   one the buttons move under the field, so the field stays wide enough to read the query. */
+@container (max-width: 400px) {
+  .zb-find-row {
+    grid-template-columns: minmax(0, 1fr) 112px;
+  }
+  .zb-find-label {
+    display: none;
+  }
+  .zb-find .zb-find-options {
+    margin-left: 0;
+  }
+}
+@container (max-width: 300px) {
+  .zb-find-row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 6px;
+  }
+  .zb-find-tools {
+    justify-self: end;
+  }
+}
+/* The smallest pane: the field icons give their room to the count. */
+@container (max-width: 160px) {
+  .zb-find-box svg {
+    display: none;
+  }
+  .zb-find .zb-find-field {
+    min-width: 40px;
+  }
+}
+.zb-find-tools {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.zb-find-ib {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-width: 28px;
+  height: 28px;
+  padding: 0 5px;
+  border: 1px solid transparent;
+  border-radius: 5px;
+  background: transparent;
+  color: var(--text-muted);
+  font: 600 12px var(--font-ui);
+  cursor: pointer;
+}
+.zb-find-ib svg {
+  width: 15px;
+  height: 15px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.zb-find-ib:hover {
+  background: var(--bg-hover);
+  color: var(--text);
+}
+.zb-keynav .zb-find-ib:focus-visible,
+.zb-keynav .zb-find-chip:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+.zb-find-all {
+  font-size: var(--zb-font-ui-xs);
+}
+.zb-find-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 8px 0 0 74px;
+}
+/* One line inside the card: in a narrow pane a long name ends with an ellipsis (the hover shows it whole). */
+.zb-find-chip {
+  max-width: 100%;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  height: 26px;
+  padding: 0 10px;
+  border: 1px solid var(--border-strong);
+  border-radius: 13px;
+  background: transparent;
+  color: var(--text-muted);
+  font: 12px var(--font-ui);
+  cursor: pointer;
+}
+.zb-find-chip:hover {
+  color: var(--text);
+}
+.zb-find-toggle[aria-pressed='true'] {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--text);
+}
+
+/* KaTeX inherits the text color. */
+.katex {
+  font-size: 1.08em;
+}
+
+/* Width handles. Nothing shows until hover. */
+.zb-width-handle {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 8px;
+  z-index: 5;
+  cursor: ew-resize;
+  touch-action: none;
+}
+/* The guide line keeps a calm inset at the top and the bottom and fades out
+   at both ends. The handle itself stays full height, so the drag area does not
+   move. A drag on the line changes the width (there is no separate grip). */
+.zb-width-handle::after {
+  content: '';
+  position: absolute;
+  top: 24px;
+  bottom: 24px;
+  left: 3.5px;
+  width: 1px;
+  border-radius: 1px;
+  background: linear-gradient(
+    to bottom,
+    transparent,
+    var(--border-strong) 48px,
+    var(--border-strong) calc(100% - 48px),
+    transparent
+  );
+  opacity: 0;
+  transition: opacity var(--zb-duration-s) ease-out;
+}
+.zb-width-handle:hover::after,
+.zb-width-handle.is-dragging::after {
+  opacity: 1;
+}
+@media (prefers-reduced-motion: reduce) {
+  .zb-width-handle::after {
+    transition: none;
+  }
+}
+body.zb-resizing,
+body.zb-resizing * {
+  cursor: ew-resize !important;
+  user-select: none !important;
+}
+
+/* View modes (ARCHITECTURE.md 17). Logs, data, and config in plain mode use
+   the code font. */
+.zb-view.font-code .cm-scroller {
+  font-family: var(--font-mono);
+  font-size: 0.875em;
+}
+/* The CSV grid uses the full window width minus the side margins (11.4). */
+.zb-view[data-mode='table'] .cm-content {
+  width: calc(100% - 112px);
+}
+.zb-app[data-active-mode='table'] .zb-width-handle {
+  display: none;
+}
+/* The main view has no text to type in: only the cell editors show a caret.
+   The child selectors leave the cell editors inside the grid alone. */
+.zb-view[data-mode='table'] > .cm-editor > .cm-scroller > .cm-cursorLayer,
+.zb-view[data-mode='table'] > .cm-editor > .cm-scroller > .cm-selectionLayer,
+.zb-view[data-mode='table'] > .cm-editor > .cm-scroller > .zb-selectionLayer {
+  display: none;
+}
+/* The notice at the top of a view, for example "too large for the table view". */
+.zb-view .cm-panels .zb-notice {
+  padding: 7px 16px;
+  font-family: var(--font-text);
+  font-size: var(--zb-font-ui-l);
+  color: var(--text-muted);
+  text-align: center;
+}
+
+/* Line numbers (ARCHITECTURE.md 5, setting lineNumbers). The gutter takes no room in the row of
+   the scroller: it sits in the left margin, its right edge 20 px left of the column, clear of the
+   row handles of a table (16 px). So the column and the width handles do not move. The numbers
+   are smaller than the text and have the same line height, so each sits on its line. The extra
+   class beats the base theme of CodeMirror, which comes later in the cascade. */
+.zb-view .cm-editor .cm-gutters {
+  position: absolute;
+  top: 0;
+  left: auto;
+  inset-inline-start: auto;
+  right: calc(50% + var(--zb-column) / 2 + 20px);
+  background: transparent;
+  border: none;
+  color: var(--text-muted);
+  opacity: 0.6;
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  user-select: none;
+}
+.zb-view .cm-editor .cm-lineNumbers .cm-gutterElement {
+  padding: 0;
+  font-size: 0.75em;
+  line-height: calc(var(--line-height) / 0.75);
+  text-align: right;
+}
+
+/* The word count bar (ARCHITECTURE.md 5, setting wordCount): one quiet line at the bottom of the
+   tab, its text at the left edge of the column, under the text. No line above it: it sits on the page. */
+.zb-view .cm-panels.cm-panels-bottom {
+  border-top: none;
+  background: var(--bg);
+}
+.zb-countbar {
+  box-sizing: border-box;
+  min-height: 24px;
+  padding: 4px calc((100% - var(--zb-column)) / 2) 6px;
+  font-family: var(--font-ui);
+  font-size: var(--zb-font-ui-s);
+  line-height: 14px;
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+  text-align: left;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.zb-view[data-mode='table'] .zb-countbar {
+  padding-inline: 56px;
+}
+
+/* Spelling errors (ARCHITECTURE.md 16): a wavy underline in the theme color.
+   text-decoration does not change the layout. */
+.cm-spell {
+  text-decoration-line: underline;
+  text-decoration-style: wavy;
+  text-decoration-color: var(--spell);
+  text-decoration-thickness: 1px;
+  text-decoration-skip-ink: none;
+  text-underline-offset: 3px;
+}
+
+/* Keyboard navigation mode (ui/keynav.ts, ARCHITECTURE 19.11): focus rings show only after Tab. The rings of the app
+   start with .zb-keynav. This rule hides the browser's own ring on a control that the app focused itself. A text
+   field keeps its ring: it shows where typing goes. */
+html:not(.zb-keynav) :focus-visible:not(textarea, [contenteditable], input:not([type='checkbox'], [type='radio'], [type='range'], [type='button'], [type='submit'])) {
+  outline: none;
+}
+
+/* The browser's own selection never shows in a document: the editor draws the selection in the highlight colour. CodeMirror hides it in the text lines. This
+   hides it in the drawn blocks too (a table, the properties, an image), when a selection runs across them. A text
+   field keeps its own. The open table cell has a stronger rule in table.css. */
+.cm-editor .cm-content :not(input, textarea)::selection {
+  background-color: transparent !important;
+}

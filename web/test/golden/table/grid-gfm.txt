@@ -1,0 +1,79 @@
+<div class="cm-table-widget" tabindex="-1" contenteditable="false">
+  <div class="cm-table-gutter">
+    <div class="cm-table-scroll">
+      <table class="cm-table">
+        <thead>
+          <tr>
+            <th data-row="0" data-col="0" class>
+              <div class="cm-table-cell">
+                "Name"
+            <th data-row="0" data-col="1" style="text-align: center;" class>
+              <div class="cm-table-cell">
+                "Kind"
+            <th data-row="0" data-col="2" style="text-align: right;" class>
+              <div class="cm-table-cell">
+                "Note"
+        <tbody>
+          <tr>
+            <td data-row="1" data-col="0" class>
+              <div class="cm-table-cell">
+                "one"
+            <td data-row="1" data-col="1" style="text-align: center;" class>
+              <div class="cm-table-cell">
+                <strong>
+                  "bold"
+            <td data-row="1" data-col="2" style="text-align: right;" class>
+              <div class="cm-table-cell">
+                <code class="cm-inline-code">
+                  "code"
+          <tr>
+            <td data-row="2" data-col="0" class>
+              <div class="cm-table-cell">
+                "two"
+            <td data-row="2" data-col="1" style="text-align: center;" class>
+              <div class="cm-table-cell">
+                <span class="cm-rendered-link" data-link-kind="url" data-link-target="https://example.com">
+                  "link"
+            <td data-row="2" data-col="2" style="text-align: right;" class>
+              <div class="cm-table-cell">
+                "a | pipe"
+          <tr>
+            <td data-row="3" data-col="0" class>
+              <div class="cm-table-cell">
+                "three"
+            <td data-row="3" data-col="1" style="text-align: center;" class>
+              <div class="cm-table-cell">
+                <div class="cm-html-block is-cell">
+                  <p>
+                    <b>
+                      "html"
+            <td data-row="3" data-col="2" style="text-align: right;" class>
+              <div class="cm-table-cell">
+                <span class="cm-long-word">
+                  "aVeryLongWordThatHasNoBreakAnywhereInItAtAll"
+          <tr>
+            <td data-row="4" data-col="0" class>
+              <div class="cm-table-cell">
+                "short"
+            <td data-row="4" data-col="1" style="text-align: center;" class>
+              <div class="cm-table-cell">
+            <td data-row="4" data-col="2" style="text-align: right;" class>
+              <div class="cm-table-cell">
+    <div class="cm-table-handle cm-table-row-handle" title="editor.table.row_handle">
+    <div class="cm-table-handle cm-table-col-handle" title="editor.table.col_handle">
+    <div class="cm-table-insert" title="editor.table.insert_row">
+      <svg viewBox="0 0 16 16" width="10" height="10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+        <path d="M8 3v10M3 8h10">
+    <div class="cm-table-insert" title="editor.table.insert_column">
+      <svg viewBox="0 0 16 16" width="10" height="10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+        <path d="M8 3v10M3 8h10">
+    <div class="cm-table-insert-line">
+    <div class="cm-table-insert-line cm-table-drop-line">
+    <div class="cm-table-add cm-table-add-row" title="editor.table.add_row">
+      <svg viewBox="0 0 16 16" width="10" height="10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+        <path d="M8 3v10M3 8h10">
+    <div class="cm-table-add cm-table-add-col" title="editor.table.add_column">
+      <svg viewBox="0 0 16 16" width="10" height="10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+        <path d="M8 3v10M3 8h10">
+    <div class="cm-table-resize cm-table-resize-col" title="editor.table.col_resize">
+    <div class="cm-table-resize cm-table-resize-row" title="editor.table.row_resize">

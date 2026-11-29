@@ -1,0 +1,30 @@
+/* The recovery bar (recovery.ts): one row like the edit bar, whose text and button classes it uses (ui/history.css). */
+.zb-recoverybar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 8px 5px 14px;
+  border-bottom: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-ui);
+  font-size: var(--zb-font-ui-m);
+}
+/* Unlike the edit bar, the line wraps and is never cut short: it says why edits were not saved, and the user decides
+   on it. The buttons keep their size. */
+.zb-recoverybar .zb-agentbar-text {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.zb-recoverybar .zb-agentbar-button {
+  flex: none;
+}
+/* The bar draws its own line, and the panel strip adds none. */
+.zb-view .cm-panels.cm-panels-top:has(> .zb-recoverybar):not(:has(> .zb-notice)) {
+  border-bottom: none;
+  background: var(--bg);
+}
+.zb-keynav .zb-recoverybar :focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}

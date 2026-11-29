@@ -1,0 +1,10 @@
+-- start
+doc "| A | B |\n| --- | --- |\n| 1 | 2 |\n\nafter\n"
+main 0-0
+grid 2 rows, 2 columns
+cell closed
+selected none
+focus none
+-- type on the line under the table
+doc "| A | B |\n| --- | --- |\n| 1 | 2 |\n\nxafter\n"
+main 36-36

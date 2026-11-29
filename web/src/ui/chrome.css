@@ -1,0 +1,598 @@
+/* The chrome row (ARCHITECTURE.md 19.2, 19.3). The look: a 40 px row, 34 px tabs, 8 px top corners on the active tab that joins
+   the editor surface, 6 px hover backs, a thin line between inactive tabs. */
+
+.zb-has-chrome {
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: flex-start !important;
+}
+.zb-has-chrome > .zb-app {
+  flex: 1;
+  min-height: 0;
+  height: auto !important;
+}
+
+.zb-chrome {
+  display: flex;
+  align-items: stretch;
+  flex: none;
+  min-width: 0;
+  background: var(--strip);
+  color: var(--text-muted);
+  font-family: var(--font-ui);
+  font-size: var(--zb-font-ui-m);
+  user-select: none;
+  -webkit-user-select: none;
+}
+[data-unfocused] .zb-chrome {
+  color: var(--text-faint);
+}
+
+/* One bar for each pane along the top. With one pane the bar has no box of its own, so the row is as it was. */
+.zb-chrome.is-tiled {
+  position: relative;
+}
+.zb-bars,
+.zb-bar {
+  display: contents;
+}
+/* The bars share the width that the leaf, the cog and the window buttons leave. They can never push those. */
+.zb-chrome.is-tiled .zb-bars {
+  display: flex;
+  flex: 1 1 0;
+  min-width: 0;
+  overflow: hidden;
+}
+.zb-chrome.is-tiled .zb-bar {
+  display: flex;
+  align-items: stretch;
+  flex: none;
+  min-width: 0;
+  overflow: hidden;
+}
+.zb-chrome > .zb-controls,
+.zb-chrome > .zb-icon-button {
+  flex: none;
+}
+/* In a pane's bar the strip takes what the + button and the drag area leave, and its arrows stay inside it. */
+.zb-chrome.is-tiled .zb-strip,
+.zb-pane-bar .zb-strip {
+  overflow: hidden;
+}
+.zb-bar .zb-new,
+.zb-pane-bar .zb-new {
+  flex: none;
+}
+/* In a narrow bar the tabs come first. A small drag area stays. */
+.zb-chrome.is-tiled .zb-drag {
+  min-width: 12px;
+}
+
+.zb-inset {
+  flex: none;
+}
+
+/* The leaf (19.2). */
+.zb-leaf {
+  display: flex;
+  align-items: flex-start;
+  flex: none;
+  padding: 14px 8px 0 12px;
+}
+.zb-leaf svg {
+  width: 16px;
+  height: 16px;
+  fill: #458e4d;
+}
+
+/* The strip: arrows, tabs, arrows. */
+.zb-strip {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  flex: 0 1 auto;
+  min-width: 0;
+  padding-top: 6px;
+}
+.zb-tabs {
+  display: flex;
+  align-items: flex-end;
+  min-width: 0;
+  padding: 0 8px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none;
+}
+.zb-tabs::-webkit-scrollbar {
+  display: none;
+}
+.zb-arrow {
+  display: none;
+  flex: none;
+  align-self: center;
+  width: 24px;
+  height: 28px;
+  margin-bottom: 2px;
+  padding: 0;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--text-muted);
+  cursor: pointer;
+}
+.zb-strip.is-overflowing .zb-arrow {
+  display: grid;
+  place-items: center;
+}
+.zb-arrow:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+.zb-arrow:hover:not(:disabled) {
+  background: var(--strip-hover);
+}
+.zb-arrow svg,
+.zb-icon-button svg,
+.zb-close svg {
+  width: 14px;
+  height: 14px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* One tab. */
+.zb-tab {
+  position: relative;
+  display: flex;
+  align-items: center;
+  /* Tabs are wider when the strip has room. The strip sizes
+     itself to its content, so the tab needs the width too, not only the flex basis: else its
+     content width (the title) decides, and tabs stay narrow while the strip has room. */
+  flex: 0 1 275px;
+  width: 275px;
+  /* Less only when the list has less room (tabstrip.ts): the name truncates, and the tab still fits. */
+  min-width: var(--zb-tab-min, 96px);
+  max-width: 275px;
+  box-sizing: border-box;
+  height: 34px;
+  padding: 0 6px 2px 12px;
+  border-radius: 8px 8px 0 0;
+  color: var(--text-muted);
+  cursor: default;
+  outline: none;
+}
+.zb-tab::before {
+  /* The hover back, 6 px corners, inset 2 px at the top and 4 px at the bottom. */
+  content: '';
+  position: absolute;
+  inset: 2px 0 4px;
+  border-radius: 6px;
+  background: transparent;
+  z-index: 0;
+}
+.zb-tab > * {
+  position: relative;
+  z-index: 1;
+}
+.zb-tab:hover::before {
+  background: var(--strip-hover);
+}
+.zb-tab:hover {
+  color: var(--text);
+}
+/* The thin line between two inactive tabs. */
+.zb-tab:not(.is-active) + .zb-tab:not(.is-active)::after {
+  content: '';
+  position: absolute;
+  left: -0.5px;
+  top: 9px;
+  width: 1px;
+  height: 16px;
+  background: var(--border);
+}
+.zb-tab:not(.is-active):hover::after,
+.zb-tab:hover + .zb-tab:not(.is-active)::after {
+  display: none;
+}
+.zb-tab.is-active {
+  background: var(--bg);
+  color: var(--text-muted);
+}
+/* The active pane shows through a slightly brighter label, with no accent. */
+.zb-strip.is-focused .zb-tab.is-active {
+  color: var(--text);
+}
+/* An agent changed this tab while it did not show. It sits before the name, in the accent.
+   The unsaved dot sits at the end, in the color of the text, so the two never share a place. */
+.zb-changed {
+  flex: none;
+  order: -1;
+  width: 6px;
+  height: 6px;
+  margin-right: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+.zb-tab.is-active::before {
+  display: none;
+}
+/* The curved feet that join the active tab to the editor surface. */
+.zb-tab.is-active::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: -8px;
+  right: -8px;
+  height: 8px;
+  background:
+    radial-gradient(circle at 0 0, transparent 8px, var(--bg) 8.5px) left bottom / 8px 8px no-repeat,
+    radial-gradient(circle at 100% 0, transparent 8px, var(--bg) 8.5px) right bottom / 8px 8px no-repeat;
+  pointer-events: none;
+  z-index: 0;
+}
+.zb-keynav .zb-tab:focus-visible {
+  box-shadow: inset 0 0 0 2px var(--accent);
+}
+.zb-tab-title {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+/* The deleted badge sits next to the name, with a slight gap. The title takes
+   only its own width and still truncates. The tab keeps the width of the slot free, so the close button
+   never covers the badge, and a hover changes no truncation. */
+.zb-tab.is-deleted {
+  padding-right: 30px;
+}
+.zb-tab.is-deleted .zb-tab-title {
+  flex: 0 1 auto;
+  text-decoration: line-through;
+}
+.zb-tab.is-deleted > .zb-slot::before {
+  display: none;
+}
+.zb-deleted {
+  flex: none;
+  margin-left: 6px;
+  padding: 1px 5px 2px;
+  border-radius: 4px;
+  background: color-mix(in srgb, var(--spell) 16%, transparent);
+  color: var(--spell);
+  font-size: 10.5px;
+}
+
+/* The slot for the unsaved dot and the close button. It takes no layout space: it lies over the
+   end of the title,
+   with a short fade in the color of the tab behind it. Thus a hover or a tab switch never changes
+   a tab width or the truncation of a title. */
+.zb-tab > .zb-slot {
+  --slot-bg: var(--strip);
+  position: absolute;
+  top: 50%;
+  right: 6px;
+  width: 22px;
+  height: 22px;
+  margin-top: -12px;
+  z-index: 2;
+}
+.zb-tab.is-active > .zb-slot {
+  --slot-bg: var(--bg);
+}
+.zb-tab:not(.is-active):hover > .zb-slot {
+  --slot-bg: var(--strip-hover);
+}
+.zb-slot::before {
+  /* The fade: from the title text to the color behind the dot or the close button. */
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -14px;
+  right: -6px;
+  background: linear-gradient(to right, transparent, var(--slot-bg) 14px);
+  opacity: 0;
+  pointer-events: none;
+}
+.zb-tab.is-active > .zb-slot::before,
+.zb-tab.is-dirty > .zb-slot::before,
+.zb-tab:hover > .zb-slot::before {
+  opacity: 1;
+}
+/* While a tab is renamed, the input takes the whole tab. */
+.zb-tab:has(> .zb-rename) > .zb-slot {
+  display: none;
+}
+.zb-dirty {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--text-muted);
+  display: none;
+}
+.zb-tab.is-dirty .zb-dirty {
+  display: block;
+}
+.zb-close {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: none;
+  border-radius: 5px;
+  background: transparent;
+  color: var(--text-muted);
+  cursor: pointer;
+  visibility: hidden;
+}
+.zb-tab.is-active .zb-close,
+.zb-tab:hover .zb-close {
+  visibility: visible;
+}
+.zb-tab.is-dirty:not(:hover) .zb-close {
+  visibility: hidden;
+}
+.zb-tab:hover .zb-dirty {
+  display: none;
+}
+.zb-close:hover {
+  background: var(--bg-hover);
+  color: var(--text);
+}
+
+/* Inline rename (14.2) and its error. */
+.zb-rename {
+  flex: 1;
+  min-width: 0;
+  height: 22px;
+  padding: 0 5px;
+  border: 1px solid var(--accent);
+  border-radius: 4px;
+  background: var(--bg);
+  color: var(--text);
+  font: inherit;
+  outline: none;
+}
+.zb-rename-error {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  z-index: var(--zb-layer-float);
+  max-width: 320px;
+  padding: 6px 10px;
+  border: 1px solid var(--spell);
+  border-radius: 6px;
+  background: var(--bg);
+  color: var(--spell);
+  font-size: var(--zb-font-ui-s);
+  white-space: normal;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.14);
+}
+
+/* Drag to reorder: the cursor shows the drag. */
+.zb-strip.is-dragging,
+.zb-strip.is-dragging * {
+  cursor: grabbing;
+}
+
+/* +, the drag area, the cog. */
+.zb-icon-button {
+  position: relative;
+  display: grid;
+  place-items: center;
+  flex: none;
+  align-self: center;
+  width: 30px;
+  height: 30px;
+  margin: 2px 2px 0;
+  padding: 0;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--text-muted);
+  cursor: pointer;
+}
+.zb-icon-button:hover {
+  background: var(--strip-hover);
+  color: var(--text);
+}
+/* The + button and the cog are in the Tab order after the active tab (19.2 Keyboard). */
+.zb-keynav .zb-icon-button:focus-visible {
+  outline: none;
+  box-shadow: inset 0 0 0 2px var(--accent);
+  color: var(--text);
+}
+.zb-icon-button svg {
+  width: 16px;
+  height: 16px;
+}
+.zb-cog {
+  margin-right: 6px;
+}
+.zb-cog-dot {
+  position: absolute;
+  top: 5px;
+  right: 5px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 2px var(--strip);
+}
+.zb-drag {
+  flex: 1;
+  min-width: 48px;
+}
+
+/* Window controls (19.3). Windows: 46 x 40 px, Segoe Fluent Icons. */
+.zb-controls {
+  display: flex;
+  flex: none;
+}
+.zb-control {
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: var(--text);
+  cursor: default;
+}
+.zb-controls-windows .zb-control {
+  width: 46px;
+  height: 40px;
+}
+.zb-glyph {
+  font-family: var(--zb-font-icons);
+  font-size: 10px;
+}
+/* is-hover and is-pressed come from the Shell (captionHover): over the maximize button a native window
+   for snap layouts takes the pointer, so :hover never fires there.
+   The hover state is a lighter grey, and a darker grey in light mode. A mix toward the text color does both. The native Windows 11 caption hover is a
+   smaller step in light mode, so light mode mixes less. */
+.zb-controls-windows {
+  --caption-hover: 12%;
+  --caption-pressed: 22%;
+}
+[data-theme='light'] .zb-controls-windows {
+  --caption-hover: 5%;
+  --caption-pressed: 10%;
+}
+.zb-controls-windows .zb-control:hover,
+.zb-controls-windows .zb-control.is-hover {
+  background: color-mix(in srgb, var(--strip), var(--text) var(--caption-hover));
+}
+.zb-controls-windows .zb-control:active,
+.zb-controls-windows .zb-control.is-pressed {
+  background: color-mix(in srgb, var(--strip), var(--text) var(--caption-pressed));
+}
+.zb-controls-windows .zb-control-close:hover {
+  background: #c42b1c;
+  color: #fff;
+}
+[data-unfocused] .zb-control {
+  color: var(--text-faint);
+}
+
+/* Linux styles: yaru (round, GNOME), breeze (KDE), neutral. */
+.zb-controls-yaru,
+.zb-controls-breeze,
+.zb-controls-neutral {
+  align-items: center;
+  gap: 8px;
+  padding: 0 10px;
+}
+.zb-control-face {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+}
+.zb-control-face svg {
+  width: 14px;
+  height: 14px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.4;
+  stroke-linecap: round;
+}
+.zb-controls-yaru .zb-control-face {
+  background: color-mix(in srgb, var(--text) 10%, transparent);
+}
+.zb-controls-yaru .zb-control:hover .zb-control-face {
+  background: color-mix(in srgb, var(--text) 18%, transparent);
+}
+.zb-controls-yaru .zb-control-close:hover .zb-control-face {
+  background: var(--zb-accent, #e95420);
+  color: #fff;
+}
+.zb-controls-breeze .zb-control:hover .zb-control-face {
+  background: color-mix(in srgb, var(--zb-accent, #3daee9) 25%, transparent);
+}
+.zb-controls-breeze .zb-control-close:hover .zb-control-face {
+  background: #da4453;
+  color: #fff;
+}
+.zb-controls-neutral .zb-control-face {
+  border-radius: 6px;
+}
+.zb-controls-neutral .zb-control:hover .zb-control-face {
+  background: var(--strip-hover);
+}
+
+/* The Linux window: rounded corners unless maximized, tiled, or full screen (19.3). */
+html[data-platform='linux'][data-title-bar='custom']:not([data-maximized]):not([data-tiled]):not([data-fullscreen]) body {
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+/* The Linux resize zones, when the window manager gives no edges (19.3). */
+.zb-edges[hidden] {
+  display: none;
+}
+.zb-edge {
+  position: fixed;
+  z-index: var(--zb-layer-edge);
+}
+.zb-edge-n,
+.zb-edge-s {
+  left: 12px;
+  right: 12px;
+  height: 6px;
+  cursor: ns-resize;
+}
+.zb-edge-n {
+  top: 0;
+}
+.zb-edge-s {
+  bottom: 0;
+}
+.zb-edge-e,
+.zb-edge-w {
+  top: 12px;
+  bottom: 12px;
+  width: 6px;
+  cursor: ew-resize;
+}
+.zb-edge-e {
+  right: 0;
+}
+.zb-edge-w {
+  left: 0;
+}
+.zb-edge-ne,
+.zb-edge-nw,
+.zb-edge-se,
+.zb-edge-sw {
+  width: 12px;
+  height: 12px;
+}
+.zb-edge-ne {
+  top: 0;
+  right: 0;
+  cursor: nesw-resize;
+}
+.zb-edge-sw {
+  bottom: 0;
+  left: 0;
+  cursor: nesw-resize;
+}
+.zb-edge-nw {
+  top: 0;
+  left: 0;
+  cursor: nwse-resize;
+}
+.zb-edge-se {
+  bottom: 0;
+  right: 0;
+  cursor: nwse-resize;
+}

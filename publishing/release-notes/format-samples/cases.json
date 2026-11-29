@@ -1,0 +1,340 @@
+{
+ "about": "Shared samples of the release-note format, whose rules R1 to R11 the README.md of this folder lists. Each parser reads every file under the name read_as. valid: the rules R1 to R10 pass (R11 only warns). release_ok: the strict release check passes for version 9.9.9. warnings: the expected warnings. values: what a valid file holds. rule: the main rule that a bad file breaks, for the reader.",
+ "release_version": "9.9.9",
+ "cases": [
+  {
+   "name": "ok-lf.md",
+   "read_as": "9.9.9.en.md",
+   "valid": true,
+   "release_ok": true,
+   "warnings": [],
+   "values": {
+    "version": "9.9.9",
+    "date": "2000-01-01",
+    "privacy_changed": false,
+    "privacy_line": null,
+    "bullets": 3
+   }
+  },
+  {
+   "name": "ok-crlf.md",
+   "read_as": "9.9.9.en.md",
+   "valid": true,
+   "release_ok": true,
+   "warnings": [],
+   "values": {
+    "version": "9.9.9",
+    "date": "2000-01-01",
+    "privacy_changed": false,
+    "privacy_line": null,
+    "bullets": 3
+   }
+  },
+  {
+   "name": "ok-bom.md",
+   "read_as": "9.9.9.en.md",
+   "valid": true,
+   "release_ok": true,
+   "warnings": [],
+   "values": {
+    "version": "9.9.9",
+    "date": "2000-01-01",
+    "privacy_changed": false,
+    "privacy_line": null,
+    "bullets": 3
+   }
+  },
+  {
+   "name": "ok-tbd.md",
+   "read_as": "9.9.9.en.md",
+   "valid": true,
+   "release_ok": false,
+   "warnings": [],
+   "values": {
+    "version": "9.9.9",
+    "date": "TBD",
+    "privacy_changed": false,
+    "privacy_line": null,
+    "bullets": 3
+   }
+  },
+  {
+   "name": "ok-privacy.md",
+   "read_as": "9.9.9.en.md",
+   "valid": true,
+   "release_ok": true,
+   "warnings": [],
+   "values": {
+    "version": "9.9.9",
+    "date": "2000-01-01",
+    "privacy_changed": true,
+    "privacy_line": "The sample texts changed. [Privacy notice](https://example.com/privacy/)",
+    "bullets": 3
+   }
+  },
+  {
+   "name": "ok-inner-quotes.md",
+   "read_as": "9.9.9.en.md",
+   "valid": true,
+   "release_ok": true,
+   "warnings": [],
+   "values": {
+    "version": "9.9.9",
+    "date": "2000-01-01",
+    "privacy_changed": true,
+    "privacy_line": "The section „Sample“ and \"Sample\" changed. [Privacy notice](https://example.com/privacy/)",
+    "bullets": 3
+   }
+  },
+  {
+   "name": "ok-continuation.md",
+   "read_as": "9.9.9.en.md",
+   "valid": true,
+   "release_ok": true,
+   "warnings": [],
+   "values": {
+    "version": "9.9.9",
+    "date": "2000-01-01",
+    "privacy_changed": false,
+    "privacy_line": null,
+    "bullets": 3
+   }
+  },
+  {
+   "name": "ok-five.md",
+   "read_as": "9.9.9.en.md",
+   "valid": true,
+   "release_ok": true,
+   "warnings": [],
+   "values": {
+    "version": "9.9.9",
+    "date": "2000-01-01",
+    "privacy_changed": false,
+    "privacy_line": null,
+    "bullets": 5
+   }
+  },
+  {
+   "name": "ok-de.md",
+   "read_as": "9.9.9.de.md",
+   "valid": true,
+   "release_ok": true,
+   "warnings": [],
+   "values": {
+    "version": "9.9.9",
+    "date": "2000-01-01",
+    "privacy_changed": false,
+    "privacy_line": null,
+    "bullets": 3
+   }
+  },
+  {
+   "name": "warn-long.md",
+   "read_as": "9.9.9.en.md",
+   "valid": true,
+   "release_ok": true,
+   "warnings": [
+    "R11"
+   ],
+   "values": {
+    "version": "9.9.9",
+    "date": "2000-01-01",
+    "privacy_changed": false,
+    "privacy_line": null,
+    "bullets": 3
+   }
+  },
+  {
+   "name": "bad-no-front.md",
+   "read_as": "9.9.9.en.md",
+   "valid": false,
+   "release_ok": false,
+   "warnings": [],
+   "rule": "R2"
+  },
+  {
+   "name": "bad-open-line.md",
+   "read_as": "9.9.9.en.md",
+   "valid": false,
+   "release_ok": false,
+   "warnings": [],
+   "rule": "R2"
+  },
+  {
+   "name": "bad-unclosed.md",
+   "read_as": "9.9.9.en.md",
+   "valid": false,
+   "release_ok": false,
+   "warnings": [],
+   "rule": "R2"
+  },
+  {
+   "name": "bad-no-space.md",
+   "read_as": "9.9.9.en.md",
+   "valid": false,
+   "release_ok": false,
+   "warnings": [],
+   "rule": "R3"
+  },
+  {
+   "name": "bad-upper-key.md",
+   "read_as": "9.9.9.en.md",
+   "valid": false,
+   "release_ok": false,
+   "warnings": [],
+   "rule": "R3"
+  },
+  {
+   "name": "bad-duplicate-key.md",
+   "read_as": "9.9.9.en.md",
+   "valid": false,
+   "release_ok": false,
+   "warnings": [],
+   "rule": "R3"
+  },
+  {
+   "name": "bad-unknown-key.md",
+   "read_as": "9.9.9.en.md",
+   "valid": false,
+   "release_ok": false,
+   "warnings": [],
+   "rule": "R4"
+  },
+  {
+   "name": "bad-missing-key.md",
+   "read_as": "9.9.9.en.md",
+   "valid": false,
+   "release_ok": false,
+   "warnings": [],
+   "rule": "R4"
+  },
+  {
+   "name": "bad-version-name.md",
+   "read_as": "9.9.9.en.md",
+   "valid": false,
+   "release_ok": false,
+   "warnings": [],
+   "rule": "R5"
+  },
+  {
+   "name": "bad-date.md",
+   "read_as": "9.9.9.en.md",
+   "valid": false,
+   "release_ok": false,
+   "warnings": [],
+   "rule": "R6"
+  },
+  {
+   "name": "bad-privacy-value.md",
+   "read_as": "9.9.9.en.md",
+   "valid": false,
+   "release_ok": false,
+   "warnings": [],
+   "rule": "R7"
+  },
+  {
+   "name": "bad-privacy-no-line.md",
+   "read_as": "9.9.9.en.md",
+   "valid": false,
+   "release_ok": false,
+   "warnings": [],
+   "rule": "R8"
+  },
+  {
+   "name": "bad-privacy-empty-line.md",
+   "read_as": "9.9.9.en.md",
+   "valid": false,
+   "release_ok": false,
+   "warnings": [],
+   "rule": "R8"
+  },
+  {
+   "name": "bad-line-with-false.md",
+   "read_as": "9.9.9.en.md",
+   "valid": false,
+   "release_ok": false,
+   "warnings": [],
+   "rule": "R8"
+  },
+  {
+   "name": "bad-quoted.md",
+   "read_as": "9.9.9.en.md",
+   "valid": false,
+   "release_ok": false,
+   "warnings": [],
+   "rule": "R9"
+  },
+  {
+   "name": "bad-single-quoted.md",
+   "read_as": "9.9.9.en.md",
+   "valid": false,
+   "release_ok": false,
+   "warnings": [],
+   "rule": "R9"
+  },
+  {
+   "name": "bad-star-bullet.md",
+   "read_as": "9.9.9.en.md",
+   "valid": false,
+   "release_ok": false,
+   "warnings": [],
+   "rule": "R10"
+  },
+  {
+   "name": "bad-plus-bullet.md",
+   "read_as": "9.9.9.en.md",
+   "valid": false,
+   "release_ok": false,
+   "warnings": [],
+   "rule": "R10"
+  },
+  {
+   "name": "bad-indented-bullet.md",
+   "read_as": "9.9.9.en.md",
+   "valid": false,
+   "release_ok": false,
+   "warnings": [],
+   "rule": "R10"
+  },
+  {
+   "name": "bad-stray-line.md",
+   "read_as": "9.9.9.en.md",
+   "valid": false,
+   "release_ok": false,
+   "warnings": [],
+   "rule": "R10"
+  },
+  {
+   "name": "bad-two-bullets.md",
+   "read_as": "9.9.9.en.md",
+   "valid": false,
+   "release_ok": false,
+   "warnings": [],
+   "rule": "R10"
+  },
+  {
+   "name": "bad-six-bullets.md",
+   "read_as": "9.9.9.en.md",
+   "valid": false,
+   "release_ok": false,
+   "warnings": [],
+   "rule": "R10"
+  },
+  {
+   "name": "bad-heading.md",
+   "read_as": "9.9.9.en.md",
+   "valid": false,
+   "release_ok": false,
+   "warnings": [],
+   "rule": "R10"
+  },
+  {
+   "name": "bad-empty-bullet.md",
+   "read_as": "9.9.9.en.md",
+   "valid": false,
+   "release_ok": false,
+   "warnings": [],
+   "rule": "R10"
+  }
+ ]
+}

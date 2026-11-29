@@ -1,0 +1,1459 @@
+{
+  "actions": [
+    {
+      "key": "tabs",
+      "command": "tabs",
+      "group": "Read",
+      "label": "List the open tabs",
+      "defaultOn": true,
+      "message": "'tabs' is turned off in Zettelblock Settings, Agent permissions. Ask the user to turn it on."
+    },
+    {
+      "key": "read",
+      "command": "read",
+      "group": "Read",
+      "label": "Read the text of a tab",
+      "defaultOn": true,
+      "message": "'read' is turned off in Zettelblock Settings, Agent permissions. Ask the user to turn it on."
+    },
+    {
+      "key": "outline",
+      "command": "outline",
+      "group": "Read",
+      "label": "Read the headings",
+      "defaultOn": true,
+      "message": "'outline' is turned off in Zettelblock Settings, Agent permissions. Ask the user to turn it on."
+    },
+    {
+      "key": "selection",
+      "command": "selection",
+      "group": "Read",
+      "label": "Read the selection",
+      "defaultOn": true,
+      "message": "'selection' is turned off in Zettelblock Settings, Agent permissions. Ask the user to turn it on."
+    },
+    {
+      "key": "settings",
+      "command": "settings",
+      "group": "Read",
+      "label": "Read the settings",
+      "defaultOn": true,
+      "message": "'settings' is turned off in Zettelblock Settings, Agent permissions. Ask the user to turn it on."
+    },
+    {
+      "key": "replace",
+      "command": "replace",
+      "group": "Edit",
+      "label": "Replace text",
+      "defaultOn": true,
+      "message": "'replace' is turned off in Zettelblock Settings, Agent permissions. Ask the user to turn it on."
+    },
+    {
+      "key": "insert",
+      "command": "insert",
+      "group": "Edit",
+      "label": "Insert text",
+      "defaultOn": true,
+      "message": "'insert' is turned off in Zettelblock Settings, Agent permissions. Ask the user to turn it on."
+    },
+    {
+      "key": "setText",
+      "command": "set-text",
+      "group": "Edit",
+      "label": "Replace the whole text",
+      "defaultOn": true,
+      "message": "'set-text' is turned off in Zettelblock Settings, Agent permissions. Ask the user to turn it on."
+    },
+    {
+      "key": "open",
+      "command": "open",
+      "group": "Navigate",
+      "label": "Open files",
+      "defaultOn": true,
+      "message": "'open' is turned off in Zettelblock Settings, Agent permissions. Ask the user to turn it on."
+    },
+    {
+      "key": "focus",
+      "command": "focus",
+      "group": "Navigate",
+      "label": "Show a tab",
+      "defaultOn": true,
+      "message": "'focus' is turned off in Zettelblock Settings, Agent permissions. Ask the user to turn it on."
+    },
+    {
+      "key": "scroll",
+      "command": "scroll",
+      "group": "Navigate",
+      "label": "Scroll",
+      "defaultOn": true,
+      "message": "'scroll' is turned off in Zettelblock Settings, Agent permissions. Ask the user to turn it on."
+    },
+    {
+      "key": "select",
+      "command": "select",
+      "group": "Navigate",
+      "label": "Move the cursor or select",
+      "defaultOn": true,
+      "message": "'select' is turned off in Zettelblock Settings, Agent permissions. Ask the user to turn it on."
+    },
+    {
+      "key": "arrange",
+      "command": "open --right",
+      "group": "Navigate",
+      "label": "Arrange panes",
+      "defaultOn": true,
+      "message": "'open --right' is turned off in Zettelblock Settings, Agent permissions. Ask the user to turn it on."
+    },
+    {
+      "key": "save",
+      "command": "save",
+      "group": "Files",
+      "label": "Save a tab",
+      "defaultOn": true,
+      "message": "'save' is turned off in Zettelblock Settings, Agent permissions. Ask the user to turn it on."
+    },
+    {
+      "key": "close",
+      "command": "close",
+      "group": "Files",
+      "label": "Close a tab",
+      "defaultOn": true,
+      "message": "'close' is turned off in Zettelblock Settings, Agent permissions. Ask the user to turn it on."
+    },
+    {
+      "key": "rename",
+      "command": "rename",
+      "group": "Files",
+      "label": "Rename a file",
+      "defaultOn": true,
+      "message": "'rename' is turned off in Zettelblock Settings, Agent permissions. Ask the user to turn it on."
+    },
+    {
+      "key": "new",
+      "command": "new",
+      "group": "Files",
+      "label": "Make a new sheet",
+      "defaultOn": true,
+      "message": "'new' is turned off in Zettelblock Settings, Agent permissions. Ask the user to turn it on."
+    },
+    {
+      "key": "set",
+      "command": "set",
+      "group": "App",
+      "label": "Change settings",
+      "defaultOn": true,
+      "message": "'set' is turned off in Zettelblock Settings, Agent permissions. Ask the user to turn it on."
+    },
+    {
+      "key": "keymap",
+      "command": "set keymap",
+      "group": "App",
+      "label": "Change keyboard shortcuts",
+      "defaultOn": false,
+      "message": "Only the user can change keyboard shortcuts while the Agent permission for them is off. Ask the user to change them in Zettelblock Settings, Shortcuts, or to turn on the permission in Settings, Agent permissions."
+    },
+    {
+      "key": "theme",
+      "command": "theme",
+      "group": "App",
+      "label": "Change the theme",
+      "defaultOn": true,
+      "message": "'theme' is turned off in Zettelblock Settings, Agent permissions. Ask the user to turn it on."
+    },
+    {
+      "key": "width",
+      "command": "width",
+      "group": "App",
+      "label": "Change the text column width",
+      "defaultOn": true,
+      "message": "'width' is turned off in Zettelblock Settings, Agent permissions. Ask the user to turn it on."
+    },
+    {
+      "key": "zoom",
+      "command": "zoom",
+      "group": "App",
+      "label": "Change the zoom",
+      "defaultOn": true,
+      "message": "'zoom' is turned off in Zettelblock Settings, Agent permissions. Ask the user to turn it on."
+    },
+    {
+      "key": "mode",
+      "command": "mode",
+      "group": "App",
+      "label": "Change the view mode of a tab",
+      "defaultOn": true,
+      "message": "'mode' is turned off in Zettelblock Settings, Agent permissions. Ask the user to turn it on."
+    },
+    {
+      "key": "window",
+      "command": "window",
+      "group": "App",
+      "label": "Show, minimize, or maximize the window",
+      "defaultOn": true,
+      "message": "'window' is turned off in Zettelblock Settings, Agent permissions. Ask the user to turn it on."
+    }
+  ],
+  "errorCode": "permissionDenied",
+  "cases": [
+    {
+      "request": {
+        "method": "ping"
+      },
+      "actions": [],
+      "allOn": {
+        "id": 1,
+        "result": {
+          "ran": "ping"
+        }
+      },
+      "allOff": {
+        "id": 1,
+        "result": {
+          "ran": "ping"
+        }
+      },
+      "appAllOff": {
+        "id": 1,
+        "result": {
+          "ran": "ping"
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "resolveTab",
+        "params": {
+          "tab": "a.md"
+        }
+      },
+      "actions": [],
+      "allOn": {
+        "id": 1,
+        "result": {
+          "ran": "resolveTab"
+        }
+      },
+      "allOff": {
+        "id": 1,
+        "result": {
+          "ran": "resolveTab"
+        }
+      },
+      "appAllOff": {
+        "id": 1,
+        "result": {
+          "ran": "resolveTab"
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "listTabs"
+      },
+      "actions": [
+        "tabs"
+      ],
+      "allOn": {
+        "id": 1,
+        "result": {
+          "ran": "listTabs"
+        }
+      },
+      "allOff": {
+        "id": 1,
+        "error": {
+          "message": "'tabs' is turned off in Zettelblock Settings, Agent permissions. Ask the user to turn it on.",
+          "code": "permissionDenied",
+          "action": "tabs"
+        }
+      },
+      "appAllOff": {
+        "id": 1,
+        "error": {
+          "message": "'tabs' is turned off in Zettelblock Settings, Agent permissions. Ask the user to turn it on.",
+          "code": "permissionDenied",
+          "action": "tabs"
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "getSettings"
+      },
+      "actions": [
+        "settings"
+      ],
+      "allOn": {
+        "id": 1,
+        "result": {
+          "ran": "getSettings"
+        }
+      },
+      "allOff": {
+        "id": 1,
+        "error": {
+          "message": "'settings' is turned off in Zettelblock Settings, Agent permissions. Ask the user to turn it on.",
+          "code": "permissionDenied",
+          "action": "settings"
+        }
+      },
+      "appAllOff": {
+        "id": 1,
+        "error": {
+          "message": "'settings' is turned off in Zettelblock Settings, Agent permissions. Ask the user to turn it on.",
+          "code": "permissionDenied",
+          "action": "settings"
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "open",
+        "params": {
+          "paths": [
+            "a.md"
+          ]
+        }
+      },
+      "actions": [
+        "open"
+      ],
+      "allOn": {
+        "id": 1,
+        "result": {
+          "ran": "open"
+        }
+      },
+      "allOff": {
+        "id": 1,
+        "error": {
+          "message": "'open' is turned off in Zettelblock Settings, Agent permissions. Ask the user to turn it on.",
+          "code": "permissionDenied",
+          "action": "open"
+        }
+      },
+      "appAllOff": {
+        "id": 1,
+        "result": {
+          "ran": "open"
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "open",
+        "params": {
+          "paths": [
+            "a.md"
+          ],
+          "place": {
+            "side": "right",
+            "tabId": "t1"
+          }
+        }
+      },
+      "actions": [
+        "arrange",
+        "open"
+      ],
+      "allOn": {
+        "id": 1,
+        "result": {
+          "ran": "open"
+        }
+      },
+      "allOff": {
+        "id": 1,
+        "error": {
+          "message": "'open --right' is turned off in Zettelblock Settings, Agent permissions. Ask the user to turn it on.",
+          "code": "permissionDenied",
+          "action": "arrange"
+        }
+      },
+      "appAllOff": {
+        "id": 1,
+        "result": {
+          "ran": "open"
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "new"
+      },
+      "actions": [
+        "new"
+      ],
+      "allOn": {
+        "id": 1,
+        "result": {
+          "ran": "new"
+        }
+      },
+      "allOff": {
+        "id": 1,
+        "error": {
+          "message": "'new' is turned off in Zettelblock Settings, Agent permissions. Ask the user to turn it on.",
+          "code": "permissionDenied",
+          "action": "new"
+        }
+      },
+      "appAllOff": {
+        "id": 1,
+        "error": {
+          "message": "'new' is turned off in Zettelblock Settings, Agent permissions. Ask the user to turn it on.",
+          "code": "permissionDenied",
+          "action": "new"
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "focusTab",
+        "params": {
+          "tabId": "t1"
+        }
+      },
+      "actions": [
+        "focus"
+      ],
+      "allOn": {
+        "id": 1,
+        "result": {
+          "ran": "focusTab"
+        }
+      },
+      "allOff": {
+        "id": 1,
+        "error": {
+          "message": "'focus' is turned off in Zettelblock Settings, Agent permissions. Ask the user to turn it on.",
+          "code": "permissionDenied",
+          "action": "focus"
+        }
+      },
+      "appAllOff": {
+        "id": 1,
+        "error": {
+          "message": "'focus' is turned off in Zettelblock Settings, Agent permissions. Ask the user to turn it on.",
+          "code": "permissionDenied",
+          "action": "focus"
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "save",
+        "params": {
+          "tabId": "t1"
+        }
+      },
+      "actions": [
+        "save"
+      ],
+      "allOn": {
+        "id": 1,
+        "result": {
+          "ran": "save"
+        }
+      },
+      "allOff": {
+        "id": 1,
+        "error": {
+          "message": "'save' is turned off in Zettelblock Settings, Agent permissions. Ask the user to turn it on.",
+          "code": "permissionDenied",
+          "action": "save"
+        }
+      },
+      "appAllOff": {
+        "id": 1,
+        "error": {
+          "message": "'save' is turned off in Zettelblock Settings, Agent permissions. Ask the user to turn it on.",
+          "code": "permissionDenied",
+          "action": "save"
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "closeTab",
+        "params": {
+          "tabId": "t1"
+        }
+      },
+      "actions": [
+        "close"
+      ],
+      "allOn": {
+        "id": 1,
+        "result": {
+          "ran": "closeTab"
+        }
+      },
+      "allOff": {
+        "id": 1,
+        "error": {
+          "message": "'close' is turned off in Zettelblock Settings, Agent permissions. Ask the user to turn it on.",
+          "code": "permissionDenied",
+          "action": "close"
+        }
+      },
+      "appAllOff": {
+        "id": 1,
+        "error": {
+          "message": "'close' is turned off in Zettelblock Settings, Agent permissions. Ask the user to turn it on.",
+          "code": "permissionDenied",
+          "action": "close"
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "rename",
+        "params": {
+          "tabId": "t1",
+          "name": "b.md"
+        }
+      },
+      "actions": [
+        "rename"
+      ],
+      "allOn": {
+        "id": 1,
+        "result": {
+          "ran": "rename"
+        }
+      },
+      "allOff": {
+        "id": 1,
+        "error": {
+          "message": "'rename' is turned off in Zettelblock Settings, Agent permissions. Ask the user to turn it on.",
+          "code": "permissionDenied",
+          "action": "rename"
+        }
+      },
+      "appAllOff": {
+        "id": 1,
+        "error": {
+          "message": "'rename' is turned off in Zettelblock Settings, Agent permissions. Ask the user to turn it on.",
+          "code": "permissionDenied",
+          "action": "rename"
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "setTheme",
+        "params": {
+          "mode": "dark"
+        }
+      },
+      "actions": [
+        "theme"
+      ],
+      "allOn": {
+        "id": 1,
+        "result": {
+          "ran": "setTheme"
+        }
+      },
+      "allOff": {
+        "id": 1,
+        "error": {
+          "message": "'theme' is turned off in Zettelblock Settings, Agent permissions. Ask the user to turn it on.",
+          "code": "permissionDenied",
+          "action": "theme"
+        }
+      },
+      "appAllOff": {
+        "id": 1,
+        "error": {
+          "message": "'theme' is turned off in Zettelblock Settings, Agent permissions. Ask the user to turn it on.",
+          "code": "permissionDenied",
+          "action": "theme"
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "setContentWidth",
+        "params": {
+          "width": 900
+        }
+      },
+      "actions": [
+        "width"
+      ],
+      "allOn": {
+        "id": 1,
+        "result": {
+          "ran": "setContentWidth"
+        }
+      },
+      "allOff": {
+        "id": 1,
+        "error": {
+          "message": "'width' is turned off in Zettelblock Settings, Agent permissions. Ask the user to turn it on.",
+          "code": "permissionDenied",
+          "action": "width"
+        }
+      },
+      "appAllOff": {
+        "id": 1,
+        "error": {
+          "message": "'width' is turned off in Zettelblock Settings, Agent permissions. Ask the user to turn it on.",
+          "code": "permissionDenied",
+          "action": "width"
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "setViewMode",
+        "params": {
+          "tabId": "t1",
+          "mode": "plain"
+        }
+      },
+      "actions": [
+        "mode"
+      ],
+      "allOn": {
+        "id": 1,
+        "result": {
+          "ran": "setViewMode"
+        }
+      },
+      "allOff": {
+        "id": 1,
+        "error": {
+          "message": "'mode' is turned off in Zettelblock Settings, Agent permissions. Ask the user to turn it on.",
+          "code": "permissionDenied",
+          "action": "mode"
+        }
+      },
+      "appAllOff": {
+        "id": 1,
+        "error": {
+          "message": "'mode' is turned off in Zettelblock Settings, Agent permissions. Ask the user to turn it on.",
+          "code": "permissionDenied",
+          "action": "mode"
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "window",
+        "params": {
+          "action": "show"
+        }
+      },
+      "actions": [
+        "window"
+      ],
+      "allOn": {
+        "id": 1,
+        "result": {
+          "ran": "window"
+        }
+      },
+      "allOff": {
+        "id": 1,
+        "error": {
+          "message": "'window' is turned off in Zettelblock Settings, Agent permissions. Ask the user to turn it on.",
+          "code": "permissionDenied",
+          "action": "window"
+        }
+      },
+      "appAllOff": {
+        "id": 1,
+        "result": {
+          "ran": "window"
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "editor",
+        "params": {
+          "tabId": "t1",
+          "op": "read"
+        }
+      },
+      "actions": [
+        "read"
+      ],
+      "allOn": {
+        "id": 1,
+        "result": {
+          "ran": "editor"
+        }
+      },
+      "allOff": {
+        "id": 1,
+        "error": {
+          "message": "'read' is turned off in Zettelblock Settings, Agent permissions. Ask the user to turn it on.",
+          "code": "permissionDenied",
+          "action": "read"
+        }
+      },
+      "appAllOff": {
+        "id": 1,
+        "error": {
+          "message": "'read' is turned off in Zettelblock Settings, Agent permissions. Ask the user to turn it on.",
+          "code": "permissionDenied",
+          "action": "read"
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "editor",
+        "params": {
+          "tabId": "t1",
+          "op": "outline"
+        }
+      },
+      "actions": [
+        "outline"
+      ],
+      "allOn": {
+        "id": 1,
+        "result": {
+          "ran": "editor"
+        }
+      },
+      "allOff": {
+        "id": 1,
+        "error": {
+          "message": "'outline' is turned off in Zettelblock Settings, Agent permissions. Ask the user to turn it on.",
+          "code": "permissionDenied",
+          "action": "outline"
+        }
+      },
+      "appAllOff": {
+        "id": 1,
+        "error": {
+          "message": "'outline' is turned off in Zettelblock Settings, Agent permissions. Ask the user to turn it on.",
+          "code": "permissionDenied",
+          "action": "outline"
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "editor",
+        "params": {
+          "tabId": "t1",
+          "op": "getSelection"
+        }
+      },
+      "actions": [
+        "selection"
+      ],
+      "allOn": {
+        "id": 1,
+        "result": {
+          "ran": "editor"
+        }
+      },
+      "allOff": {
+        "id": 1,
+        "error": {
+          "message": "'selection' is turned off in Zettelblock Settings, Agent permissions. Ask the user to turn it on.",
+          "code": "permissionDenied",
+          "action": "selection"
+        }
+      },
+      "appAllOff": {
+        "id": 1,
+        "error": {
+          "message": "'selection' is turned off in Zettelblock Settings, Agent permissions. Ask the user to turn it on.",
+          "code": "permissionDenied",
+          "action": "selection"
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "editor",
+        "params": {
+          "tabId": "t1",
+          "op": "replace"
+        }
+      },
+      "actions": [
+        "replace"
+      ],
+      "allOn": {
+        "id": 1,
+        "result": {
+          "ran": "editor"
+        }
+      },
+      "allOff": {
+        "id": 1,
+        "error": {
+          "message": "'replace' is turned off in Zettelblock Settings, Agent permissions. Ask the user to turn it on.",
+          "code": "permissionDenied",
+          "action": "replace"
+        }
+      },
+      "appAllOff": {
+        "id": 1,
+        "error": {
+          "message": "'replace' is turned off in Zettelblock Settings, Agent permissions. Ask the user to turn it on.",
+          "code": "permissionDenied",
+          "action": "replace"
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "editor",
+        "params": {
+          "tabId": "t1",
+          "op": "insert"
+        }
+      },
+      "actions": [
+        "insert"
+      ],
+      "allOn": {
+        "id": 1,
+        "result": {
+          "ran": "editor"
+        }
+      },
+      "allOff": {
+        "id": 1,
+        "error": {
+          "message": "'insert' is turned off in Zettelblock Settings, Agent permissions. Ask the user to turn it on.",
+          "code": "permissionDenied",
+          "action": "insert"
+        }
+      },
+      "appAllOff": {
+        "id": 1,
+        "error": {
+          "message": "'insert' is turned off in Zettelblock Settings, Agent permissions. Ask the user to turn it on.",
+          "code": "permissionDenied",
+          "action": "insert"
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "editor",
+        "params": {
+          "tabId": "t1",
+          "op": "setText"
+        }
+      },
+      "actions": [
+        "setText"
+      ],
+      "allOn": {
+        "id": 1,
+        "result": {
+          "ran": "editor"
+        }
+      },
+      "allOff": {
+        "id": 1,
+        "error": {
+          "message": "'set-text' is turned off in Zettelblock Settings, Agent permissions. Ask the user to turn it on.",
+          "code": "permissionDenied",
+          "action": "setText"
+        }
+      },
+      "appAllOff": {
+        "id": 1,
+        "error": {
+          "message": "'set-text' is turned off in Zettelblock Settings, Agent permissions. Ask the user to turn it on.",
+          "code": "permissionDenied",
+          "action": "setText"
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "editor",
+        "params": {
+          "tabId": "t1",
+          "op": "scrollTo"
+        }
+      },
+      "actions": [
+        "scroll"
+      ],
+      "allOn": {
+        "id": 1,
+        "result": {
+          "ran": "editor"
+        }
+      },
+      "allOff": {
+        "id": 1,
+        "error": {
+          "message": "'scroll' is turned off in Zettelblock Settings, Agent permissions. Ask the user to turn it on.",
+          "code": "permissionDenied",
+          "action": "scroll"
+        }
+      },
+      "appAllOff": {
+        "id": 1,
+        "error": {
+          "message": "'scroll' is turned off in Zettelblock Settings, Agent permissions. Ask the user to turn it on.",
+          "code": "permissionDenied",
+          "action": "scroll"
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "editor",
+        "params": {
+          "tabId": "t1",
+          "op": "setSelection"
+        }
+      },
+      "actions": [
+        "select"
+      ],
+      "allOn": {
+        "id": 1,
+        "result": {
+          "ran": "editor"
+        }
+      },
+      "allOff": {
+        "id": 1,
+        "error": {
+          "message": "'select' is turned off in Zettelblock Settings, Agent permissions. Ask the user to turn it on.",
+          "code": "permissionDenied",
+          "action": "select"
+        }
+      },
+      "appAllOff": {
+        "id": 1,
+        "error": {
+          "message": "'select' is turned off in Zettelblock Settings, Agent permissions. Ask the user to turn it on.",
+          "code": "permissionDenied",
+          "action": "select"
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "editor",
+        "params": {
+          "tabId": "t1",
+          "op": "flush"
+        }
+      },
+      "actions": [],
+      "allOn": {
+        "id": 1,
+        "result": {
+          "ran": "editor"
+        }
+      },
+      "allOff": {
+        "id": 1,
+        "result": {
+          "ran": "editor"
+        }
+      },
+      "appAllOff": {
+        "id": 1,
+        "result": {
+          "ran": "editor"
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "editor",
+        "params": {
+          "tabId": "t1",
+          "op": "noSuchOp"
+        }
+      },
+      "actions": [],
+      "allOn": {
+        "id": 1,
+        "error": {
+          "message": "Unknown op \"noSuchOp\"."
+        }
+      },
+      "allOff": {
+        "id": 1,
+        "error": {
+          "message": "Unknown op \"noSuchOp\"."
+        }
+      },
+      "appAllOff": {
+        "id": 1,
+        "error": {
+          "message": "Unknown op \"noSuchOp\"."
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "updateSettings",
+        "params": {
+          "zoom": 1.2
+        }
+      },
+      "actions": [
+        "zoom"
+      ],
+      "allOn": {
+        "id": 1,
+        "result": {
+          "ran": "updateSettings"
+        }
+      },
+      "allOff": {
+        "id": 1,
+        "error": {
+          "message": "'zoom' is turned off in Zettelblock Settings, Agent permissions. Ask the user to turn it on.",
+          "code": "permissionDenied",
+          "action": "zoom"
+        }
+      },
+      "appAllOff": {
+        "id": 1,
+        "error": {
+          "message": "'zoom' is turned off in Zettelblock Settings, Agent permissions. Ask the user to turn it on.",
+          "code": "permissionDenied",
+          "action": "zoom"
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "updateSettings",
+        "params": {
+          "mode": "dark"
+        }
+      },
+      "actions": [
+        "theme"
+      ],
+      "allOn": {
+        "id": 1,
+        "result": {
+          "ran": "updateSettings"
+        }
+      },
+      "allOff": {
+        "id": 1,
+        "error": {
+          "message": "'theme' is turned off in Zettelblock Settings, Agent permissions. Ask the user to turn it on.",
+          "code": "permissionDenied",
+          "action": "theme"
+        }
+      },
+      "appAllOff": {
+        "id": 1,
+        "error": {
+          "message": "'theme' is turned off in Zettelblock Settings, Agent permissions. Ask the user to turn it on.",
+          "code": "permissionDenied",
+          "action": "theme"
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "updateSettings",
+        "params": {
+          "name": "moos"
+        }
+      },
+      "actions": [
+        "theme"
+      ],
+      "allOn": {
+        "id": 1,
+        "result": {
+          "ran": "updateSettings"
+        }
+      },
+      "allOff": {
+        "id": 1,
+        "error": {
+          "message": "'theme' is turned off in Zettelblock Settings, Agent permissions. Ask the user to turn it on.",
+          "code": "permissionDenied",
+          "action": "theme"
+        }
+      },
+      "appAllOff": {
+        "id": 1,
+        "error": {
+          "message": "'theme' is turned off in Zettelblock Settings, Agent permissions. Ask the user to turn it on.",
+          "code": "permissionDenied",
+          "action": "theme"
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "updateSettings",
+        "params": {
+          "contentWidth": 800
+        }
+      },
+      "actions": [
+        "width"
+      ],
+      "allOn": {
+        "id": 1,
+        "result": {
+          "ran": "updateSettings"
+        }
+      },
+      "allOff": {
+        "id": 1,
+        "error": {
+          "message": "'width' is turned off in Zettelblock Settings, Agent permissions. Ask the user to turn it on.",
+          "code": "permissionDenied",
+          "action": "width"
+        }
+      },
+      "appAllOff": {
+        "id": 1,
+        "error": {
+          "message": "'width' is turned off in Zettelblock Settings, Agent permissions. Ask the user to turn it on.",
+          "code": "permissionDenied",
+          "action": "width"
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "updateSettings",
+        "params": {
+          "keymap": {
+            "save": "ctrl+s"
+          }
+        }
+      },
+      "actions": [
+        "keymap"
+      ],
+      "allOn": {
+        "id": 1,
+        "result": {
+          "ran": "updateSettings"
+        }
+      },
+      "allOff": {
+        "id": 1,
+        "error": {
+          "message": "Only the user can change keyboard shortcuts while the Agent permission for them is off. Ask the user to change them in Zettelblock Settings, Shortcuts, or to turn on the permission in Settings, Agent permissions.",
+          "code": "permissionDenied",
+          "action": "keymap"
+        }
+      },
+      "appAllOff": {
+        "id": 1,
+        "error": {
+          "message": "Only the user can change keyboard shortcuts while the Agent permission for them is off. Ask the user to change them in Zettelblock Settings, Shortcuts, or to turn on the permission in Settings, Agent permissions.",
+          "code": "permissionDenied",
+          "action": "keymap"
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "updateSettings",
+        "params": {
+          "spellcheck": {
+            "enabled": false
+          }
+        }
+      },
+      "actions": [
+        "set"
+      ],
+      "allOn": {
+        "id": 1,
+        "result": {
+          "ran": "updateSettings"
+        }
+      },
+      "allOff": {
+        "id": 1,
+        "error": {
+          "message": "'set' is turned off in Zettelblock Settings, Agent permissions. Ask the user to turn it on.",
+          "code": "permissionDenied",
+          "action": "set"
+        }
+      },
+      "appAllOff": {
+        "id": 1,
+        "error": {
+          "message": "'set' is turned off in Zettelblock Settings, Agent permissions. Ask the user to turn it on.",
+          "code": "permissionDenied",
+          "action": "set"
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "updateSettings",
+        "params": {
+          "zoom": 1.1,
+          "keymap": {}
+        }
+      },
+      "actions": [
+        "zoom",
+        "keymap"
+      ],
+      "allOn": {
+        "id": 1,
+        "result": {
+          "ran": "updateSettings"
+        }
+      },
+      "allOff": {
+        "id": 1,
+        "error": {
+          "message": "'zoom' is turned off in Zettelblock Settings, Agent permissions. Ask the user to turn it on.",
+          "code": "permissionDenied",
+          "action": "zoom"
+        }
+      },
+      "appAllOff": {
+        "id": 1,
+        "error": {
+          "message": "'zoom' is turned off in Zettelblock Settings, Agent permissions. Ask the user to turn it on.",
+          "code": "permissionDenied",
+          "action": "zoom"
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "updateSettings",
+        "params": {}
+      },
+      "actions": [
+        "set"
+      ],
+      "allOn": {
+        "id": 1,
+        "result": {
+          "ran": "updateSettings"
+        }
+      },
+      "allOff": {
+        "id": 1,
+        "error": {
+          "message": "'set' is turned off in Zettelblock Settings, Agent permissions. Ask the user to turn it on.",
+          "code": "permissionDenied",
+          "action": "set"
+        }
+      },
+      "appAllOff": {
+        "id": 1,
+        "error": {
+          "message": "'set' is turned off in Zettelblock Settings, Agent permissions. Ask the user to turn it on.",
+          "code": "permissionDenied",
+          "action": "set"
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "updateSettings",
+        "params": {
+          "agentPermissions": {
+            "replace": true
+          }
+        }
+      },
+      "actions": [
+        "set"
+      ],
+      "allOn": {
+        "id": 1,
+        "error": {
+          "message": "Only the user can change what agents may do. Ask the user to open Zettelblock Settings, Agent permissions."
+        }
+      },
+      "allOff": {
+        "id": 1,
+        "error": {
+          "message": "'set' is turned off in Zettelblock Settings, Agent permissions. Ask the user to turn it on.",
+          "code": "permissionDenied",
+          "action": "set"
+        }
+      },
+      "appAllOff": {
+        "id": 1,
+        "error": {
+          "message": "'set' is turned off in Zettelblock Settings, Agent permissions. Ask the user to turn it on.",
+          "code": "permissionDenied",
+          "action": "set"
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "updateSettings",
+        "params": {
+          "updateMode": "off"
+        }
+      },
+      "actions": [
+        "set"
+      ],
+      "allOn": {
+        "id": 1,
+        "error": {
+          "message": "Only the user can change how Zettelblock updates. Ask the user to open Zettelblock Settings, Updates."
+        }
+      },
+      "allOff": {
+        "id": 1,
+        "error": {
+          "message": "'set' is turned off in Zettelblock Settings, Agent permissions. Ask the user to turn it on.",
+          "code": "permissionDenied",
+          "action": "set"
+        }
+      },
+      "appAllOff": {
+        "id": 1,
+        "error": {
+          "message": "'set' is turned off in Zettelblock Settings, Agent permissions. Ask the user to turn it on.",
+          "code": "permissionDenied",
+          "action": "set"
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "updateSettings",
+        "params": {
+          "flashSeconds": 0
+        }
+      },
+      "actions": [
+        "set"
+      ],
+      "allOn": {
+        "id": 1,
+        "error": {
+          "message": "Only the user can turn off the highlight of agent changes. Ask the user to open Zettelblock Settings, Appearance, Advanced."
+        }
+      },
+      "allOff": {
+        "id": 1,
+        "error": {
+          "message": "'set' is turned off in Zettelblock Settings, Agent permissions. Ask the user to turn it on.",
+          "code": "permissionDenied",
+          "action": "set"
+        }
+      },
+      "appAllOff": {
+        "id": 1,
+        "error": {
+          "message": "'set' is turned off in Zettelblock Settings, Agent permissions. Ask the user to turn it on.",
+          "code": "permissionDenied",
+          "action": "set"
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "updateSettings",
+        "params": {
+          "flashSeconds": 2
+        }
+      },
+      "actions": [
+        "set"
+      ],
+      "allOn": {
+        "id": 1,
+        "result": {
+          "ran": "updateSettings"
+        }
+      },
+      "allOff": {
+        "id": 1,
+        "error": {
+          "message": "'set' is turned off in Zettelblock Settings, Agent permissions. Ask the user to turn it on.",
+          "code": "permissionDenied",
+          "action": "set"
+        }
+      },
+      "appAllOff": {
+        "id": 1,
+        "error": {
+          "message": "'set' is turned off in Zettelblock Settings, Agent permissions. Ask the user to turn it on.",
+          "code": "permissionDenied",
+          "action": "set"
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "debug",
+        "params": {
+          "action": "eval"
+        }
+      },
+      "actions": [],
+      "allOn": {
+        "id": 1,
+        "result": {
+          "ran": "debug"
+        }
+      },
+      "allOff": {
+        "id": 1,
+        "result": {
+          "ran": "debug"
+        }
+      },
+      "appAllOff": {
+        "id": 1,
+        "result": {
+          "ran": "debug"
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "noSuchMethod"
+      },
+      "actions": [],
+      "allOn": {
+        "id": 1,
+        "error": {
+          "message": "Unknown method \"noSuchMethod\".",
+          "code": "unknownMethod"
+        }
+      },
+      "allOff": {
+        "id": 1,
+        "error": {
+          "message": "Unknown method \"noSuchMethod\".",
+          "code": "unknownMethod"
+        }
+      },
+      "appAllOff": {
+        "id": 1,
+        "error": {
+          "message": "Unknown method \"noSuchMethod\".",
+          "code": "unknownMethod"
+        }
+      }
+    }
+  ]
+}

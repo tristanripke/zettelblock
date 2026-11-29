@@ -1,0 +1,43 @@
+/* The design tokens of the editor and the window UI that are not colors (the colors are in themes.css).
+   styles.css imports this file first. A page that loads a component stylesheet without styles.css links it
+   directly. */
+
+:root {
+  /* The window layers, from the lowest to the highest. Two layers with the same value tie on purpose: they
+     never show together, or the later one in the page goes on top. Values from 0 to 5 that order the parts
+     inside one component stay in the stylesheet of that component. */
+  --zb-layer-float: 50; /* a drag ghost of a table, the error under a tab name */
+  --zb-layer-card: 900; /* the first-start card and the What's new card */
+  --zb-layer-history: 950; /* the history popup */
+  --zb-layer-drop: 950; /* the drop zones of a dragged tab */
+  --zb-layer-drag: 951; /* the dragged tab */
+  --zb-layer-popup: 1000; /* Settings and the What's new popup */
+  --zb-layer-edge: 2000; /* the resize edges of the window */
+  --zb-layer-popover: 2900; /* the format bar and the link popup */
+  --zb-layer-menu: 3000; /* every menu */
+  --zb-layer-dialog: 4000; /* the dialogs of the Shell, also above Settings */
+
+  /* The fonts. The text font of the content is in themes.css, because each theme picks its own. */
+  /* The window UI font of 19.1: Segoe UI on Windows, the system font on macOS, the desktop font on Linux. The
+     serif theme keeps it for the UI. */
+  --font-ui: 'Segoe UI Variable Text', 'Segoe UI Variable', 'Segoe UI', -apple-system, BlinkMacSystemFont, Cantarell, Ubuntu,
+    'Noto Sans', system-ui, sans-serif;
+  /* Code, the plain text views and the keys. */
+  --font-mono: 'Cascadia Code', 'Cascadia Mono', Consolas, 'Courier New', monospace;
+  /* The window buttons on Windows. */
+  --zb-font-icons: 'Segoe Fluent Icons', 'Segoe MDL2 Assets';
+  /* The text sizes of the window UI. The content sizes follow the zoom (--font-size in styles.css). */
+  --zb-font-ui-xs: 11.5px;
+  --zb-font-ui-s: 12px;
+  --zb-font-ui-m: 12.5px;
+  --zb-font-ui-l: 13px;
+
+  /* The durations of the transitions and animations of the window UI. The highlight of outside and agent
+     changes has its own setting (--zb-flash-duration). */
+  --zb-duration-xs: 100ms; /* the backdrop of a dialog */
+  --zb-duration-s: 120ms; /* hovers, switches, and most fades and rises */
+  --zb-duration-m: 140ms; /* the Settings popup, the drop zones of a dragged tab */
+  --zb-duration-l: 160ms; /* the first-start card and the What's new card */
+  --zb-duration-xl: 200ms; /* the bar of a download */
+  --zb-duration-highlight: 400ms; /* a row that the Settings search shows */
+}

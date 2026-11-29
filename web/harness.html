@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Zettelblock Harness</title>
+    <link rel="stylesheet" href="./harness/harness.css" />
+  </head>
+  <body class="harness">
+    <div id="stage"><div id="app"></div></div>
+    <aside id="panel">
+      <header class="panel-head">
+        <h1>Zettelblock harness</h1>
+        <button id="open-settings" title="Open the settings popup, like the cog of the app (19.5)">Settings</button>
+        <button id="gallery-open" title="Show the sample in all themes and modes">Theme gallery</button>
+      </header>
+
+      <section class="quick">
+        <div class="tiles" id="tiles"></div>
+        <div class="row">
+          <div class="seg" id="mode"><button data-mode="light">Light</button><button data-mode="dark">Dark</button></div>
+          <label title="Constrain the editor to about 600 px"><input id="narrow" type="checkbox" /> Narrow window</label>
+        </div>
+        <div class="row">
+          <label class="width">Width <input id="width" type="range" min="400" max="1400" step="10" value="750" /><span id="width-value">750</span></label>
+          <button id="width-full">Full</button>
+        </div>
+        <div class="row" title="Stands in for the View as menu of the tab (ARCHITECTURE.md 17.3)">
+          View as
+          <div class="seg" id="view-as"><button data-view="markdown">Markdown</button><button data-view="plain">Plain text</button><button data-view="table">Table</button></div>
+          <span id="view-as-note" class="value"></span>
+        </div>
+        <div class="row">
+          <label><input id="spellcheck" type="checkbox" checked /> Spell check</label>
+          <span id="langs"></span>
+        </div>
+        <details>
+          <summary>Color overrides</summary>
+          <div class="row colors" id="colors"></div>
+          <div class="row swatches" id="swatches" title="Chrome colors from the palette message"></div>
+        </details>
+      </section>
+
+      <div class="panel-scroll">
+        <details open id="shell-section">
+          <summary>Shell (19.4)</summary>
+          <div class="row" title="The Shell that the page plays. Host only: host and the settings, but no window UI. No host: a Shell that sends no host message.">
+            Shell
+            <div class="seg" id="shell-kind"><button data-shell="tauri">Tauri</button><button data-shell="host-only">Host only</button><button data-shell="none">No host</button></div>
+            <label>Platform <select id="platform"></select></label>
+          </div>
+          <div class="row" id="win-flags" title="Fake windowState changes">
+            <label><input type="checkbox" data-flag="maximized" /> Maximized</label>
+            <label><input type="checkbox" data-flag="focused" /> Focused</label>
+            <label><input type="checkbox" data-flag="fullscreen" /> Full screen</label>
+            <label><input type="checkbox" data-flag="tiled" /> Tiled</label>
+          </div>
+          <div class="row">
+            <label title="Open, Save As, and the folder picker answer as if the user pressed Cancel"><input type="checkbox" id="cancel-dialogs" /> Dialogs cancel</label>
+            <button id="send-tabstate">Send tabState</button>
+            <button id="transport-test" title="Check shellCall, shellReply, host, windowState, and tabState">Transport test</button>
+          </div>
+          <div class="report shell-report" id="shell-state"></div>
+          <div class="report shell-report" id="shell-test"></div>
+        </details>
+
+        <details open id="panes-section">
+          <summary>Panes</summary>
+          <div class="row" title="The active tab moves to a new pane. You can also drag a tab onto a pane edge, its center or a tab bar. Esc cancels.">
+            <button id="pane-right">Split right</button>
+            <button id="pane-down">Split down</button>
+            <button id="pane-reset">One pane</button>
+          </div>
+          <div class="row" title="A file dragged in from outside the window, along a path over the panes, then dropped. A real file drag needs the Shell's events.">
+            <button id="pane-file-edge">File drag: to an edge</button>
+            <button id="pane-file-tour">File drag: slow tour</button>
+          </div>
+          <div class="report" id="pane-state"></div>
+        </details>
+
+        <details open id="whatsnew-section">
+          <summary>What's new (19.5)</summary>
+          <div class="row" title="Starts the editor as the first start after an update from 0.9.0 to 1.0.0, with the real notes of publishing/release-notes">
+            <button id="wn-update">Update from 0.9.0</button>
+            <div class="seg" id="wn-lang"><button data-lang="en">EN</button><button data-lang="de">DE</button></div>
+          </div>
+          <div class="row">
+            <label title="The same notes with privacy_changed: true and a sample privacy_line. The note then shows on every start until the user opens its Privacy notice link or closes it."><input type="checkbox" id="wn-privacy" /> Privacy notice changed</label>
+            <label title="A build with no promo files or images: only the release notes show."><input type="checkbox" id="wn-no-promo" /> No promo</label>
+            <button id="wn-restart" title="A later start of 1.0.0, with no update">Next start</button>
+            <button id="wn-reset" title="Back to the harness version 0.1.0 and its own notes">Reset</button>
+          </div>
+          <div class="report" id="wn-state">Settings, About, What's new shows the card again after "Update from 0.9.0".</div>
+        </details>
+
+        <details open>
+          <summary>Decisions</summary>
+          <div id="decisions"></div>
+        </details>
+
+        <details>
+          <summary>Dev tools</summary>
+          <h2>Tabs</h2>
+          <div class="row" id="tabs"></div>
+          <div class="row"><button id="new-doc">New untitled</button><button id="save-as">Save As (simulate)</button><button id="restore-test" title="Capture the view state, reopen the tab with it, and compare">Restart restore test</button></div>
+          <h2>External change</h2>
+          <div class="row">
+            <button id="ext-above">Above viewport</button>
+            <button id="ext-below">Below viewport</button>
+            <button id="ext-cursor">At cursor</button>
+            <button id="ext-delete-above">Delete above</button>
+            <button id="ext-stream">Agent stream (5 s)</button>
+            <button id="ext-table" title="Change the Notes cell of the Links row in the first table">Table cell</button>
+          </div>
+          <div id="anchor-report" class="report"></div>
+          <h2>Agent requests</h2>
+          <div class="row">
+            <button id="op-read">read</button>
+            <button id="op-outline">outline</button>
+            <button id="op-replace">replace</button>
+            <button id="op-insert">insert at cursor</button>
+            <button id="op-scroll">scrollTo heading</button>
+            <button id="op-flush">flush</button>
+          </div>
+          <h2>Keymap</h2>
+          <textarea id="keymap" rows="4" spellcheck="false"></textarea>
+          <div class="row"><button id="keymap-send">Send keymap</button><button id="keymap-reset">Defaults</button></div>
+          <h2>Fake spell checker</h2>
+          <div class="report" id="spell-state"></div>
+        </details>
+
+        <details>
+          <summary>Shell features (see the app)</summary>
+          <ul class="shell-list">
+            <li>Tab strip in the title bar: drag to reorder, middle-click closes, dot for unsaved edits</li>
+            <li>Settings popup (cog, Ctrl+Comma): mode, theme tiles, colors, zoom, spell check languages, new sheets, keyboard shortcuts</li>
+            <li>Zoom 50 to 200 % (Ctrl+Plus, Ctrl+Minus, Ctrl+0, Ctrl+wheel)</li>
+            <li>Logo and window chrome, snap layouts</li>
+            <li>New sheets (Ctrl+N creates Untitled.md), rename by double-click on a tab</li>
+            <li>Tab menu "View as": Markdown, Plain text, Table. Ctrl+O filter and "Open with" for text, logs, data, config, CSV, and TSV</li>
+            <li>Disk watch, autosave, single instance, control channel, MCP tools, CLI</li>
+          </ul>
+        </details>
+
+        <details open class="log-section">
+          <summary>Messages from the Editor <button id="clear-log" class="small">Clear</button></summary>
+          <ol id="log"></ol>
+        </details>
+      </div>
+    </aside>
+
+    <div id="gallery" hidden>
+      <div class="gallery-head"><strong>Theme gallery</strong><span>All themes in light and dark mode. Each preview is a live editor.</span><button id="gallery-close">Close</button></div>
+      <div class="gallery-grid" id="gallery-grid"></div>
+    </div>
+    <script type="module" src="./harness/harness.ts"></script>
+  </body>
+</html>

@@ -1,0 +1,54 @@
+-- start
+doc "Text above\n\n| Name | Kind | Note |\n| --- | :-: | --: |\n| one | **bold** | `code` |\n| two | [link](https://example.com) | a \\| pipe |\n| three | <b>html</b> | aVeryLongWordThatHasNoBreakAnywhereInItAtAll |\n| short |\n\nText below\n"
+main 0-0
+grid 5 rows, 3 columns
+cell closed
+selected none
+focus none
+-- click 1,0
+main 57-57
+cell 1,0 "one" at 0-0
+focus cell
+-- Escape
+cell closed
+selected rows 1-1, columns 0-0
+focus table
+-- ArrowRight on the cells with Shift
+selected rows 1-1, columns 0-1
+-- ArrowDown on the cells with Shift
+selected rows 1-2, columns 0-1
+-- c on the cells with Ctrl
+clipboard "one\t**bold**\ntwo\t[link](https://example.com)"
+-- Delete on the cells
+doc "Text above\n\n| Name | Kind | Note |\n| --- | :-: | --: |\n|  |  | `code` |\n|  |  | a \\| pipe |\n| three | <b>html</b> | aVeryLongWordThatHasNoBreakAnywhereInItAtAll |\n| short |\n\nText below\n"
+clipboard "one\t**bold**\ntwo\t[link](https://example.com)"
+-- a on the cells with Ctrl
+selected rows 0-4, columns 0-2
+clipboard "one\t**bold**\ntwo\t[link](https://example.com)"
+-- ArrowUp on the cells
+selected rows 3-3, columns 2-2
+clipboard "one\t**bold**\ntwo\t[link](https://example.com)"
+-- x on the cells with Ctrl
+doc "Text above\n\n| Name | Kind | Note |\n| --- | :-: | --: |\n|  |  | `code` |\n|  |  | a \\| pipe |\n| three | <b>html</b> |  |\n| short |\n\nText below\n"
+clipboard "aVeryLongWordThatHasNoBreakAnywhereInItAtAll"
+-- z on the cells with Ctrl
+doc "Text above\n\n| Name | Kind | Note |\n| --- | :-: | --: |\n|  |  | `code` |\n|  |  | a \\| pipe |\n| three | <b>html</b> | aVeryLongWordThatHasNoBreakAnywhereInItAtAll |\n| short |\n\nText below\n"
+cell 1,0 "" at 0-0
+selected none
+focus cell
+clipboard "aVeryLongWordThatHasNoBreakAnywhereInItAtAll"
+-- Escape
+cell closed
+selected rows 1-1, columns 0-0
+focus table
+clipboard "aVeryLongWordThatHasNoBreakAnywhereInItAtAll"
+-- ArrowDown on the cells
+selected rows 2-2, columns 0-0
+clipboard "aVeryLongWordThatHasNoBreakAnywhereInItAtAll"
+-- Q on the cells
+doc "Text above\n\n| Name | Kind | Note |\n| --- | :-: | --: |\n|  |  | `code` |\n| Q |  | a \\| pipe |\n| three | <b>html</b> | aVeryLongWordThatHasNoBreakAnywhereInItAtAll |\n| short |\n\nText below\n"
+main 75-75
+cell 2,0 "Q" at 1-1
+selected none
+focus cell
+clipboard "aVeryLongWordThatHasNoBreakAnywhereInItAtAll"

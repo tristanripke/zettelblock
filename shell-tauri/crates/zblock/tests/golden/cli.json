@@ -1,0 +1,1115 @@
+[
+  {
+    "args": [
+      "--version"
+    ],
+    "stdin": null,
+    "exit": 0,
+    "stdout": "<version>\n",
+    "stderr": "",
+    "requests": []
+  },
+  {
+    "args": [
+      "help"
+    ],
+    "stdin": null,
+    "exit": 0,
+    "stdout": "zblock: command line for Zettelblock, the markdown editor.\n\nUsage:\n  zblock open <files...> [--create] [--no-focus] [--mode markdown|plain|table]\n                                                  Open files as tabs, in a view mode if given.\n  zblock open <files...> --right|--left|--above|--below <tab>\n                                                  Make a pane beside that open tab. An open file moves there.\n  zblock open <files...> --with <tab>              Join the pane of that open tab. An open file moves there.\n  zblock new [file]                                Make a new sheet (an empty file).\n  zblock tabs                                      List the open tabs and their view modes.\n  zblock panes                                     Print the panes: the place of each, its tabs, and the tab it shows.\n  zblock mode [tab] <markdown|plain|table>         Set the view mode of a tab.\n  zblock read [tab]                                Print the text of a tab.\n  zblock save [tab]                                Save a tab to its file.\n  zblock close <tab>                               Close a tab (it saves first).\n  zblock focus <tab>                               Show a tab.\n  zblock rename <tab> <name>                       Rename the file of a tab (a file name, not a path).\n  zblock outline [tab]                             List the headings with their line numbers.\n  zblock selection [tab]                           Print the selection: anchor, head, and the selected text.\n  zblock select [tab] <line[:col]> [<line[:col]>]  Move the cursor, or select from the first to the second place.\n  zblock scroll [tab] --line <n> | --heading <text>\n                                                  Scroll to a line or a heading.\n  zblock replace [tab] --old <file> --new <file> [--all]\n                                                  Replace text. It must match exactly. --all replaces every match.\n  zblock insert [tab] [--at start|end|cursor|<line[:col]>] [--file <file>]\n                                                  Insert text (default: at the cursor).\n  zblock set-text [tab] [--file <file>]            Replace the whole text. Only the changed parts change.\n  zblock set <key> <value>                         Change one setting, for example: set colors.links blue,\n                                                  set spellcheck off, set keymap.closeTab ctrl+alt+w,\n                                                  set flashSeconds 3 (0 or off: no highlight).\n  zblock set --file <file>                         Change several settings from a JSON object.\n  zblock theme [system|light|dark] [blatt|papier|moos|tinte]\n                                                  Set the theme mode, the theme, or both.\n  zblock width <px|full>                           Set the text column width (400 px or more).\n  zblock zoom <percent>                            Set the zoom of the text, 50 to 200 (10 % steps).\n  zblock settings                                  Print the settings.\n  zblock window <show|activate|minimize|maximize|restore>\n  zblock connect [--claude] [--codex] [--opencode] [--all] [--remove]\n                                                  Install the Zettelblock skill for coding agents (no option: show the state).\n  zblock connect --print                           Print the skill (SKILL.md) for another agent.\n  zblock mcp                                       Run the MCP server on stdio, for apps without a terminal.\n  zblock --version                                 Print the version.\n  zblock help                                      Print this text.\n\nA tab is a tab id or a file path. The default is the focused tab: the tab that shows in the\nactive pane, where the user is working. A window has up to 3 panes across and 3 down.\nText for replace, insert, set-text, and set --file comes from a file or from stdin (- or no --file),\nnever from an argument. Thus multi-line markdown with quotes, backticks, and backslashes stays\nexact. The text is UTF-8. A BOM goes away, and CRLF becomes LF. Edits keep the cursor of the user.\nFile types: markdown (.md and more), plain text and logs (.txt, .log), data and config\n(.json, .yaml, .toml, .ini, .xml), and CSV or TSV (.csv, .tsv). The view modes are markdown\n(live preview), plain (the text as it is), and table (only .csv and .tsv). Zettelblock is not a code editor.\nAdd --json to print the raw JSON result.\nWith --json, zblock also prints an error that has a code as JSON on stdout.\nZettelblock starts by itself when it does not run.\nEnvironment: ZETTELBLOCK_APP_DIR is the folder of the Zettelblock program (default: the folder of zblock).\nZETTELBLOCK_INSTANCE selects a separate development instance with its own pipe and settings.\nExit code: 0 on success, 1 on error, 3 when the user turned the action off in\nZettelblock Settings, Agent permissions. Do not retry then. Ask the user to turn it on.\n",
+    "stderr": "",
+    "requests": []
+  },
+  {
+    "args": [
+      "tabs"
+    ],
+    "stdin": null,
+    "exit": 0,
+    "stdout": "* t1  a.md  [markdown]  <cwd>/a.md\n  t2  b.txt  [plain] (unsaved)  <cwd>/b.txt\n",
+    "stderr": "",
+    "requests": [
+      {
+        "method": "listTabs",
+        "params": {}
+      }
+    ]
+  },
+  {
+    "args": [
+      "tabs",
+      "--json"
+    ],
+    "stdin": null,
+    "exit": 0,
+    "stdout": "{\"tabs\":[{\"tabId\":\"t1\",\"path\":\"<cwd>/a.md\",\"title\":\"a.md\",\"dirty\":false,\"active\":true,\"deletedOnDisk\":false,\"mode\":\"markdown\",\"tooLarge\":false,\"pane\":\"left\",\"showing\":true},{\"tabId\":\"t2\",\"path\":\"<cwd>/b.txt\",\"title\":\"b.txt\",\"dirty\":true,\"active\":false,\"deletedOnDisk\":false,\"mode\":\"plain\",\"tooLarge\":false,\"pane\":\"right\",\"showing\":true}],\"activeTabId\":\"t1\",\"panes\":[{\"position\":\"left\",\"active\":true,\"showingTabId\":\"t1\",\"tabIds\":[\"t1\"]},{\"position\":\"right\",\"active\":false,\"showingTabId\":\"t2\",\"tabIds\":[\"t2\"]}],\"collapsed\":false}\n",
+    "stderr": "",
+    "requests": [
+      {
+        "method": "listTabs",
+        "params": {}
+      }
+    ]
+  },
+  {
+    "args": [
+      "panes"
+    ],
+    "stdin": null,
+    "exit": 0,
+    "stdout": "left (active pane)\n  * t1  a.md  [markdown]  <cwd>/a.md  (showing)\nright\n    t2  b.txt  [plain] (unsaved)  <cwd>/b.txt  (showing)\n",
+    "stderr": "",
+    "requests": [
+      {
+        "method": "listTabs",
+        "params": {}
+      }
+    ]
+  },
+  {
+    "args": [
+      "open",
+      "a.md",
+      "b.txt"
+    ],
+    "stdin": null,
+    "exit": 0,
+    "stdout": "opened t3  a.md  [markdown]  <cwd>/a.md\nopened t4  b.txt  [markdown]  <cwd>/b.txt\n",
+    "stderr": "",
+    "requests": [
+      {
+        "method": "open",
+        "params": {
+          "paths": [
+            "<cwd>/a.md",
+            "<cwd>/b.txt"
+          ],
+          "create": false,
+          "focus": true
+        }
+      }
+    ]
+  },
+  {
+    "args": [
+      "open",
+      "c.md",
+      "--create",
+      "--no-focus",
+      "--mode",
+      "plain"
+    ],
+    "stdin": null,
+    "exit": 0,
+    "stdout": "opened t3  c.md  [plain]  <cwd>/c.md\n",
+    "stderr": "",
+    "requests": [
+      {
+        "method": "open",
+        "params": {
+          "paths": [
+            "<cwd>/c.md"
+          ],
+          "create": true,
+          "focus": false,
+          "mode": "plain"
+        }
+      }
+    ]
+  },
+  {
+    "args": [
+      "open",
+      "c.md",
+      "--right",
+      "a.md"
+    ],
+    "stdin": null,
+    "exit": 0,
+    "stdout": "opened t3  c.md  [markdown]  <cwd>/c.md\n",
+    "stderr": "",
+    "requests": [
+      {
+        "method": "resolveTab",
+        "params": {
+          "tabId": "a.md"
+        }
+      },
+      {
+        "method": "open",
+        "params": {
+          "paths": [
+            "<cwd>/c.md"
+          ],
+          "create": false,
+          "focus": true,
+          "place": {
+            "side": "right",
+            "path": "<cwd>/a.md"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "args": [
+      "open",
+      "c.md",
+      "--with",
+      "t2"
+    ],
+    "stdin": null,
+    "exit": 0,
+    "stdout": "opened t3  c.md  [markdown]  <cwd>/c.md\n",
+    "stderr": "",
+    "requests": [
+      {
+        "method": "resolveTab",
+        "params": {
+          "tabId": "t2"
+        }
+      },
+      {
+        "method": "open",
+        "params": {
+          "paths": [
+            "<cwd>/c.md"
+          ],
+          "create": false,
+          "focus": true,
+          "place": {
+            "side": "with",
+            "tabId": "t2"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "args": [
+      "new",
+      "n.md"
+    ],
+    "stdin": null,
+    "exit": 0,
+    "stdout": "new t9  n.md  [markdown]  <cwd>/n.md\n",
+    "stderr": "",
+    "requests": [
+      {
+        "method": "new",
+        "params": {
+          "path": "<cwd>/n.md"
+        }
+      }
+    ]
+  },
+  {
+    "args": [
+      "mode",
+      "plain"
+    ],
+    "stdin": null,
+    "exit": 0,
+    "stdout": "mode t1  a.md  [plain]  <cwd>/a.md\n",
+    "stderr": "zblock: no tab named, used the focused tab: t1  a.md  <cwd>/a.md\n",
+    "requests": [
+      {
+        "method": "resolveTab",
+        "params": {}
+      },
+      {
+        "method": "setViewMode",
+        "params": {
+          "tabId": "t1",
+          "mode": "plain"
+        }
+      }
+    ]
+  },
+  {
+    "args": [
+      "mode",
+      "b.txt",
+      "markdown"
+    ],
+    "stdin": null,
+    "exit": 0,
+    "stdout": "mode t2  b.txt  [markdown]  <cwd>/b.txt\n",
+    "stderr": "",
+    "requests": [
+      {
+        "method": "resolveTab",
+        "params": {
+          "tabId": "b.txt"
+        }
+      },
+      {
+        "method": "resolveTab",
+        "params": {
+          "path": "<cwd>/b.txt"
+        }
+      },
+      {
+        "method": "setViewMode",
+        "params": {
+          "tabId": "t2",
+          "mode": "markdown"
+        }
+      }
+    ]
+  },
+  {
+    "args": [
+      "read"
+    ],
+    "stdin": null,
+    "exit": 0,
+    "stdout": "# Title\n\nSome text.\n",
+    "stderr": "zblock: no tab named, used the focused tab: t1  a.md  <cwd>/a.md\n",
+    "requests": [
+      {
+        "method": "resolveTab",
+        "params": {}
+      },
+      {
+        "method": "editor",
+        "params": {
+          "tabId": "t1",
+          "op": "read",
+          "args": {}
+        }
+      }
+    ]
+  },
+  {
+    "args": [
+      "read",
+      "b.txt",
+      "--json"
+    ],
+    "stdin": null,
+    "exit": 0,
+    "stdout": "{\"text\":\"# Title\\n\\nSome text.\\n\"}\n",
+    "stderr": "",
+    "requests": [
+      {
+        "method": "resolveTab",
+        "params": {
+          "tabId": "b.txt"
+        }
+      },
+      {
+        "method": "resolveTab",
+        "params": {
+          "path": "<cwd>/b.txt"
+        }
+      },
+      {
+        "method": "editor",
+        "params": {
+          "tabId": "t2",
+          "op": "read",
+          "args": {}
+        }
+      }
+    ]
+  },
+  {
+    "args": [
+      "save"
+    ],
+    "stdin": null,
+    "exit": 0,
+    "stdout": "saved t1\n",
+    "stderr": "zblock: no tab named, used the focused tab: t1  a.md  <cwd>/a.md\n",
+    "requests": [
+      {
+        "method": "resolveTab",
+        "params": {}
+      },
+      {
+        "method": "editor",
+        "params": {
+          "tabId": "t1",
+          "op": "flush",
+          "args": {}
+        }
+      },
+      {
+        "method": "save",
+        "params": {
+          "tabId": "t1"
+        }
+      }
+    ]
+  },
+  {
+    "args": [
+      "close",
+      "b.txt"
+    ],
+    "stdin": null,
+    "exit": 0,
+    "stdout": "closed t2\n",
+    "stderr": "",
+    "requests": [
+      {
+        "method": "resolveTab",
+        "params": {
+          "tabId": "b.txt"
+        }
+      },
+      {
+        "method": "resolveTab",
+        "params": {
+          "path": "<cwd>/b.txt"
+        }
+      },
+      {
+        "method": "closeTab",
+        "params": {
+          "tabId": "t2"
+        }
+      }
+    ]
+  },
+  {
+    "args": [
+      "focus",
+      "t2"
+    ],
+    "stdin": null,
+    "exit": 0,
+    "stdout": "focused t2\n",
+    "stderr": "",
+    "requests": [
+      {
+        "method": "resolveTab",
+        "params": {
+          "tabId": "t2"
+        }
+      },
+      {
+        "method": "focusTab",
+        "params": {
+          "tabId": "t2"
+        }
+      }
+    ]
+  },
+  {
+    "args": [
+      "rename",
+      "a.md",
+      "z.md"
+    ],
+    "stdin": null,
+    "exit": 0,
+    "stdout": "renamed t1  z.md  [markdown]  <cwd>/z.md\n",
+    "stderr": "",
+    "requests": [
+      {
+        "method": "resolveTab",
+        "params": {
+          "tabId": "a.md"
+        }
+      },
+      {
+        "method": "resolveTab",
+        "params": {
+          "path": "<cwd>/a.md"
+        }
+      },
+      {
+        "method": "rename",
+        "params": {
+          "tabId": "t1",
+          "name": "z.md"
+        }
+      }
+    ]
+  },
+  {
+    "args": [
+      "outline"
+    ],
+    "stdin": null,
+    "exit": 0,
+    "stdout": "    1  # Title\n    5  ## Second\n",
+    "stderr": "zblock: no tab named, used the focused tab: t1  a.md  <cwd>/a.md\n",
+    "requests": [
+      {
+        "method": "resolveTab",
+        "params": {}
+      },
+      {
+        "method": "editor",
+        "params": {
+          "tabId": "t1",
+          "op": "outline",
+          "args": {}
+        }
+      }
+    ]
+  },
+  {
+    "args": [
+      "selection"
+    ],
+    "stdin": null,
+    "exit": 0,
+    "stdout": "anchor 3:1  head 3:5\nSome\n",
+    "stderr": "zblock: no tab named, used the focused tab: t1  a.md  <cwd>/a.md\n",
+    "requests": [
+      {
+        "method": "resolveTab",
+        "params": {}
+      },
+      {
+        "method": "editor",
+        "params": {
+          "tabId": "t1",
+          "op": "getSelection",
+          "args": {}
+        }
+      }
+    ]
+  },
+  {
+    "args": [
+      "select",
+      "3:1",
+      "3:5"
+    ],
+    "stdin": null,
+    "exit": 0,
+    "stdout": "selected 3:1 to 3:5\n",
+    "stderr": "zblock: no tab named, used the focused tab: t1  a.md  <cwd>/a.md\n",
+    "requests": [
+      {
+        "method": "resolveTab",
+        "params": {}
+      },
+      {
+        "method": "editor",
+        "params": {
+          "tabId": "t1",
+          "op": "setSelection",
+          "args": {
+            "anchor": {
+              "line": 3,
+              "column": 1
+            },
+            "head": {
+              "line": 3,
+              "column": 5
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "args": [
+      "scroll",
+      "--heading",
+      "Second"
+    ],
+    "stdin": null,
+    "exit": 0,
+    "stdout": "scrolled to line 5\n",
+    "stderr": "zblock: no tab named, used the focused tab: t1  a.md  <cwd>/a.md\n",
+    "requests": [
+      {
+        "method": "resolveTab",
+        "params": {}
+      },
+      {
+        "method": "editor",
+        "params": {
+          "tabId": "t1",
+          "op": "scrollTo",
+          "args": {
+            "heading": "Second"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "args": [
+      "scroll",
+      "--line",
+      "5"
+    ],
+    "stdin": null,
+    "exit": 0,
+    "stdout": "scrolled to line 5\n",
+    "stderr": "zblock: no tab named, used the focused tab: t1  a.md  <cwd>/a.md\n",
+    "requests": [
+      {
+        "method": "resolveTab",
+        "params": {}
+      },
+      {
+        "method": "editor",
+        "params": {
+          "tabId": "t1",
+          "op": "scrollTo",
+          "args": {
+            "line": 5
+          }
+        }
+      }
+    ]
+  },
+  {
+    "args": [
+      "replace",
+      "--old",
+      "old.txt",
+      "--new",
+      "new.txt"
+    ],
+    "stdin": null,
+    "exit": 0,
+    "stdout": "replaced 1\n",
+    "stderr": "zblock: no tab named, used the focused tab: t1  a.md  <cwd>/a.md\n",
+    "requests": [
+      {
+        "method": "resolveTab",
+        "params": {}
+      },
+      {
+        "method": "editor",
+        "params": {
+          "tabId": "t1",
+          "op": "replace",
+          "args": {
+            "oldText": "Some text.",
+            "newText": "Other text.",
+            "replaceAll": false
+          }
+        }
+      }
+    ]
+  },
+  {
+    "args": [
+      "replace",
+      "--old",
+      "-",
+      "--new",
+      "new.txt",
+      "--all"
+    ],
+    "stdin": "Some text.",
+    "exit": 0,
+    "stdout": "replaced 1\n",
+    "stderr": "zblock: no tab named, used the focused tab: t1  a.md  <cwd>/a.md\n",
+    "requests": [
+      {
+        "method": "resolveTab",
+        "params": {}
+      },
+      {
+        "method": "editor",
+        "params": {
+          "tabId": "t1",
+          "op": "replace",
+          "args": {
+            "oldText": "Some text.",
+            "newText": "Other text.",
+            "replaceAll": true
+          }
+        }
+      }
+    ]
+  },
+  {
+    "args": [
+      "insert",
+      "--at",
+      "end",
+      "--file",
+      "new.txt"
+    ],
+    "stdin": null,
+    "exit": 0,
+    "stdout": "inserted 11 characters\n",
+    "stderr": "zblock: no tab named, used the focused tab: t1  a.md  <cwd>/a.md\n",
+    "requests": [
+      {
+        "method": "resolveTab",
+        "params": {}
+      },
+      {
+        "method": "editor",
+        "params": {
+          "tabId": "t1",
+          "op": "insert",
+          "args": {
+            "text": "Other text.",
+            "at": "end"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "args": [
+      "insert",
+      "--at",
+      "2:1"
+    ],
+    "stdin": "From stdin.\r\n",
+    "exit": 0,
+    "stdout": "inserted 12 characters\n",
+    "stderr": "zblock: no tab named, used the focused tab: t1  a.md  <cwd>/a.md\n",
+    "requests": [
+      {
+        "method": "resolveTab",
+        "params": {}
+      },
+      {
+        "method": "editor",
+        "params": {
+          "tabId": "t1",
+          "op": "insert",
+          "args": {
+            "text": "From stdin.\n",
+            "at": {
+              "line": 2,
+              "column": 1
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "args": [
+      "set-text",
+      "--file",
+      "new.txt"
+    ],
+    "stdin": null,
+    "exit": 0,
+    "stdout": "set the text of t1 (11 characters)\n",
+    "stderr": "zblock: no tab named, used the focused tab: t1  a.md  <cwd>/a.md\n",
+    "requests": [
+      {
+        "method": "resolveTab",
+        "params": {}
+      },
+      {
+        "method": "editor",
+        "params": {
+          "tabId": "t1",
+          "op": "setText",
+          "args": {
+            "text": "Other text."
+          }
+        }
+      }
+    ]
+  },
+  {
+    "args": [
+      "set",
+      "colors.links",
+      "blue"
+    ],
+    "stdin": null,
+    "exit": 0,
+    "stdout": "mode          light\ntheme         moos\nzoom          100 %\nspellcheck    on  en-GB, en-US, de-DE\nshowLogo      on\nformatToolbar on\nlineNumbers   off\nwordCount     off\nrenderHtml    on\nwhatsNew      on\ncontentWidth  900.0 px\nflashSeconds  2 s\ncolor links    theme\ncolor headings theme\ncolor bold     theme\ncolor italic   theme\ncolor highlight theme\ncolor code     theme\ncolor flash    theme\nnewSheet      ask  <home>/Documents/Zettelblock\nkey newTab           ctrl+n\nkey openFiles        ctrl+o\nkey save             ctrl+s\nkey saveAs           ctrl+shift+s\nkey closeTab         ctrl+w\nkey reopenClosedTab  ctrl+shift+t\nkey nextTab          ctrl+tab\nkey previousTab      ctrl+shift+tab\nkey settings         ctrl+comma\nkey zoomIn           ctrl+plus\nkey zoomOut          ctrl+minus\nkey zoomReset        ctrl+0\nkey find             ctrl+f\nkey findReplace      ctrl+h\nkey widthNarrower    ctrl+alt+arrowleft\nkey widthWider       ctrl+alt+arrowright\nkey widthFull        ctrl+alt+f\nkey undoAgentChange  ctrl+alt+z\nkey redoAgentChange  ctrl+alt+shift+z\nkey agentHistory     (none)\nkey bold             ctrl+b\nkey italic           ctrl+i\nkey strikethrough    ctrl+shift+x\nkey highlight        ctrl+shift+h\nkey inlineCode       ctrl+e\nkey link             ctrl+k\nkey heading1         ctrl+shift+1\nkey heading2         ctrl+shift+2\nkey heading3         ctrl+shift+3\nkey heading4         ctrl+shift+4\nkey heading5         ctrl+shift+5\nkey heading6         ctrl+shift+6\nkey normalText       ctrl+shift+0\nkey bulletList       ctrl+shift+8\nkey numberedList     ctrl+shift+7\nkey taskList         ctrl+shift+9\nkey quote            ctrl+shift+period\nkey pastePlainText   ctrl+shift+v\nkey toggleLineNumbers (none)\nkey toggleWordCount  (none)\nagents off    set keymap\n",
+    "stderr": "",
+    "requests": [
+      {
+        "method": "updateSettings",
+        "params": {
+          "colors": {
+            "links": "blue"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "args": [
+      "set",
+      "spellcheck",
+      "off"
+    ],
+    "stdin": null,
+    "exit": 0,
+    "stdout": "mode          light\ntheme         moos\nzoom          100 %\nspellcheck    on  en-GB, en-US, de-DE\nshowLogo      on\nformatToolbar on\nlineNumbers   off\nwordCount     off\nrenderHtml    on\nwhatsNew      on\ncontentWidth  900.0 px\nflashSeconds  2 s\ncolor links    theme\ncolor headings theme\ncolor bold     theme\ncolor italic   theme\ncolor highlight theme\ncolor code     theme\ncolor flash    theme\nnewSheet      ask  <home>/Documents/Zettelblock\nkey newTab           ctrl+n\nkey openFiles        ctrl+o\nkey save             ctrl+s\nkey saveAs           ctrl+shift+s\nkey closeTab         ctrl+w\nkey reopenClosedTab  ctrl+shift+t\nkey nextTab          ctrl+tab\nkey previousTab      ctrl+shift+tab\nkey settings         ctrl+comma\nkey zoomIn           ctrl+plus\nkey zoomOut          ctrl+minus\nkey zoomReset        ctrl+0\nkey find             ctrl+f\nkey findReplace      ctrl+h\nkey widthNarrower    ctrl+alt+arrowleft\nkey widthWider       ctrl+alt+arrowright\nkey widthFull        ctrl+alt+f\nkey undoAgentChange  ctrl+alt+z\nkey redoAgentChange  ctrl+alt+shift+z\nkey agentHistory     (none)\nkey bold             ctrl+b\nkey italic           ctrl+i\nkey strikethrough    ctrl+shift+x\nkey highlight        ctrl+shift+h\nkey inlineCode       ctrl+e\nkey link             ctrl+k\nkey heading1         ctrl+shift+1\nkey heading2         ctrl+shift+2\nkey heading3         ctrl+shift+3\nkey heading4         ctrl+shift+4\nkey heading5         ctrl+shift+5\nkey heading6         ctrl+shift+6\nkey normalText       ctrl+shift+0\nkey bulletList       ctrl+shift+8\nkey numberedList     ctrl+shift+7\nkey taskList         ctrl+shift+9\nkey quote            ctrl+shift+period\nkey pastePlainText   ctrl+shift+v\nkey toggleLineNumbers (none)\nkey toggleWordCount  (none)\nagents off    set keymap\n",
+    "stderr": "",
+    "requests": [
+      {
+        "method": "updateSettings",
+        "params": {
+          "spellcheck": false
+        }
+      }
+    ]
+  },
+  {
+    "args": [
+      "set",
+      "newSheet.folder",
+      "notes"
+    ],
+    "stdin": null,
+    "exit": 0,
+    "stdout": "mode          light\ntheme         moos\nzoom          100 %\nspellcheck    on  en-GB, en-US, de-DE\nshowLogo      on\nformatToolbar on\nlineNumbers   off\nwordCount     off\nrenderHtml    on\nwhatsNew      on\ncontentWidth  900.0 px\nflashSeconds  2 s\ncolor links    theme\ncolor headings theme\ncolor bold     theme\ncolor italic   theme\ncolor highlight theme\ncolor code     theme\ncolor flash    theme\nnewSheet      ask  <home>/Documents/Zettelblock\nkey newTab           ctrl+n\nkey openFiles        ctrl+o\nkey save             ctrl+s\nkey saveAs           ctrl+shift+s\nkey closeTab         ctrl+w\nkey reopenClosedTab  ctrl+shift+t\nkey nextTab          ctrl+tab\nkey previousTab      ctrl+shift+tab\nkey settings         ctrl+comma\nkey zoomIn           ctrl+plus\nkey zoomOut          ctrl+minus\nkey zoomReset        ctrl+0\nkey find             ctrl+f\nkey findReplace      ctrl+h\nkey widthNarrower    ctrl+alt+arrowleft\nkey widthWider       ctrl+alt+arrowright\nkey widthFull        ctrl+alt+f\nkey undoAgentChange  ctrl+alt+z\nkey redoAgentChange  ctrl+alt+shift+z\nkey agentHistory     (none)\nkey bold             ctrl+b\nkey italic           ctrl+i\nkey strikethrough    ctrl+shift+x\nkey highlight        ctrl+shift+h\nkey inlineCode       ctrl+e\nkey link             ctrl+k\nkey heading1         ctrl+shift+1\nkey heading2         ctrl+shift+2\nkey heading3         ctrl+shift+3\nkey heading4         ctrl+shift+4\nkey heading5         ctrl+shift+5\nkey heading6         ctrl+shift+6\nkey normalText       ctrl+shift+0\nkey bulletList       ctrl+shift+8\nkey numberedList     ctrl+shift+7\nkey taskList         ctrl+shift+9\nkey quote            ctrl+shift+period\nkey pastePlainText   ctrl+shift+v\nkey toggleLineNumbers (none)\nkey toggleWordCount  (none)\nagents off    set keymap\n",
+    "stderr": "",
+    "requests": [
+      {
+        "method": "updateSettings",
+        "params": {
+          "newSheet": {
+            "folder": "<cwd>/notes"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "args": [
+      "set",
+      "--file",
+      "settings.json"
+    ],
+    "stdin": null,
+    "exit": 0,
+    "stdout": "mode          light\ntheme         moos\nzoom          100 %\nspellcheck    on  en-GB, en-US, de-DE\nshowLogo      on\nformatToolbar on\nlineNumbers   off\nwordCount     off\nrenderHtml    on\nwhatsNew      on\ncontentWidth  900.0 px\nflashSeconds  2 s\ncolor links    theme\ncolor headings theme\ncolor bold     theme\ncolor italic   theme\ncolor highlight theme\ncolor code     theme\ncolor flash    theme\nnewSheet      ask  <home>/Documents/Zettelblock\nkey newTab           ctrl+n\nkey openFiles        ctrl+o\nkey save             ctrl+s\nkey saveAs           ctrl+shift+s\nkey closeTab         ctrl+w\nkey reopenClosedTab  ctrl+shift+t\nkey nextTab          ctrl+tab\nkey previousTab      ctrl+shift+tab\nkey settings         ctrl+comma\nkey zoomIn           ctrl+plus\nkey zoomOut          ctrl+minus\nkey zoomReset        ctrl+0\nkey find             ctrl+f\nkey findReplace      ctrl+h\nkey widthNarrower    ctrl+alt+arrowleft\nkey widthWider       ctrl+alt+arrowright\nkey widthFull        ctrl+alt+f\nkey undoAgentChange  ctrl+alt+z\nkey redoAgentChange  ctrl+alt+shift+z\nkey agentHistory     (none)\nkey bold             ctrl+b\nkey italic           ctrl+i\nkey strikethrough    ctrl+shift+x\nkey highlight        ctrl+shift+h\nkey inlineCode       ctrl+e\nkey link             ctrl+k\nkey heading1         ctrl+shift+1\nkey heading2         ctrl+shift+2\nkey heading3         ctrl+shift+3\nkey heading4         ctrl+shift+4\nkey heading5         ctrl+shift+5\nkey heading6         ctrl+shift+6\nkey normalText       ctrl+shift+0\nkey bulletList       ctrl+shift+8\nkey numberedList     ctrl+shift+7\nkey taskList         ctrl+shift+9\nkey quote            ctrl+shift+period\nkey pastePlainText   ctrl+shift+v\nkey toggleLineNumbers (none)\nkey toggleWordCount  (none)\nagents off    set keymap\n",
+    "stderr": "",
+    "requests": [
+      {
+        "method": "updateSettings",
+        "params": {
+          "zoom": 1.2
+        }
+      }
+    ]
+  },
+  {
+    "args": [
+      "settings"
+    ],
+    "stdin": null,
+    "exit": 0,
+    "stdout": "mode          light\ntheme         moos\nzoom          100 %\nspellcheck    on  en-GB, en-US, de-DE\nshowLogo      on\nformatToolbar on\nlineNumbers   off\nwordCount     off\nrenderHtml    on\nwhatsNew      on\ncontentWidth  900.0 px\nflashSeconds  2 s\ncolor links    theme\ncolor headings theme\ncolor bold     theme\ncolor italic   theme\ncolor highlight theme\ncolor code     theme\ncolor flash    theme\nnewSheet      ask  <home>/Documents/Zettelblock\nkey newTab           ctrl+n\nkey openFiles        ctrl+o\nkey save             ctrl+s\nkey saveAs           ctrl+shift+s\nkey closeTab         ctrl+w\nkey reopenClosedTab  ctrl+shift+t\nkey nextTab          ctrl+tab\nkey previousTab      ctrl+shift+tab\nkey settings         ctrl+comma\nkey zoomIn           ctrl+plus\nkey zoomOut          ctrl+minus\nkey zoomReset        ctrl+0\nkey find             ctrl+f\nkey findReplace      ctrl+h\nkey widthNarrower    ctrl+alt+arrowleft\nkey widthWider       ctrl+alt+arrowright\nkey widthFull        ctrl+alt+f\nkey undoAgentChange  ctrl+alt+z\nkey redoAgentChange  ctrl+alt+shift+z\nkey agentHistory     (none)\nkey bold             ctrl+b\nkey italic           ctrl+i\nkey strikethrough    ctrl+shift+x\nkey highlight        ctrl+shift+h\nkey inlineCode       ctrl+e\nkey link             ctrl+k\nkey heading1         ctrl+shift+1\nkey heading2         ctrl+shift+2\nkey heading3         ctrl+shift+3\nkey heading4         ctrl+shift+4\nkey heading5         ctrl+shift+5\nkey heading6         ctrl+shift+6\nkey normalText       ctrl+shift+0\nkey bulletList       ctrl+shift+8\nkey numberedList     ctrl+shift+7\nkey taskList         ctrl+shift+9\nkey quote            ctrl+shift+period\nkey pastePlainText   ctrl+shift+v\nkey toggleLineNumbers (none)\nkey toggleWordCount  (none)\nagents off    set keymap\n",
+    "stderr": "",
+    "requests": [
+      {
+        "method": "getSettings",
+        "params": {}
+      }
+    ]
+  },
+  {
+    "args": [
+      "theme",
+      "dark",
+      "moos"
+    ],
+    "stdin": null,
+    "exit": 0,
+    "stdout": "theme dark moos\n",
+    "stderr": "",
+    "requests": [
+      {
+        "method": "setTheme",
+        "params": {
+          "mode": "dark",
+          "name": "moos"
+        }
+      }
+    ]
+  },
+  {
+    "args": [
+      "theme",
+      "moos",
+      "dark"
+    ],
+    "stdin": null,
+    "exit": 0,
+    "stdout": "theme dark moos\n",
+    "stderr": "",
+    "requests": [
+      {
+        "method": "setTheme",
+        "params": {
+          "mode": "dark",
+          "name": "moos"
+        }
+      }
+    ]
+  },
+  {
+    "args": [
+      "width",
+      "900"
+    ],
+    "stdin": null,
+    "exit": 0,
+    "stdout": "width 900.0\n",
+    "stderr": "",
+    "requests": [
+      {
+        "method": "setContentWidth",
+        "params": {
+          "width": 900.0
+        }
+      }
+    ]
+  },
+  {
+    "args": [
+      "width",
+      "full"
+    ],
+    "stdin": null,
+    "exit": 0,
+    "stdout": "width full\n",
+    "stderr": "",
+    "requests": [
+      {
+        "method": "setContentWidth",
+        "params": {
+          "width": null
+        }
+      }
+    ]
+  },
+  {
+    "args": [
+      "zoom",
+      "120"
+    ],
+    "stdin": null,
+    "exit": 0,
+    "stdout": "zoom 100 %\n",
+    "stderr": "",
+    "requests": [
+      {
+        "method": "updateSettings",
+        "params": {
+          "zoom": 1.2
+        }
+      }
+    ]
+  },
+  {
+    "args": [
+      "window",
+      "maximize"
+    ],
+    "stdin": null,
+    "exit": 0,
+    "stdout": "window maximize\n",
+    "stderr": "",
+    "requests": [
+      {
+        "method": "window",
+        "params": {
+          "action": "maximize"
+        }
+      }
+    ]
+  },
+  {
+    "args": [
+      "open"
+    ],
+    "stdin": null,
+    "exit": 1,
+    "stdout": "",
+    "stderr": "zblock: zblock open needs at least one file. Run zblock help.\n",
+    "requests": []
+  },
+  {
+    "args": [
+      "mode"
+    ],
+    "stdin": null,
+    "exit": 1,
+    "stdout": "",
+    "stderr": "zblock: zblock mode needs a view mode (markdown, plain, or table), and optionally a tab before it. Run zblock help.\n",
+    "requests": []
+  },
+  {
+    "args": [
+      "theme",
+      "neon"
+    ],
+    "stdin": null,
+    "exit": 1,
+    "stdout": "",
+    "stderr": "zblock: Unknown theme word neon. Run zblock help.\n",
+    "requests": []
+  },
+  {
+    "args": [
+      "width",
+      "100"
+    ],
+    "stdin": null,
+    "exit": 1,
+    "stdout": "",
+    "stderr": "zblock: zblock width needs a number of pixels (400 or more) or full. Run zblock help.\n",
+    "requests": []
+  },
+  {
+    "args": [
+      "zoom",
+      "500"
+    ],
+    "stdin": null,
+    "exit": 1,
+    "stdout": "",
+    "stderr": "zblock: zblock zoom needs a percent from 50 to 200. Run zblock help.\n",
+    "requests": []
+  },
+  {
+    "args": [
+      "window",
+      "fly"
+    ],
+    "stdin": null,
+    "exit": 1,
+    "stdout": "",
+    "stderr": "zblock: zblock window needs show, activate, minimize, maximize, or restore. Run zblock help.\n",
+    "requests": []
+  },
+  {
+    "args": [
+      "select",
+      "x"
+    ],
+    "stdin": null,
+    "exit": 1,
+    "stdout": "",
+    "stderr": "zblock: zblock select needs a place line[:column], and optionally a second place for a range. Run zblock help.\n",
+    "requests": []
+  },
+  {
+    "args": [
+      "scroll"
+    ],
+    "stdin": null,
+    "exit": 1,
+    "stdout": "",
+    "stderr": "zblock: zblock scroll needs --line <n> or --heading <text>. Run zblock help.\n",
+    "requests": []
+  },
+  {
+    "args": [
+      "replace",
+      "--old",
+      "-",
+      "--new",
+      "-"
+    ],
+    "stdin": null,
+    "exit": 1,
+    "stdout": "",
+    "stderr": "zblock: Only one of --old and --new can come from stdin. Run zblock help.\n",
+    "requests": []
+  },
+  {
+    "args": [
+      "insert",
+      "--at",
+      "middle"
+    ],
+    "stdin": null,
+    "exit": 1,
+    "stdout": "",
+    "stderr": "zblock: Option --at needs start, end, cursor, or line[:column]. Run zblock help.\n",
+    "requests": []
+  },
+  {
+    "args": [
+      "set",
+      "colors.links"
+    ],
+    "stdin": null,
+    "exit": 1,
+    "stdout": "",
+    "stderr": "zblock: zblock set needs a key and a value, for example: zblock set colors.links blue. Run zblock help.\n",
+    "requests": []
+  },
+  {
+    "args": [
+      "tabs",
+      "--right",
+      "a.md"
+    ],
+    "stdin": null,
+    "exit": 1,
+    "stdout": "",
+    "stderr": "zblock: --right, --left, --above, --below, and --with work only with zblock open. Run zblock help.\n",
+    "requests": []
+  },
+  {
+    "args": [
+      "no-such-command"
+    ],
+    "stdin": null,
+    "exit": 1,
+    "stdout": "",
+    "stderr": "zblock: Unknown command no-such-command. Run zblock help.\n",
+    "requests": []
+  },
+  {
+    "args": [
+      "read",
+      "missing.md"
+    ],
+    "stdin": null,
+    "exit": 1,
+    "stdout": "",
+    "stderr": "zblock: No tab is open for missing.md, and the file <cwd>/missing.md does not exist.\n",
+    "requests": [
+      {
+        "method": "resolveTab",
+        "params": {
+          "tabId": "missing.md"
+        }
+      },
+      {
+        "method": "resolveTab",
+        "params": {
+          "path": "<cwd>/missing.md"
+        }
+      }
+    ]
+  },
+  {
+    "args": [
+      "focus",
+      "t7"
+    ],
+    "stdin": null,
+    "exit": 1,
+    "stdout": "",
+    "stderr": "zblock: No tab is open for t7, and the file <cwd>/t7 does not exist.\n",
+    "requests": [
+      {
+        "method": "resolveTab",
+        "params": {
+          "tabId": "t7"
+        }
+      },
+      {
+        "method": "resolveTab",
+        "params": {
+          "path": "<cwd>/t7"
+        }
+      }
+    ]
+  }
+]

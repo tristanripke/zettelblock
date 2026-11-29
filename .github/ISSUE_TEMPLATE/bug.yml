@@ -1,0 +1,37 @@
+name: Bug report
+description: Something in Zettelblock does not work as described.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Zettelblock is a personal project with no promise of maintenance or support.
+        A report may get no answer or no fix. Thank you for writing it anyway.
+
+        Issues are public. Do not include personal data, passwords or private file content.
+        Use a small example file instead. For a security problem, use the Security tab, not an issue.
+  - type: input
+    id: version
+    attributes:
+      label: Zettelblock version
+      placeholder: 1.0.0
+    validations:
+      required: true
+  - type: input
+    id: system
+    attributes:
+      label: Operating system and version
+      placeholder: Windows 11 24H2, macOS 26, or Ubuntu 24.04
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: What did you do? A small markdown file that shows the problem helps most.
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: What happened, and what did you expect?
+    validations:
+      required: true

@@ -1,0 +1,111 @@
+## default
+<div class="zb-settings-group is-only" role="group" aria-label="settings.sections.text">
+  <h4 class="zb-settings-group-title">
+    "settings.sections.text"
+  <div class="zb-settings-row" data-row="zoom">
+    <div class="zb-settings-row-text">
+      <div class="zb-settings-label" id="zb-settings-l-zoom">
+        "settings.sections.zoom"
+      <div class="zb-settings-help">
+        "settings.sections.the_size_of_the_text"
+    <div class="zb-settings-row-control">
+      <input type="range" class="zb-settings-range" min="50" max="200" step="10" aria-labelledby="zb-settings-l-zoom" data-fk="zoom" .value="100" .checked=false>
+      <span class="zb-settings-value">
+        "100 %"
+      <button type="button" class="zb-settings-button" disabled data-fk="zoom-reset">
+        "settings.sections.reset"
+  <div class="zb-settings-row" data-row="width">
+    <div class="zb-settings-row-text">
+      <div class="zb-settings-label" id="zb-settings-l-width">
+        "settings.sections.text_column_width"
+      <div class="zb-settings-help">
+        "settings.sections.x_and_x_change_it {\"keys\":\"keys.ctrl+keys.alt+settings.model.left\",\"keys2\":\"keys.ctrl+keys.alt+settings.model.right\"}"
+    <div class="zb-settings-row-control">
+      <input type="range" class="zb-settings-range" min="400" max="1400" step="10" aria-labelledby="zb-settings-l-width" data-fk="width" .value="750" .checked=false>
+      <span class="zb-settings-value">
+        "750 px"
+  <div class="zb-settings-row" data-row="full">
+    <div class="zb-settings-row-text">
+      <div class="zb-settings-label" id="zb-settings-l-full">
+        "settings.sections.full_width"
+      <div class="zb-settings-help">
+        "settings.sections.the_text_uses_the_whole"
+    <div class="zb-settings-row-control">
+      <button type="button" role="switch" class="zb-settings-switch" aria-checked="false" aria-labelledby="zb-settings-l-full" data-fk="full">
+        <span class="zb-settings-switch-knob">
+  <div class="zb-settings-row" data-row="formatbar">
+    <div class="zb-settings-row-text">
+      <div class="zb-settings-label" id="zb-settings-l-formatbar">
+        "settings.sections.format_toolbar"
+      <div class="zb-settings-help">
+        "settings.sections.a_small_toolbar_with_bold"
+    <div class="zb-settings-row-control">
+      <button type="button" role="switch" class="zb-settings-switch" aria-checked="true" aria-labelledby="zb-settings-l-formatbar" data-fk="formatbar">
+        <span class="zb-settings-switch-knob">
+  <div class="zb-settings-row" data-row="linenumbers">
+    <div class="zb-settings-row-text">
+      <div class="zb-settings-label" id="zb-settings-l-linenumbers">
+        "settings.sections.line_numbers"
+      <div class="zb-settings-help">
+        "settings.sections.show_a_number_before_each"
+    <div class="zb-settings-row-control">
+      <button type="button" role="switch" class="zb-settings-switch" aria-checked="false" aria-labelledby="zb-settings-l-linenumbers" data-fk="linenumbers">
+        <span class="zb-settings-switch-knob">
+  <div class="zb-settings-row" data-row="wordcount">
+    <div class="zb-settings-row-text">
+      <div class="zb-settings-label" id="zb-settings-l-wordcount">
+        "settings.sections.word_count"
+      <div class="zb-settings-help">
+        "settings.sections.show_the_words_and_characters"
+    <div class="zb-settings-row-control">
+      <button type="button" role="switch" class="zb-settings-switch" aria-checked="false" aria-labelledby="zb-settings-l-wordcount" data-fk="wordcount">
+        <span class="zb-settings-switch-knob">
+  <div class="zb-settings-row" data-row="renderhtml">
+    <div class="zb-settings-row-text">
+      <div class="zb-settings-label" id="zb-settings-l-renderhtml">
+        "settings.model.render_html"
+      <div class="zb-settings-help">
+        "settings.sections.shows_html_in_markdown_files"
+    <div class="zb-settings-row-control">
+      <button type="button" role="switch" class="zb-settings-switch" aria-checked="true" aria-labelledby="zb-settings-l-renderhtml" data-fk="renderhtml">
+        <span class="zb-settings-switch-knob">
+
+### the controls of "default"
+zoom: apply zoom {"zoom":0.5}
+zoom-reset: disabled
+width: apply width {"contentWidth":400}
+full: apply full {"contentWidth":null}
+formatbar: apply formatbar {"formatToolbar":false}
+linenumbers: apply linenumbers {"lineNumbers":true}
+wordcount: apply wordcount {"wordCount":true}
+renderhtml: apply renderhtml {"renderHtml":false}
+
+## full width, zoom 150 %
+(against "default")
++11       <input type="range" class="zb-settings-range" min="50" max="200" step="10" aria-labelledby="zb-settings-l-zoom" data-fk="zoom" .value="150" .checked=false>
+-11       <input type="range" class="zb-settings-range" min="50" max="200" step="10" aria-labelledby="zb-settings-l-zoom" data-fk="zoom" .value="100" .checked=false>
++13         "150 %"
++14       <button type="button" class="zb-settings-button" data-fk="zoom-reset">
+-13         "100 %"
+-14       <button type="button" class="zb-settings-button" disabled data-fk="zoom-reset">
++23       <input type="range" class="zb-settings-range" min="400" max="1400" step="10" disabled aria-labelledby="zb-settings-l-width" data-fk="width" .value="750" .checked=false>
+-23       <input type="range" class="zb-settings-range" min="400" max="1400" step="10" aria-labelledby="zb-settings-l-width" data-fk="width" .value="750" .checked=false>
++25         "settings.model.full_width"
+-25         "750 px"
++33       <button type="button" role="switch" class="zb-settings-switch" aria-checked="true" aria-labelledby="zb-settings-l-full" data-fk="full">
+-33       <button type="button" role="switch" class="zb-settings-switch" aria-checked="false" aria-labelledby="zb-settings-l-full" data-fk="full">
+
+### the controls of "full width, zoom 150 %"
+zoom: apply zoom {"zoom":0.5}
+zoom-reset: apply zoom {"zoom":1}
+width: disabled
+full: apply full {"contentWidth":750}
+formatbar: apply formatbar {"formatToolbar":false}
+linenumbers: apply linenumbers {"lineNumbers":true}
+wordcount: apply wordcount {"wordCount":true}
+renderhtml: apply renderhtml {"renderHtml":false}
+
+## a Shell without the optional rows, no width chords
+(against "default")
+-20       <div class="zb-settings-help">
+-21         "settings.sections.x_and_x_change_it {\"keys\":\"keys.ctrl+keys.alt+settings.model.left\",\"keys2\":\"keys.ctrl+keys.alt+settings.model.right\"}"

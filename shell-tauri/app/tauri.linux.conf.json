@@ -1,0 +1,25 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "mainBinaryName": "zettelblock",
+  "bundle": {
+    "targets": ["deb", "rpm", "appimage"],
+    "linux": {
+      "deb": { "section": "editors", "recommends": ["hunspell-en-us | hunspell-dictionary"], "desktopTemplate": "./linux/main.desktop" },
+      "rpm": { "recommends": ["hunspell-en-US"], "desktopTemplate": "./linux/main.desktop" }
+    },
+    "fileAssociations": [
+      { "ext": ["md", "markdown", "mdown", "mkd", "mkdn", "mdx"], "name": "Markdown document", "role": "Editor", "mimeType": "text/markdown" },
+      { "ext": ["md", "markdown"], "name": "Markdown document", "role": "Editor", "mimeType": "text/x-markdown" },
+      { "ext": ["txt", "text"], "name": "Text document", "role": "Editor", "mimeType": "text/plain" },
+      { "ext": ["log"], "name": "Log file", "role": "Editor", "mimeType": "text/x-log" },
+      { "ext": ["json", "jsonc"], "name": "JSON file", "role": "Editor", "mimeType": "application/json" },
+      { "ext": ["yaml", "yml"], "name": "YAML file", "role": "Editor", "mimeType": "application/yaml" },
+      { "ext": ["yaml", "yml"], "name": "YAML file", "role": "Editor", "mimeType": "application/x-yaml" },
+      { "ext": ["toml"], "name": "TOML file", "role": "Editor", "mimeType": "application/toml" },
+      { "ext": ["xml"], "name": "XML file", "role": "Editor", "mimeType": "application/xml" },
+      { "ext": ["xml"], "name": "XML file", "role": "Editor", "mimeType": "text/xml" },
+      { "ext": ["csv"], "name": "CSV data", "role": "Editor", "mimeType": "text/csv" },
+      { "ext": ["tsv"], "name": "TSV data", "role": "Editor", "mimeType": "text/tab-separated-values" }
+    ]
+  }
+}

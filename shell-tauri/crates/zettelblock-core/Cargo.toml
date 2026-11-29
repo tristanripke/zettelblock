@@ -1,0 +1,50 @@
+[package]
+name = "zettelblock-core"
+description = "The Zettelblock shell core: files, watcher, settings, links, guards, tabs, and the control channel (no UI)"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+
+[dependencies]
+encoding_rs = "0.8"
+log = "0.4"
+notify = { version = "8", default-features = false, features = ["macos_fsevent"] }
+percent-encoding = "2"
+semver = "1"
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["preserve_order"] }
+spellbook = "0.3"
+unicode-normalization = "0.1"
+unicode-segmentation = "1"
+url = "2"
+
+[target.'cfg(windows)'.dependencies]
+windows-sys = { version = "0.59", features = [
+    "Win32_Foundation",
+    "Win32_Globalization",
+    "Win32_Security",
+    "Win32_Security_Authorization",
+    "Win32_Storage_FileSystem",
+    "Win32_System_IO",
+    "Win32_System_Pipes",
+    "Win32_System_Threading",
+    "Win32_System_WindowsProgramming",
+] }
+# The start through the desktop shell (package.rs): COM objects of the shell. Already in the tree through tauri.
+windows = { version = "0.62", features = [
+    "Win32_Foundation",
+    "Win32_Storage_Packaging_Appx",
+    "Win32_System_Com",
+    "Win32_System_Ole",
+    "Win32_System_Variant",
+    "Win32_UI_Shell",
+    "Win32_UI_Shell_Common",
+    "Win32_UI_WindowsAndMessaging",
+] }
+
+[target.'cfg(unix)'.dependencies]
+libc = "0.2"
+
+[dev-dependencies]
+tempfile = "3"
