@@ -21,7 +21,7 @@ with no project to set up first.
   their formatting while you write, and the Markdown marks appear only where your cursor is.
 - **Work with your AI agent.** Your agent can open files, read and change the text, select
   and scroll. Its edits show at once, while your cursor and scroll position stay where they
-  were, so you can work side by side or give your agent full control.
+  were, so you can edit together in real time or give your agent full control.
 - **Take agent changes back.** "Undo agent change" takes back the newest change that an agent
   or another program made. Your own edits stay as they are. For older changes,
   the History of a tab lists each round of outside changes and can restore the text from
