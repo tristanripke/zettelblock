@@ -4,14 +4,15 @@ import { fileURLToPath } from 'node:url';
 // The editor build for the Tauri app (shell-tauri/app/tauri.conf.json, frontendDist).
 const outDir = fileURLToPath(new URL('./dist/', import.meta.url));
 
-// The UI catalogs live in publishing/copy/i18n/, outside web/.
+// The UI catalogs and the release notes (What's new) live in publishing/, outside web/.
 const webRoot = fileURLToPath(new URL('./', import.meta.url));
 const catalogs = fileURLToPath(new URL('../publishing/copy/i18n/', import.meta.url));
+const releaseNotes = fileURLToPath(new URL('../publishing/release-notes/', import.meta.url));
 
 export default defineConfig({
   base: './',
   server: {
-    fs: { allow: [webRoot, catalogs] },
+    fs: { allow: [webRoot, catalogs, releaseNotes] },
   },
   build: {
     outDir,

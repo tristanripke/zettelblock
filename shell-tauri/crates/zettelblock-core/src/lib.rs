@@ -7,6 +7,7 @@ pub mod cli;
 pub mod closed_tables;
 pub mod control;
 pub mod desktop;
+pub mod detached;
 pub mod disk_sync;
 pub mod document_file;
 pub mod error;

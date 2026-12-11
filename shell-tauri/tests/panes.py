@@ -77,7 +77,25 @@ try:
     # The first start keeps its folders: the restart must find the panes in its settings.
     with zbtest.app(INSTANCE, names["a"], timeout=90, keep_settings=True) as (proc, c):
         started(c)
-        zb("open", names["b"], names["c"], names["d"], names["e"])
+        # An agent's open waits in the background: the tab opens, and the active tab and the window
+        # stay. --focus shows the last file, and only --front asks for the window.
+        def window_requests():
+            return c.call("debug", {"action": "windowRequests"})["activate"]
+
+        before, asked = listing()["activeTabId"], window_requests()
+        code, out, err = zb("open", names["g"])
+        r = listing()
+        check("a plain open waits in the background", code == 0 and r["activeTabId"] == before and any(t["path"] == names["g"] for t in r["tabs"]), f"{code} {err}")
+        check("a plain open does not ask for the window", window_requests() == asked, str(window_requests()))
+        code, out, err = zb("open", names["b"], names["c"], names["d"], names["e"], "--focus")
+        e_tab = next(t["tabId"] for t in listing()["tabs"] if t["path"] == names["e"])
+        check("--focus shows the last file", code == 0 and listing()["activeTabId"] == e_tab, err)
+        check("--focus does not ask for the window", window_requests() == asked, str(window_requests()))
+        code, out, err = zb("open", names["g"], "--front")
+        g_tab = next(t["tabId"] for t in listing()["tabs"] if t["path"] == names["g"])
+        check("--front shows the file and asks for the window once", code == 0 and listing()["activeTabId"] == g_tab and window_requests() == asked + 1, f"{window_requests()} {err}")
+        zb("close", names["g"])
+        zb("focus", names["e"])
         r = listing()
         check("one pane: whole window", [p["position"] for p in r["panes"]] == ["whole window"], str(r["panes"]))
         code, out, _ = zb("tabs")
@@ -87,12 +105,19 @@ try:
         code, out, err = zb("read")
         check("one pane: a command with no file uses the active tab", code == 0 and out.startswith("# e"), out)
 
+        before = listing()["activeTabId"]
         code, out, err = zb("open", names["b"], "--right", names["a"])
         check("open --right makes a pane", code == 0, err)
         r = listing()
         check("two panes: left and right", sorted(p["position"] for p in r["panes"]) == ["left", "right"], str([p["position"] for p in r["panes"]]))
         right = next(p for p in r["panes"] if p["position"] == "right")
-        check("the moved tab shows in the new active pane", right["active"] and r["activeTabId"] == right["showingTabId"] and len(right["tabIds"]) == 1)
+        left = next(p for p in r["panes"] if p["position"] == "left")
+        check("the moved tab shows in the new pane", len(right["tabIds"]) == 1 and right["showingTabId"] == right["tabIds"][0], str(right))
+        check("a placed open keeps the user's pane and tab active", left["active"] and not right["active"] and r["activeTabId"] == before, f"{r['activeTabId']} {before}")
+        zb("focus", names["b"])
+        r = listing()
+        right = next(p for p in r["panes"] if p["position"] == "right")
+        check("zblock focus then shows the new pane", right["active"] and r["activeTabId"] == right["showingTabId"])
         code, out, _ = zb("panes")
         check("zblock panes groups by pane", "left\n" in out.replace("\r", "") and "right (active pane)" in out and "(showing)" in out, out[:80])
         code, out, _ = zb("tabs")
@@ -121,13 +146,17 @@ try:
         code, out, err = zb("zoom", "100")
         check("several panes: an app-wide command still works", code == 0, err)
 
-        code, out, err = zb("open", names["c"], "--below", names["b"])
+        code, out, err = zb("open", names["c"], "--below", names["b"], "--focus")
         r = listing()
         check("open --below nests a pane", code == 0 and sorted(p["position"] for p in r["panes"]) == ["left", "right, bottom", "right, top"], str([p["position"] for p in r["panes"]]))
+        bottom = next(p for p in r["panes"] if p["position"] == "right, bottom")
+        check("--focus: the new pane and its tab become active", bottom["active"] and r["activeTabId"] == bottom["showingTabId"], str(bottom))
+        before = r["activeTabId"]
         code, out, err = zb("open", names["d"], "--with", names["b"])
         r = listing()
         top = next(p for p in r["panes"] if p["position"] == "right, top")
         check("open --with joins the pane", code == 0 and len(top["tabIds"]) == 2, str(top))
+        check("open --with keeps the user's tab active", r["activeTabId"] == before, f"{r['activeTabId']} {before}")
 
         not_open = os.path.join(work, "nope.md")
         code, out, err = zb("open", names["e"], "--right", not_open)
@@ -188,7 +217,7 @@ try:
         calls = [
             {"jsonrpc": "2.0", "id": 1, "method": "initialize", "params": {"protocolVersion": "2025-06-18", "capabilities": {}, "clientInfo": {"name": "panes.py", "version": "1"}}},
             {"jsonrpc": "2.0", "method": "notifications/initialized"},
-            {"jsonrpc": "2.0", "id": 2, "method": "tools/call", "params": {"name": "open_files", "arguments": {"paths": [names["h"]], "place": {"side": "with", "path": names["a"]}}}},
+            {"jsonrpc": "2.0", "id": 2, "method": "tools/call", "params": {"name": "open_files", "arguments": {"paths": [names["h"]], "place": {"side": "with", "path": names["a"]}, "focus": True}}},
             {"jsonrpc": "2.0", "id": 3, "method": "tools/call", "params": {"name": "open_files", "arguments": {"paths": [names["h"]], "place": {"side": "right", "path": not_open}}}},
             {"jsonrpc": "2.0", "id": 4, "method": "tools/call", "params": {"name": "read_document", "arguments": {}}},
             {"jsonrpc": "2.0", "id": 5, "method": "tools/call", "params": {"name": "list_panes", "arguments": {}}},
@@ -198,6 +227,7 @@ try:
         in_a = next(p for p in listing()["panes"] if any(t["path"] == names["a"] and t["tabId"] in p["tabIds"] for t in listing()["tabs"]))
         in_h = next(t["tabId"] for t in listing()["tabs"] if t["path"] == names["h"])
         check("MCP open_files with place joins the pane", not answers[2]["result"].get("isError") and in_h in in_a["tabIds"], str(answers[2])[:160])
+        check("MCP open_files with place and focus true shows the file", listing()["activeTabId"] == in_h, str(listing()["activeTabId"]))
         check("MCP: a place that is not open is an error", answers[3]["result"].get("isError") is True and "is not open" in answers[3]["result"]["content"][0]["text"], str(answers[3])[:160])
         check("MCP: a tool with no file uses the focused tab", not answers[4]["result"].get("isError") and "# h" in answers[4]["result"]["content"][0]["text"], str(answers[4])[:160])
         check("MCP: a tool with no file reports the tab it used", json.loads(answers[4]["result"]["content"][0]["text"]).get("focusedTab", {}).get("path") == names["h"], str(answers[4])[:160])

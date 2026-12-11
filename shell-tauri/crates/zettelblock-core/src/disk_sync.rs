@@ -14,7 +14,7 @@ use std::io;
 use std::path::Path;
 
 use crate::document_file::{self, FileContent, FileFormat};
-use crate::error::{ErrorKind, ShellError};
+use crate::error::{ErrorKind, ShellError, io_message};
 use crate::file_types::utf16_len;
 use crate::paths::path_key;
 use crate::tabs::{DocumentTab, TabStrip};
@@ -27,7 +27,7 @@ pub enum SyncEffect {
     External { doc_id: String, text: String, version: u64, ack_seq: Option<u64> },
     /// A write failed. The app logs it and tells the page (`writeFailed`, with the seq of
     /// the editor's `changed` when it had one), and the tab shows the error.
-    WriteFailed { doc_id: String, path: String, error: String, seq: Option<u64> },
+    WriteFailed { doc_id: String, path: String, error: String, os_error: Option<i32>, seq: Option<u64> },
     /// The text of the editor's `changed` with this seq is on disk (`written`).
     Written { doc_id: String, seq: u64 },
     /// Another program made the open file too large or not text. The tab
@@ -353,7 +353,7 @@ impl DiskSync {
                 if acks {
                     tab.pending_seq = seq;
                 }
-                WriteDone::not_written(Some(SyncEffect::WriteFailed { doc_id: tab.doc_id.clone(), path: plan.path, error: error.to_string(), seq }))
+                WriteDone::not_written(Some(SyncEffect::WriteFailed { doc_id: tab.doc_id.clone(), path: plan.path, error: io_message(&error), os_error: error.raw_os_error(), seq }))
             }
             WriteResult::OnDisk => {
                 tab.deleted_on_disk = false;
@@ -507,7 +507,7 @@ fn disk_len(path: &Path) -> Option<u64> {
 fn keep_refused(tab: &mut DocumentTab, path: &str, text: String, seq: Option<u64>, error: &io::Error) -> SyncEffect {
     tab.pending_text = Some(text);
     tab.save_error = Some(ShellError::from(error));
-    SyncEffect::WriteFailed { doc_id: tab.doc_id.clone(), path: path.to_owned(), error: error.to_string(), seq }
+    SyncEffect::WriteFailed { doc_id: tab.doc_id.clone(), path: path.to_owned(), error: io_message(error), os_error: error.raw_os_error(), seq }
 }
 
 fn mark_deleted(tabs: &mut TabStrip, ids: &[String]) {
@@ -632,7 +632,10 @@ mod tests {
         // A folder in place of the file makes every write fail.
         fs::remove_file(&path).unwrap();
         fs::create_dir(&path).unwrap();
-        assert!(matches!(DiskSync::on_editor_changed(tab, "new text\n", None, None), Some(SyncEffect::WriteFailed { .. })));
+        let effect = DiskSync::on_editor_changed(tab, "new text\n", None, None);
+        let Some(SyncEffect::WriteFailed { error, os_error, .. }) = &effect else { panic!("{effect:?}") };
+        assert!(os_error.is_some() && !error.contains("os error"), "{effect:?}");
+        assert!(!tab.save_error.as_ref().unwrap().message.contains("os error"));
         assert_eq!(tab.pending_text.as_deref(), Some("new text\n"));
         assert_eq!(tab.save_error.as_ref().map(|e| e.kind), Some(ErrorKind::Other), "a write error of the system has no code");
         fs::remove_dir(&path).unwrap();

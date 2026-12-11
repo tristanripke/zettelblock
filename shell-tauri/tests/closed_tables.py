@@ -76,7 +76,8 @@ try:
         kept = settings.get("closedTables", {})
         entry = next((v for k, v in kept.items() if os.path.normcase(k) == os.path.normcase(doc)), None)
         check("settings.json keeps the tables of the closed file", entry is not None and entry.get("tables") == {KEY: SIZES} and "scroll" not in entry, str(entry)[:120])
-        zb("open", doc)
+        # --focus: the reopened file is the shown tab, so its table is the one that the page draws.
+        zb("open", doc, "--focus")
         check("reopen: the open message brings the tables back, without scroll", until(lambda: any((m.get("viewState") or {}).get("tables") == {KEY: SIZES} and "scroll" not in m["viewState"] for m in opens(c, doc))), str([m.get("viewState") for m in opens(c, doc)][-1:]))
         time.sleep(1.0)
         drawn = first_width(c)
@@ -95,7 +96,7 @@ try:
         until(lambda: zbtest.tab_of(c, other), 60)
         time.sleep(1.0)
         check("after a restart the closed file is not open", zbtest.tab_of(c, doc) is None)
-        zb("open", doc)
+        zb("open", doc, "--focus")
         check("after a restart, reopen brings the tables back", until(lambda: any((m.get("viewState") or {}).get("tables") == {KEY: SIZES} for m in opens(c, doc))))
         time.sleep(1.0)
         drawn = first_width(c)

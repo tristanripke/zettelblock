@@ -734,7 +734,7 @@ const DECISIONS: { group: string; items: Decision[] }[] = [
       { text: 'Disk change below the viewport', label: 'Run', show: () => externalInsert('below') },
       { text: 'Change at the cursor keeps the cursor', label: 'Run', show: () => externalInsert('cursor') },
       { text: 'Agent writes word by word while you type', label: 'Run', show: () => agentStream() },
-      { text: 'Changed text flashes for the time of Settings, Advanced (2 s by default)', value: () => `${String(fakeSettings.flashSeconds)} s`, label: 'Run', show: () => externalInsert('below') },
+      { text: 'Changed text flashes for the time of Settings, Advanced (5 s by default)', value: () => `${String(fakeSettings.flashSeconds)} s`, label: 'Run', show: () => externalInsert('below') },
       { text: 'Agent ops: read, replace, insert, outline, scrollTo', label: 'read', show: () => void request('read') },
     ],
   },

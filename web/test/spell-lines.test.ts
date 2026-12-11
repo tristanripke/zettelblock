@@ -2,7 +2,7 @@
 // maskedLines (spell/spell.ts) masks a range of lines with one walk of the syntax tree. It must give, byte for byte,
 // the masked text that a walk for each line on its own gives. This test keeps that per-line way as the reference and
 // compares both on real markdown, on samples of each kind of syntax that the mask blanks, and on a CSV grid.
-import { ensureSyntaxTree, syntaxTree } from '@codemirror/language';
+import { syntaxTree } from '@codemirror/language';
 import { EditorState, type Extension, type Line } from '@codemirror/state';
 import { readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
@@ -11,6 +11,7 @@ import { describe, expect, it } from 'vitest';
 import { markdownSupport } from '../src/md/language';
 import { maskLine, plainSkipSpans, skipSpans } from '../src/spell/prose';
 import { maskedLines, plainSpell } from '../src/spell/spell';
+import { fullyParsed } from './parsed-state';
 
 /** The masked text of one line, with a tree walk over that line only. */
 function oneLine(state: EditorState, line: Line): string {
@@ -21,10 +22,8 @@ function oneLine(state: EditorState, line: Line): string {
 }
 
 function stateOf(doc: string, extensions: Extension = markdownSupport()): EditorState {
-  const state = EditorState.create({ doc, extensions });
   // The whole document is parsed, so both ways read the same complete tree.
-  ensureSyntaxTree(state, state.doc.length, 60_000);
-  return state;
+  return fullyParsed(EditorState.create({ doc, extensions }));
 }
 
 /** Compare both ways on the whole document, on windows of a few lines, and on single lines. */

@@ -133,7 +133,7 @@ pub fn remove(agent: &str) -> Result<Option<PathBuf>, String> {
     if !is_ours(&path) {
         return Ok(None);
     }
-    fs::remove_file(&path).map_err(|e| e.to_string())?;
+    fs::remove_file(&path).map_err(|e| crate::error::io_message(&e))?;
     if let Some(dir) = path.parent() {
         let _ = fs::remove_dir(dir);
     }
@@ -153,11 +153,11 @@ pub fn refresh_installed() {
 
 fn write_atomic(path: &Path, text: &str) -> Result<(), String> {
     if let Some(dir) = path.parent() {
-        fs::create_dir_all(dir).map_err(|e| e.to_string())?;
+        fs::create_dir_all(dir).map_err(|e| crate::error::io_message(&e))?;
     }
     let temp = path.with_extension("md.tmp");
-    fs::write(&temp, text).map_err(|e| e.to_string())?;
-    fs::rename(&temp, path).map_err(|e| e.to_string())
+    fs::write(&temp, text).map_err(|e| crate::error::io_message(&e))?;
+    fs::rename(&temp, path).map_err(|e| crate::error::io_message(&e))
 }
 
 #[cfg(test)]
@@ -169,6 +169,13 @@ mod tests {
         assert!(skill_text().contains(MARKER));
         assert!(!skill_text().contains('\r'));
         assert!(is_agent("opencode") && !is_agent("cursor"));
+    }
+
+    #[test]
+    fn the_skill_names_every_public_error_code() {
+        let skill = skill_text();
+        let missing: Vec<&str> = crate::error::CODES.iter().map(|(_, code)| *code).filter(|code| !skill.contains(&format!("`{code}`"))).collect();
+        assert!(missing.is_empty(), "agents/skills/zettelblock/SKILL.md names no `{missing:?}`: add each code with what an agent does about it");
     }
 
     /// A file of the user where the skill goes stays as it is. The error keeps its English text

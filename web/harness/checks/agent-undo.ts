@@ -1,4 +1,5 @@
 // The agentUndoCheck group of the test page: npm run harness -- --only agentUndoCheck.
+import type { EditorView } from '@codemirror/view';
 import { EMBED, MAC } from '../env';
 import { $, type EditorViewLike } from '../kit';
 import { settle, showDoc, view } from '../shell/tabs';
@@ -89,6 +90,46 @@ export async function agentUndoCheck(): Promise<string[]> {
   // The bar slides up first (3.5), and hides at the end of the slide.
   await settle(() => !!bar()?.hidden);
   check(!!bar()?.hidden, 'the close button hides the bar');
+
+  // The view after Undo agent change (3.5, the scroll rule of section 5): it stays where it is when the changed text is
+  // in view, and it centres the changed text when it is not.
+  const cm = view as unknown as EditorView;
+  const scroller = cm.scrollDOM;
+  const long = Array.from({ length: 120 }, (_v, i) => `Paragraph ${i + 1} with a few words of text.`).join('\n\n') + '\n';
+  view.dispatch({ changes: { from: 0, to: view.state.doc.length, insert: long }, selection: { anchor: 0 } });
+  await settle();
+  scroller.scrollTop = 1500;
+  await settle();
+  const inView = (needle: string) => {
+    const at = cm.coordsAtPos(text().indexOf(needle));
+    const box = scroller.getBoundingClientRect();
+    return !!at && at.top >= box.top && at.bottom <= box.bottom;
+  };
+  const middle = cm.lineBlockAtHeight(scroller.scrollTop + scroller.clientHeight / 2);
+  const seen = cm.state.sliceDoc(middle.from, middle.to);
+  await request('replace', { oldText: seen, newText: seen.replace('with a few words', 'rewritten by an agent') }, 'notes');
+  await settle(() => text().includes('rewritten by an agent'));
+  const top = scroller.scrollTop;
+  chord(false);
+  await settle(() => !text().includes('rewritten by an agent'));
+  await settle();
+  check(
+    Math.abs(scroller.scrollTop - top) < 1 && inView(seen),
+    `Undo agent change of a text in view leaves the view where it is (scroll ${Math.round(top)} to ${Math.round(scroller.scrollTop)} px)`,
+  );
+  const far = 'Paragraph 110 with a few words of text.';
+  await request('replace', { oldText: far, newText: 'Paragraph 110 rewritten by an agent.' }, 'notes');
+  await settle(() => text().includes('Paragraph 110 rewritten'));
+  check(!inView('Paragraph 110 rewritten'), 'the second agent change lands out of view');
+  chord(false);
+  await settle(() => text().includes(far));
+  await settle();
+  const b = scroller.getBoundingClientRect();
+  const c = cm.coordsAtPos(text().indexOf(far));
+  check(
+    inView(far) && !!c && Math.abs((c.top + c.bottom) / 2 - (b.top + b.bottom) / 2) < b.height / 4,
+    `Undo agent change of a text out of view brings it to the middle of the view (scroll ${Math.round(top)} to ${Math.round(scroller.scrollTop)} px)`,
+  );
 
   // Put the tab back as it was, for the other checks.
   view.dispatch({ changes: { from: 0, to: view.state.doc.length, insert: t0 } });

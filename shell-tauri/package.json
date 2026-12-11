@@ -1,7 +1,7 @@
 {
   "name": "zettelblock-shell-tauri",
   "private": true,
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "The Tauri v2 shell of Zettelblock (docs/ARCHITECTURE.md section 18).",
   "scripts": {
     "tauri": "tauri",

@@ -76,11 +76,38 @@ pub fn app_folder() -> Option<PathBuf> {
 
 pub fn open_url(handle: &AppHandle, url: &str) -> Result<(), String> {
     use tauri_plugin_opener::OpenerExt;
-    handle.opener().open_url(url, None::<&str>).map_err(|e| e.to_string())
+    handle.opener().open_url(url, None::<&str>).map_err(|e| opener_message(&e))
+}
+
+pub fn opener_message(error: &tauri_plugin_opener::Error) -> String {
+    match error {
+        tauri_plugin_opener::Error::Io(io) => zettelblock_core::error::io_message(io),
+        other => other.to_string(),
+    }
 }
 
 pub fn activate_window(handle: &AppHandle) {
     activate_window_with(handle, None);
+}
+
+/// The calls of activate_window_with since the start, also those that the test switch stops.
+static ACTIVATE_REQUESTS: std::sync::atomic::AtomicUsize = std::sync::atomic::AtomicUsize::new(0);
+
+/// How often something asked to bring the window to the front (the debug action windowRequests).
+pub fn activate_requests() -> usize {
+    ACTIVATE_REQUESTS.load(std::sync::atomic::Ordering::SeqCst)
+}
+
+/// True when zblock started the app for an agent (cli::BACKGROUND_ARG): the window then shows
+/// without the keyboard focus, and on macOS the app does not take the front from the program that
+/// the user works in. The user's own starts never have the option.
+pub fn started_in_background() -> bool {
+    static BACKGROUND: std::sync::OnceLock<bool> = std::sync::OnceLock::new();
+    *BACKGROUND.get_or_init(|| background_start(std::env::args().skip(1)))
+}
+
+fn background_start(args: impl IntoIterator<Item = String>) -> bool {
+    args.into_iter().any(|a| a == zettelblock_core::cli::BACKGROUND_ARG)
 }
 
 /// A test run on a computer where a person keeps working: the window opens and stays
@@ -120,6 +147,7 @@ fn no_focus_wanted(value: Option<&str>, debug_build: bool, instance: Option<&str
 /// the token of a user action. Windows: the second start allows the front
 /// window change first (`AllowSetForegroundWindow` in `forward`).
 pub fn activate_window_with(handle: &AppHandle, startup_id: Option<&str>) {
+    ACTIVATE_REQUESTS.fetch_add(1, std::sync::atomic::Ordering::SeqCst);
     // Showing or raising the window takes the focus on Windows (ShowWindow activates).
     if no_focus() {
         return;
@@ -413,7 +441,7 @@ fn create_window(handle: &AppHandle) -> tauri::Result<()> {
         // Under the test switch the window is never focusable: a click and the system do not
         // activate it on Windows (WS_EX_NOACTIVATE), and it never becomes the key window on
         // macOS. Windows has no taskbar button for such a window.
-        .focused(!no_focus())
+        .focused(!no_focus() && !started_in_background())
         .focusable(!no_focus())
         // Windows: the light scheme while the window starts on a dark system (18.3.8).
         .theme(desktop::start_window_theme());
@@ -653,7 +681,12 @@ pub fn run() {
     let only_running_copy = server.is_some();
     let server = Mutex::new(server);
 
-    tauri::Builder::default()
+    let builder = tauri::Builder::default();
+    // macOS activates the app at its start unless told not to. A start for an agent leaves the front
+    // to the program that the user works in.
+    #[cfg(target_os = "macos")]
+    let builder = builder.activate_ignoring_other_apps(!started_in_background());
+    builder
         .plugin(tauri_plugin_clipboard_manager::init())
         .plugin(tauri_plugin_dialog::init())
         .plugin(tauri_plugin_opener::init())
@@ -882,7 +915,19 @@ fn open_from_system(app: &Arc<App>, urls: &[url::Url]) {
 mod tests {
     use std::path::Path;
 
-    use super::{folder_for, no_focus_wanted};
+    use super::{background_start, folder_for, no_focus_wanted};
+
+    /// Only zblock's start option starts the window in the background: the user's own starts, with
+    /// files or none, keep the window's focus.
+    #[test]
+    fn only_the_start_option_of_zblock_starts_in_the_background() {
+        let args = |list: &[&str]| list.iter().map(|s| (*s).to_owned()).collect::<Vec<_>>();
+        assert!(background_start(args(&["--background"])));
+        assert!(!background_start(args(&[])), "a start from the menu or the taskbar");
+        assert!(!background_start(args(&["C:\\notes\\a.md"])), "Open with, a double-click on a file");
+        assert!(!background_start(args(&["--relaunched", "a.md"])), "another option");
+        assert!(!background_start(args(&["background.md"])), "a file with a similar name");
+    }
 
     /// The normal app's web view keeps its data in the app's local data folder itself, and a
     /// development instance in instances/<name> in it.

@@ -89,6 +89,11 @@ class Masker:
         self.work = work
         self.home = os.path.expanduser("~")
         self.ids = {}
+        self.codes_shown = []
+
+    def shown(self, text):
+        if "(os error " in text:
+            self.codes_shown.append(text)
 
     def tab(self, value):
         if value not in self.ids:
@@ -103,6 +108,9 @@ class Masker:
 
     def __call__(self, value, key=None):
         if isinstance(value, dict):
+            if value.get("type") == "writeFailed" and isinstance(value.get("error"), str):
+                self.shown(value["error"])
+                value = dict(value, error="<system error>")
             return {k: self(v, k) for k, v in value.items()}
         if isinstance(value, list):
             if key in ("tabIds",):
@@ -112,10 +120,8 @@ class Masker:
             return self.volatile(key, value)
         if key in self.ID_KEYS and isinstance(value, str):
             return self.tab(value)
-        # The text of a system error differs from system to system.
-        if isinstance(value, str) and "(os error " in value:
-            return "<system error>"
         if isinstance(value, str):
+            self.shown(value)
             if value in self.ids:
                 return self.ids[value]
             return self.text(value)
@@ -327,6 +333,7 @@ def main():
         record("the update mode", "updateSettings", {"updateMode": "off"})
         record("the highlight off", "updateSettings", {"flashSeconds": 0})
         record("a replace with no match", "editor", {"tabId": tab_a, "op": "replace", "args": {"oldText": "not in the text", "newText": "x"}})
+        record("a whole-text replace with no tab", "editor", {"op": "setText", "args": {"text": "x"}})
         record("a rename to a path", "rename", {"tabId": tab_a, "name": "sub/x.md"})
         record("a bad window action", "window", {"action": "fly"})
         # A switch that is off: only the page changes the switches.
@@ -522,6 +529,9 @@ def main():
             print(f"FAIL the shellReply sample is not the getSettings reply: {str(reply)[:80]}", flush=True)
             failures.append("shellReply sample")
         compare("page_messages.json", {"messages": samples, "notCaptured": NOT_CAPTURED, "missing": missing}, failures)
+        if mask.codes_shown:
+            print(f"FAIL a text shows the code of a system error: {mask.codes_shown[:3]}", flush=True)
+            failures.append("a system error code in a text")
     finally:
         # The app of this run, through its own Popen: a test ends no process by an id it read.
         zbtest.kill_own(proc)

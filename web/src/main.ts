@@ -365,6 +365,7 @@ const whatsNew = new WhatsNewCard({
     doc?.view.focus();
   },
   blocked: () => firstStart.isShown,
+  frame: chrome,
 });
 
 /** What every document gets from the page (DocHost): the view options, the window UI and the callbacks. */

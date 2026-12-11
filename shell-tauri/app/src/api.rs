@@ -27,6 +27,22 @@ fn str_of<'a>(p: &'a Map<String, Value>, key: &str) -> Option<&'a str> {
     p.get(key).and_then(Value::as_str)
 }
 
+/// What an open or a new sheet shows, as (the tab, the window). Nothing unless the request asks:
+/// a file that an agent opens waits in the background, and the user's tab and window stay as they
+/// are. `focus` makes the last file the active tab. `front` does that too, and brings the window to
+/// the front with the keyboard, because a window in front that shows another tab is of no use.
+fn open_choices(p: &Map<String, Value>) -> (bool, bool) {
+    let front = bool_of(p, "front", false);
+    (front || bool_of(p, "focus", false), front)
+}
+
+/// Whether the last file of an open with no place becomes the active tab. Besides `focus`, a lone
+/// empty untitled tab makes way for the file, so no file waits behind an empty sheet. Not while the
+/// window has the keyboard: the user may be about to type in that sheet, so the file waits behind it.
+fn shows_last_file(focus: bool, lone_empty_sheet: bool, window_has_keyboard: bool) -> bool {
+    focus || (lone_empty_sheet && !window_has_keyboard)
+}
+
 fn bool_of(p: &Map<String, Value>, key: &str, fallback: bool) -> bool {
     p.get(key).and_then(Value::as_bool).unwrap_or(fallback)
 }
@@ -86,6 +102,17 @@ impl App {
         }
     }
 
+    /// The tab of a call that replaces a whole document (8.1): it must name the tab. The focused
+    /// tab is the user's tab, so a call with no tab is refused, with the focused tab as the example.
+    fn named_tab(&self, p: &Map<String, Value>) -> R<String> {
+        if str_of(p, "tabId").is_some() {
+            return self.required_tab(p);
+        }
+        let st = self.lock();
+        let focused = st.tabs.active_id().and_then(|id| st.tabs.find_by_id(id));
+        Err(ShellError::tab_required(focused.map(|t| (t.doc_id.as_str(), t.title()))))
+    }
+
     fn optional_mode(p: &Map<String, Value>) -> R<Option<String>> {
         match p.get("mode") {
             None | Some(Value::Null) => Ok(None),
@@ -107,7 +134,11 @@ impl App {
             Method::Open => self.m_open(&p),
             Method::New => {
                 let path = str_of(&p, "path");
-                let id = self.new_sheet_for_agent(path)?;
+                let (show, front) = open_choices(&p);
+                let id = self.new_sheet_for_agent(path, show)?;
+                if front {
+                    crate::activate_window(&self.handle);
+                }
                 Ok(json!({ "tab": self.info_of(&id)? }))
             }
             Method::ResolveTab => self.resolve_tab(&p),
@@ -161,8 +192,8 @@ impl App {
                 Ok(json!({ "ok": true, "path": path }))
             }
             Method::Editor => {
-                let id = self.optional_tab(&p)?;
                 let op = str_of(&p, "op").ok_or("Parameter op is required.")?.to_owned();
+                let id = if op == "setText" { self.named_tab(&p)? } else { self.optional_tab(&p)? };
                 let wait = Duration::from_secs(15);
                 if !self.editor.wait_until_ready(wait) {
                     return Err(crate::editor::not_loaded_within(wait));
@@ -226,7 +257,6 @@ impl App {
             return Err("Parameter paths is empty.".into());
         }
         let create = bool_of(p, "create", false);
-        let focus = bool_of(p, "focus", true);
         let mode = Self::optional_mode(p)?;
         // Check all paths first, so a bad path does not leave half of the files open.
         let mut full = Vec::new();
@@ -247,28 +277,40 @@ impl App {
         }
         // Check the place too before a file is made, so a refusal leaves nothing behind.
         let place = self.read_place(p, &full)?;
+        let (focus, front) = open_choices(p);
+        let show = place.is_none() && shows_last_file(focus, self.lone_empty_sheet(), self.window_has_keyboard());
         let mut opened = Vec::new();
         for (i, path) in full.iter().enumerate() {
             if create {
                 if let Some(dir) = Path::new(path).parent() {
-                    std::fs::create_dir_all(dir).map_err(|e| e.to_string())?;
+                    std::fs::create_dir_all(dir).map_err(|e| ShellError::from(&e))?;
                 }
                 // Made only when it is missing, in one step: a file that another program made
                 // in the meantime opens as it is.
-                App::create_empty_file(path).map_err(|e| e.to_string())?;
+                App::create_empty_file(path).map_err(|e| ShellError::from(&e))?;
             }
-            opened.push(self.open_file(path, place.is_none() && focus && i == full.len() - 1, None, mode.as_deref())?);
+            opened.push(self.open_file(path, show && i == full.len() - 1, None, mode.as_deref())?);
         }
         if let Some(place) = place {
             let pane = self.lock().layout.pane_of(&place.reference).map(|p| p.id.clone());
             let pane = pane.ok_or("The tab to place the file beside has closed.")?;
             self.place_tabs(&opened, &pane, place.side, None, focus)?;
         }
-        if focus {
+        if front {
             crate::activate_window(&self.handle);
         }
         let tabs: Vec<Value> = opened.iter().filter_map(|id| self.info_of(id).ok()).collect();
         Ok(json!({ "tabs": tabs }))
+    }
+
+    /// True when the window holds only an empty untitled tab, such as the one of a start with no file.
+    fn lone_empty_sheet(&self) -> bool {
+        matches!(self.lock().tabs.tabs.as_slice(), [only] if only.is_empty_untitled())
+    }
+
+    /// True when the window is the one that gets the user's typing.
+    fn window_has_keyboard(&self) -> bool {
+        self.handle.get_webview_window("main").and_then(|w| w.is_focused().ok()).unwrap_or(false)
     }
 
     /// Reads `place { side, tabId | path }` of an open, and checks that it can work
@@ -536,6 +578,13 @@ impl App {
     fn m_debug(self: &Arc<Self>, p: &Map<String, Value>) -> R<Value> {
         let action = str_of(p, "action").ok_or("Parameter action is required.")?;
         match action {
+            // The window's front requests are not visible under the test switch, which stops
+            // them: a test reads how many there were.
+            "windowRequests" => Ok(json!({
+                "activate": crate::activate_requests(),
+                "startedInBackground": crate::started_in_background(),
+                "windowHasKeyboard": self.window_has_keyboard(),
+            })),
             "postFromEditor" => {
                 let message = p.get("message").and_then(Value::as_object).ok_or("Parameter message must be an object.")?.clone();
                 if !self.editor.wait_until_ready(Duration::from_secs(15)) {
@@ -646,7 +695,28 @@ fn string_array(v: &Value, name: &str) -> R<Vec<String>> {
 
 #[cfg(test)]
 mod tests {
-    use super::debug_hooks_on;
+    use super::{debug_hooks_on, open_choices, shows_last_file};
+    use serde_json::json;
+
+    /// An open shows nothing by default. focus and front are separate, and each only when asked.
+    #[test]
+    fn an_open_stays_in_the_background_unless_asked() {
+        let given = |v: serde_json::Value| v.as_object().cloned().unwrap();
+        assert_eq!(open_choices(&given(json!({}))), (false, false), "nothing asked: background");
+        assert_eq!(open_choices(&given(json!({ "focus": true }))), (true, false), "the tab, not the window");
+        assert_eq!(open_choices(&given(json!({ "front": true }))), (true, true), "the window, and its tab");
+        assert_eq!(open_choices(&given(json!({ "focus": false, "front": true }))), (true, true), "front wins over no focus");
+        assert_eq!(open_choices(&given(json!({ "focus": true, "front": true }))), (true, true));
+    }
+
+    /// A lone empty sheet makes way for the file, unless the user's keyboard is in the window.
+    #[test]
+    fn a_lone_empty_sheet_makes_way_unless_the_user_types_there() {
+        assert!(!shows_last_file(false, false, false), "background by default");
+        assert!(shows_last_file(false, true, false), "the empty sheet makes way");
+        assert!(!shows_last_file(false, true, true), "the user may type in the sheet");
+        assert!(shows_last_file(true, false, true), "focus asked");
+    }
 
     /// The control method `debug` (eval and the other test hooks) never reaches the
     /// user's own instance, and never a release build.

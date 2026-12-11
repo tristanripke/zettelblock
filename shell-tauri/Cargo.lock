@@ -5629,7 +5629,7 @@ dependencies = [
 
 [[package]]
 name = "zblock"
-version = "1.0.0"
+version = "1.0.1"
 dependencies = [
  "serde_json",
  "zettelblock-core",
@@ -5787,7 +5787,7 @@ dependencies = [
 
 [[package]]
 name = "zettelblock-app"
-version = "1.0.0"
+version = "1.0.1"
 dependencies = [
  "arboard",
  "block2",
@@ -5816,7 +5816,7 @@ dependencies = [
 
 [[package]]
 name = "zettelblock-core"
-version = "1.0.0"
+version = "1.0.1"
 dependencies = [
  "encoding_rs",
  "libc",

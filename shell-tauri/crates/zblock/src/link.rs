@@ -7,6 +7,7 @@ use std::sync::mpsc;
 use std::time::{Duration, Instant};
 
 use serde_json::{Map, Value, json};
+use zettelblock_core::cli::BACKGROUND_ARG;
 use zettelblock_core::control::{CallErrorKind, ControlClient};
 use zettelblock_core::error::ErrorKind;
 use zettelblock_core::paths;
@@ -163,28 +164,16 @@ impl AppLink {
         // process would run in that package, with redirected settings. The desktop
         // shell starts the app as the user instead.
         if zettelblock_core::package::in_package() {
-            let args = zettelblock_core::package::shell_args(self.instance.as_deref(), &[]);
+            let args = zettelblock_core::package::shell_args(self.instance.as_deref(), &[BACKGROUND_ARG.to_owned()]);
             let dir = program.parent().map(|d| d.to_string_lossy().into_owned()).unwrap_or_default();
             match zettelblock_core::package::start_through_shell(&program.to_string_lossy(), &args, &dir) {
                 Ok(()) => return Ok(()),
                 Err(e) => eprintln!("zblock: {e} Zettelblock starts inside the package of the calling app, so it may show other settings."),
             }
         }
-        let mut command = std::process::Command::new(&program);
-        command.stdin(std::process::Stdio::null()).stdout(std::process::Stdio::null()).stderr(std::process::Stdio::null());
-        #[cfg(windows)]
-        {
-            use std::os::windows::process::CommandExt;
-            // DETACHED_PROCESS | CREATE_NEW_PROCESS_GROUP: the app does not share the console of zblock.
-            command.creation_flags(0x0000_0008 | 0x0000_0200);
-        }
-        #[cfg(unix)]
-        {
-            use std::os::unix::process::CommandExt;
-            // An own process group: closing the terminal of zblock does not end the app.
-            command.process_group(0);
-        }
-        command.spawn().map(|_| ()).map_err(|e| format!("Cannot start {}: {e}", program.display()))
+        // The app runs on after zblock ends and gets nothing of zblock, so a caller that reads
+        // zblock's output sees it end with zblock.
+        zettelblock_core::detached::spawn(&program, &[BACKGROUND_ARG]).map_err(|e| format!("Cannot start {}: {}", program.display(), zettelblock_core::error::io_message(&e)))
     }
 
     fn connect_or_launch(&self) -> Result<ControlClient, String> {
@@ -255,14 +244,18 @@ impl AppLink {
 
     // ---- Shared operations for the CLI and the MCP tools ----
 
-    pub fn open(&mut self, paths: &[String], create: bool, focus: bool, mode: Option<&str>) -> Result<Value, String> {
-        self.open_placed(paths, create, focus, mode, None)
-    }
-
-    /// `open` with a place: from `place`, beside or into the pane of an open tab.
-    pub fn open_placed(&mut self, paths: &[String], create: bool, focus: bool, mode: Option<&str>, place: Option<Value>) -> Result<Value, String> {
+    /// `open`, with a place when given: beside or into the pane of an open tab. `focus` and
+    /// `front` go to the app only when the agent gives them, so the app's default holds: the
+    /// files wait in the background.
+    pub fn open_placed(&mut self, paths: &[String], create: bool, focus: Option<bool>, front: bool, mode: Option<&str>, place: Option<Value>) -> Result<Value, String> {
         let list: Vec<String> = paths.iter().map(|p| full_path(p)).collect();
-        let mut params = json!({ "paths": list, "create": create, "focus": focus });
+        let mut params = json!({ "paths": list, "create": create });
+        if let Some(focus) = focus {
+            params["focus"] = json!(focus);
+        }
+        if front {
+            params["front"] = json!(true);
+        }
         if let Some(mode) = mode {
             params["mode"] = json!(mode);
         }
@@ -296,11 +289,18 @@ impl AppLink {
         self.call(Method::Save, json!({ "tabId": tab_id }))
     }
 
-    /// A new sheet, at a path (a new file) or where the "new sheets" setting puts it.
-    pub fn new_tab(&mut self, path: Option<&str>) -> Result<Value, String> {
+    /// A new sheet, at a path (a new file) or where the "new sheets" setting puts it. `focus`
+    /// and `front` as for `open_placed`.
+    pub fn new_tab(&mut self, path: Option<&str>, focus: Option<bool>, front: bool) -> Result<Value, String> {
         let mut params = json!({});
         if let Some(path) = path {
             params["path"] = json!(full_path(path));
+        }
+        if let Some(focus) = focus {
+            params["focus"] = json!(focus);
+        }
+        if front {
+            params["front"] = json!(true);
         }
         self.call(Method::New, params)
     }
@@ -375,8 +375,14 @@ impl AppLink {
         self.editor(tab_id, EditorOp::Insert, Some(json!({ "text": text, "at": at.to_json() })))
     }
 
-    pub fn set_text(&mut self, tab_id: &str, text: &str) -> Result<Value, String> {
-        self.editor(tab_id, EditorOp::SetText, Some(json!({ "text": text })))
+    /// Replaces the whole text of a tab. With no tab the request goes without one, and the app
+    /// refuses it (tabRequired): a whole-document replace never falls back to the focused tab.
+    pub fn set_text(&mut self, tab_id: Option<&str>, text: &str) -> Result<Value, String> {
+        let mut params = json!({ "op": EditorOp::SetText.name(), "args": { "text": text } });
+        if let Some(id) = tab_id {
+            params["tabId"] = json!(id);
+        }
+        self.call(Method::Editor, params)
     }
 
     /// Selects from `anchor` to `head`, or puts the cursor at `anchor`.
@@ -403,7 +409,7 @@ impl AppLink {
         if !Path::new(&full).is_file() {
             return Err(error_of(ErrorKind::FileNotFound, format!("No tab is open for {path}, and the file {full} does not exist.")));
         }
-        let opened = self.open(std::slice::from_ref(&full), false, true, None)?;
+        let opened = self.open_placed(std::slice::from_ref(&full), false, None, false, None, None)?;
         find_tab_by_path(&opened["tabs"], &full)
             .or_else(|| opened["tabs"][0]["tabId"].as_str().map(str::to_owned))
             .ok_or_else(|| format!("Zettelblock did not open {full}."))
@@ -501,22 +507,20 @@ mod tests {
     impl Handler for DiskError {
         fn handle(&self, _method: Method, _params: Map<String, Value>) -> Result<Value, ShellError> {
             self.0.fetch_add(1, Ordering::SeqCst);
-            Err("Access is denied. (os error 5)".into())
+            Err("Access is denied.".into())
         }
     }
 
-    /// An app error whose text contains "(os error" is the app's answer, not a lost
-    /// connection. The agent gets its reason, and the call is not sent a second time.
     #[test]
-    fn an_app_error_with_an_os_error_text_is_sent_once_and_keeps_its_reason() {
+    fn an_app_error_is_its_answer_so_the_call_is_sent_once_and_keeps_its_reason() {
         let instance = format!("zblock-link-test-{}", std::process::id());
         let server = ControlServer::try_bind(Some(&instance)).unwrap().expect("the test channel");
         let calls = Arc::new(AtomicU32::new(0));
         server.start(Arc::new(DiskError(calls.clone())));
         let mut link = AppLink { folder: PathBuf::new(), instance: Some(instance), client: None, last_resolved: None, focused_used: None };
-        assert_eq!(link.call(Method::CloseTab, json!({ "tabId": "t1" })).unwrap_err(), "Access is denied. (os error 5)");
+        assert_eq!(link.call(Method::CloseTab, json!({ "tabId": "t1" })).unwrap_err(), "Access is denied.");
         assert_eq!(calls.load(Ordering::SeqCst), 1, "sent once");
-        assert_eq!(link.call(Method::Save, json!({ "tabId": "t1" })).unwrap_err(), "Access is denied. (os error 5)", "the connection stays usable");
+        assert_eq!(link.call(Method::Save, json!({ "tabId": "t1" })).unwrap_err(), "Access is denied.", "the connection stays usable");
         assert_eq!(calls.load(Ordering::SeqCst), 2);
     }
 

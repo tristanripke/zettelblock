@@ -99,11 +99,11 @@ mod imp {
 
     fn write_atomic(path: &Path, data: &[u8]) -> Result<(), String> {
         if let Some(dir) = path.parent() {
-            fs::create_dir_all(dir).map_err(|e| e.to_string())?;
+            fs::create_dir_all(dir).map_err(|e| zettelblock_core::error::io_message(&e))?;
         }
         let temp = path.with_extension("tmp");
-        fs::write(&temp, data).map_err(|e| e.to_string())?;
-        fs::rename(&temp, path).map_err(|e| e.to_string())
+        fs::write(&temp, data).map_err(|e| zettelblock_core::error::io_message(&e))?;
+        fs::rename(&temp, path).map_err(|e| zettelblock_core::error::io_message(&e))
     }
 
     /// Lets the desktop see the change at once, where the tool exists.
@@ -134,7 +134,7 @@ mod imp {
             }
             "remove" => {
                 if own_entry(&entry).is_some() {
-                    fs::remove_file(&entry).map_err(|e| e.to_string())?;
+                    fs::remove_file(&entry).map_err(|e| zettelblock_core::error::io_message(&e))?;
                     let _ = fs::remove_file(&icon);
                     if let Some(dir) = entry.parent() {
                         update_database(dir);

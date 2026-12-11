@@ -16,19 +16,19 @@ function flashCount(): number {
 describe('flash duration (3.5, Settings key flashSeconds)', () => {
   afterEach(() => setFlashSeconds(FLASH_DEFAULT));
 
-  it('has the choices of the Rust list and the default of 2 s', () => {
+  it('has the choices of the Rust list and the default of 5 s', () => {
     const rs = readFileSync(fileURLToPath(new URL('../../shell-tauri/crates/zettelblock-core/src/settings.rs', import.meta.url)), 'utf8');
     expect(rs).toMatch(/FLASH_SECONDS: \[i64; 5\] = \[0, 1, 2, 3, 5\];/);
-    expect(rs).toMatch(/DEFAULT_FLASH_SECONDS: i64 = 2;/);
+    expect(rs).toMatch(/DEFAULT_FLASH_SECONDS: i64 = 5;/);
     expect([...FLASH_CHOICES]).toEqual([0, 1, 2, 3, 5]);
-    expect(FLASH_DEFAULT).toBe(2);
+    expect(FLASH_DEFAULT).toBe(5);
   });
 
   it('clears 100 ms after the fade ends', () => {
-    expect(getFlashSeconds()).toBe(2);
-    expect(flashClearMs()).toBe(2100);
-    setFlashSeconds(5);
+    expect(getFlashSeconds()).toBe(5);
     expect(flashClearMs()).toBe(5100);
+    setFlashSeconds(2);
+    expect(flashClearMs()).toBe(2100);
   });
 
   it('ignores a value that is not a choice', () => {
@@ -49,7 +49,9 @@ describe('flash duration (3.5, Settings key flashSeconds)', () => {
     expect(readSettings({}).flashSeconds).toBeUndefined();
     expect(readSettings({ flashSeconds: 5 }).flashSeconds).toBe(5);
     expect(readSettings({ flashSeconds: 0 }).flashSeconds).toBe(0);
-    expect(readSettings({ flashSeconds: 7 }).flashSeconds).toBe(2);
+    // A stored choice stays, also 2, the default of an older version.
+    expect(readSettings({ flashSeconds: 2 }).flashSeconds).toBe(2);
+    expect(readSettings({ flashSeconds: 7 }).flashSeconds).toBe(5);
   });
 
   it('colors the highlight with the see-through variant of a named color', () => {

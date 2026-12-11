@@ -92,6 +92,16 @@
       }
     },
     {
+      "case": "tabRequired",
+      "reply": {
+        "id": 1,
+        "error": {
+          "message": "Name the tab whose whole text to replace, by its tab id or file path (the focused tab is t1, notes.md).",
+          "code": "tabRequired"
+        }
+      }
+    },
+    {
       "case": "other",
       "reply": {
         "id": 1,

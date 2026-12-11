@@ -111,7 +111,8 @@ function fakeCall(method: string, p: Record<string, unknown>): unknown {
         if (!order.includes(name)) openDoc(name, SAMPLES[name] ?? '', path, isViewMode(p.mode) ? p.mode : undefined);
         return name;
       });
-      if (p.focus !== false) showDoc(ids[ids.length - 1]);
+      // As the Shell's open (ARCHITECTURE.md 7): the files wait in the background unless focus or front asks for the last one.
+      if (p.focus === true || p.front === true) showDoc(ids[ids.length - 1]);
       return { tabs: ids.map(tabInfo) };
     }
     case 'new':

@@ -11,6 +11,11 @@ pub const COMMANDS: [&str; 26] = [
     "select", "scroll", "replace", "insert", "set-text", "set", "window", "connect", "mcp", "help",
 ];
 
+/// The option with which `zblock` starts the app for an agent. The window then shows without the
+/// keyboard focus, so a start does not take the keyboard from the program that the user works in.
+/// The user's own starts never have it.
+pub const BACKGROUND_ARG: &str = "--background";
+
 /// True when the argument is a command of `zblock` (exact, lower case).
 pub fn is_command(arg: &str) -> bool {
     COMMANDS.contains(&arg)

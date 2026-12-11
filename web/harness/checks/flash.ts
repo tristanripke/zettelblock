@@ -64,9 +64,9 @@ export async function flashCheck(): Promise<string[]> {
   await settle();
   check(!lastFlash(), 'Off: an agent edit does not flash');
 
-  await zb.shellCall('updateSettings', { flashSeconds: 2 });
-  await settle(() => cssDuration() === '2s');
-  check(cssDuration() === '2s', 'back to the default of 2 s');
+  await zb.shellCall('updateSettings', { flashSeconds: 5 });
+  await settle(() => cssDuration() === '5s');
+  check(cssDuration() === '5s', 'back to the default of 5 s');
   await request('replace', { oldText: 'NO FLASH\nFLASH CHECK\n', newText: '' }, 'notes');
 
   // The color of the highlight: Theme by default, a named color uses its see-through -hl variant.

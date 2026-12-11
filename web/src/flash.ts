@@ -2,13 +2,13 @@
 // The highlight fades out in the time of the Settings key flashSeconds
 // (ARCHITECTURE.md 3.5): a CSS animation on --zb-flash-duration. A timer
 // removes the decorations 100 ms after the fade ends.
-import { ChangeSet, StateEffect, StateField, type Range } from '@codemirror/state';
+import { ChangeSet, Prec, StateEffect, StateField, type Range } from '@codemirror/state';
 import { Decoration, EditorView, type DecorationSet } from '@codemirror/view';
 
 /** The choices of Settings, Advanced, in seconds. 0 is off. The Rust shell checks the same list (settings::FLASH_SECONDS). */
 export const FLASH_CHOICES = [0, 1, 2, 3, 5] as const;
-/** The default is 2 s. */
-export const FLASH_DEFAULT = 2;
+/** The default is 5 s. A settings file keeps the value that it holds. */
+export const FLASH_DEFAULT = 5;
 /** The clear timer waits this much longer than the fade, so the fade always ends first. */
 const CLEAR_EXTRA_MS = 100;
 
@@ -65,7 +65,9 @@ export const flashField = StateField.define<DecorationSet>({
     }
     return value;
   },
-  provide: (field) => EditorView.decorations.from(field),
+  // The highest precedence makes the highlight the innermost mark: it is a background only, so it splits itself
+  // around the other marks of the line, and a box such as a list prefix or an inline code span stays whole.
+  provide: (field) => Prec.highest(EditorView.decorations.from(field)),
 });
 
 let nextId = 1;

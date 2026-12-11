@@ -18,6 +18,7 @@ import json
 import os
 import subprocess
 import sys
+import threading
 import time
 
 sys.path.insert(0, os.path.dirname(__file__))
@@ -68,10 +69,11 @@ def wait_copy(text, seconds=4.0):
 
 
 def new_untitled():
-    """A new untitled tab, whatever is focused. Its id."""
-    code, _, err = zb("new")
-    assert code == 0, err
-    return tabs()["activeTabId"]
+    """A new untitled tab, whatever is focused. Its id, from zblock's answer "new <id> ...": the tab
+    waits in the background, so it is not the active tab."""
+    code, out, err = zb("new")
+    assert code == 0 and out.startswith("new "), err
+    return out.split()[1]
 
 
 def by_title(title):
@@ -343,12 +345,23 @@ try:
         d_before = len(dialogs(c))
         # The app and its web view, for the wait before the next start.
         tree = zbtest.process_tree(proc.pid)
-        # A normal quit, as the block ends: it asks nothing, and the text stays.
+        # A normal quit, as the block ends: it asks nothing, and the text stays. The app's own end is
+        # read apart from the end of its web view, which WebView2 tears down after the app.
+        ended = {}
+        watcher = threading.Thread(target=lambda: (proc.wait(), ended.setdefault("app", time.time())), daemon=True)
+        watcher.start()
         t0 = time.time()
-    quit_time = time.time() - t0
+    all_ended = time.time() - t0
+    watcher.join(10)
     log.seek(0)
     output = log.read().decode("utf-8", errors="replace")
-    check("a quit asks nothing and ends quickly", quit_time < 8, f"{quit_time:.1f} s")
+    app_ended = round(ended["app"] - t0, 1) if "app" in ended else None
+    # The quit writes the copies of the unsaved tabs and the settings, well under a second on a quiet
+    # machine. 8 s leaves room for a loaded one: a quit that takes longer is a window that the user
+    # sees hang. The web view's own teardown is printed, not judged: it can take up to a minute or
+    # two under load (zbtest.WEB_VIEW_WAIT), and the next start waits for it.
+    check("a quit asks nothing, and the app ends within 8 s", app_ended is not None and app_ended < 8, f"{app_ended} s")
+    print(f"the quit: the app ended after {app_ended} s, its web view after {all_ended:.1f} s", flush=True)
     check("the log has no document text", MARKER not in output, str(len(output)))
     check("settings.json has no document text", MARKER not in open(os.path.join(FOLDER, "settings.json"), encoding="utf-8").read())
     check("the copy is still there", len(copies()) == 1, str(list(copies())))

@@ -88,11 +88,14 @@ async Task<string?> Err(string method, JsonObject? p = null)
     try { await cl.CallAsync(method, p); return null; }
     catch (ControlException ex) { return ex.Message; }
 }
-async Task WaitEditor()
+// Waits until the editor of the tab answers, or the active tab's without a tab id.
+async Task WaitEditor(string? tabId = null)
 {
     for (var i = 0; i < 100; i++)
     {
-        try { await cl.CallAsync(Methods.Editor, new JsonObject { ["op"] = "read" }); return; }
+        var p = new JsonObject { ["op"] = "read" };
+        if (tabId is not null) p["tabId"] = tabId;
+        try { await cl.CallAsync(Methods.Editor, p); return; }
         catch (ControlException) { await Task.Delay(100); }
     }
     throw new Exception("editor not ready");
@@ -224,7 +227,7 @@ var ka = W("keep", "keymap-a.md");
 var kb = W("keep", "keymap-b.md");
 File.WriteAllText(ka, "a\n");
 File.WriteAllText(kb, "b\n");
-await Call(Methods.Open, new JsonObject { ["paths"] = new JsonArray(kb, ka) });
+await Call(Methods.Open, new JsonObject { ["paths"] = new JsonArray(kb, ka), ["focus"] = true });
 var km = await Call(Methods.UpdateSettings, new JsonObject { ["keymap"] = new JsonObject { ["closeTab"] = "Ctrl+Alt+W" } });
 Check(km["keymap"]!["closeTab"]!.ToString() == "ctrl+alt+w", "updateSettings keymap: closeTab is ctrl+alt+w (normalized)");
 await Post(new JsonObject { ["type"] = "shortcut", ["key"] = "ctrl+w" });
@@ -260,7 +263,7 @@ File.WriteAllText(Path.Combine(fixedDir, "Untitled 3.md"), "taken");
 var n3 = (await Call(Methods.New))["tab"]!;
 Check(n3["path"]!.ToString() == Path.Combine(fixedDir, "Untitled 4.md") && File.ReadAllText(Path.Combine(fixedDir, "Untitled 3.md")) == "taken", "a name in use is skipped and never overwritten");
 await Call(Methods.UpdateSettings, new JsonObject { ["newSheet"] = new JsonObject { ["location"] = "currentFolder" } });
-await Call(Methods.Open, new JsonObject { ["paths"] = new JsonArray(curFile) });
+await Call(Methods.Open, new JsonObject { ["paths"] = new JsonArray(curFile), ["focus"] = true });
 var n4 = (await Call(Methods.New))["tab"]!;
 Check(n4["path"]!.ToString() == W("cur", "Untitled.md"), "new in the folder of the current tab");
 await Call(Methods.UpdateSettings, new JsonObject { ["newSheet"] = new JsonObject { ["location"] = "ask" } });
@@ -337,12 +340,14 @@ await Call(Methods.CloseTab, new JsonObject { ["tabId"] = untitledId });
     Check(Langs(await Call(Methods.GetSettings)).Count == 2, "a bad language changes nothing");
     Check(await Err(Methods.UpdateSettings, new JsonObject { ["spellcheck"] = new JsonObject { ["dictionary"] = "x" } }) is not null, "an unknown spellcheck field is an error");
 
-    async Task<JsonObject?> LastPosted(string type) =>
-        ((JsonArray)(await Call("debug", new JsonObject { ["action"] = "posted", ["type"] = type }))["messages"]!).LastOrDefault() as JsonObject;
+    async Task<List<JsonObject>> AllPosted(string type) =>
+        ((JsonArray)(await Call("debug", new JsonObject { ["action"] = "posted", ["type"] = type }))["messages"]!).OfType<JsonObject>().ToList();
+    async Task<JsonObject?> LastPosted(string type) => (await AllPosted(type)).LastOrDefault();
+    // The page spell-checks its own tabs too, so a result of the page can come after the one that a check asked for.
     async Task<JsonObject?> WaitPosted(string type, Func<JsonObject, bool> match)
     {
         JsonObject? found = null;
-        await Until(async () => (found = await LastPosted(type)) is { } m && match(m), 4000);
+        await Until(async () => (found = (await AllPosted(type)).LastOrDefault(match)) is not null, 4000);
         return found;
     }
     var text = "The colour of the xqzvbt is grey, and the color is gray.";
@@ -403,24 +408,24 @@ await Call(Methods.CloseTab, new JsonObject { ["tabId"] = untitledId });
 
 // ---- flashSeconds: the highlight on outside and agent changes (3.5) ----
 {
-    Check(s["flashSeconds"]!.GetValue<int>() == 2, "first start: the highlight lasts 2 s");
+    Check(s["flashSeconds"]!.GetValue<int>() == 5, "first start with no settings file: the highlight lasts 5 s");
     async Task<string?> FlashCss() =>
         (await Call("debug", new JsonObject { ["action"] = "eval", ["script"] = "document.documentElement.style.getPropertyValue('--zb-flash-duration')" }))["result"]?.GetValue<string?>();
-    var fl = await Call(Methods.UpdateSettings, new JsonObject { ["flashSeconds"] = 5 });
+    var fl = await Call(Methods.UpdateSettings, new JsonObject { ["flashSeconds"] = 3 });
     string? css = null;
-    await Until(async () => (css = await FlashCss()) == "5s", 3000);
-    Check(fl["flashSeconds"]!.GetValue<int>() == 5 && css == "5s", "flashSeconds 5 reaches the editor: " + css);
+    await Until(async () => (css = await FlashCss()) == "3s", 3000);
+    Check(fl["flashSeconds"]!.GetValue<int>() == 3 && css == "3s", "flashSeconds 3 reaches the editor: " + css);
     Check(await Err(Methods.UpdateSettings, new JsonObject { ["flashSeconds"] = 4 }) is not null, "flashSeconds must be 0, 1, 2, 3, or 5");
     Check(await Err(Methods.UpdateSettings, new JsonObject { ["flashSeconds"] = "2" }) is not null, "flashSeconds must be a number");
     // An agent can set 1 to 5 seconds. The pipe refuses 0, and the page may choose it.
     var flashOff = await Err(Methods.UpdateSettings, new JsonObject { ["flashSeconds"] = 0 });
-    Check(flashOff == AgentPermissions.FlashOffMessage && (await Call(Methods.GetSettings))["flashSeconds"]!.GetValue<int>() == 5,
+    Check(flashOff == AgentPermissions.FlashOffMessage && (await Call(Methods.GetSettings))["flashSeconds"]!.GetValue<int>() == 3,
         "an agent cannot turn off the highlight: " + flashOff);
     await Call("debug", new JsonObject { ["action"] = "eval", ["script"] = "window.zettelblock.shellCall('updateSettings', { flashSeconds: 0 }); 0" });
     await Until(async () => (css = await FlashCss()) == "0s", 3000);
     Check(css == "0s" && (await Call(Methods.GetSettings))["flashSeconds"]!.GetValue<int>() == 0, "the Settings page can turn the highlight off");
-    fl = await Call(Methods.UpdateSettings, new JsonObject { ["flashSeconds"] = 2 });
-    Check(fl["flashSeconds"]!.GetValue<int>() == 2, "flashSeconds back to 2");
+    fl = await Call(Methods.UpdateSettings, new JsonObject { ["flashSeconds"] = 5 });
+    Check(fl["flashSeconds"]!.GetValue<int>() == 5, "flashSeconds back to the default, 5");
 
     // The highlight color is colors.flash: a named color uses its see-through variant (3.5).
     async Task<string?> FlashColor() =>
@@ -739,7 +744,7 @@ string CliIn(byte[] input, params string[] a)
     Check(Cli("set", "keymap.closeTab", "default").Contains("key closeTab         ctrl+w"), "zblock set keymap.closeTab default");
     Check(Cli("set", "flashSeconds", "off").Contains(AgentPermissions.FlashOffMessage) && Cli("set", "flashSeconds", "3").Contains("flashSeconds  3 s"),
         "zblock set flashSeconds off is refused with the text for the user; 3 works");
-    Cli("set", "flashSeconds", "2");
+    Cli("set", "flashSeconds", "5");
     Check(Cli("set", "zoom", "3").Contains("0.5 to 2.0"), "zblock set with a wrong value gives the error of the Shell");
     Check(CliIn(Encoding.UTF8.GetBytes("{\"zoom\": 1.1, \"colors\": {\"links\": null}}"), "set", "--file", "-").Contains("zoom          110 %"), "zblock set --file - with a JSON object");
     Check(Cli("set", "nonsense", "1").Contains("Unknown setting"), "zblock set with an unknown key is an error");
@@ -889,7 +894,7 @@ async Task<JsonNode?> SetPermissionsFromPage(JsonObject switches)
     Directory.CreateDirectory(W("perm"));
     File.WriteAllText(permFile, "# P\n\nOne line.\n");
     var pid = (await Call(Methods.Open, new JsonObject { ["paths"] = new JsonArray(permFile) }))["tabs"]![0]!["tabId"]!.ToString();
-    await WaitEditor();
+    await WaitEditor(pid);
     var mode0 = (await Call(Methods.GetSettings))["mode"]!.ToString();
     JsonObject Ed(string op, JsonObject? args = null) => new() { ["tabId"] = pid, ["op"] = op, ["args"] = args ?? new JsonObject() };
     var calls = new (string Action, string Method, Func<JsonObject> P)[]
@@ -1018,10 +1023,76 @@ async Task<JsonNode?> SetPermissionsFromPage(JsonObject switches)
     }
 }
 
+// ---- an agent's open stays in the background unless it asks (7, 14.4, the Panes paragraph of 19.4) ----
+{
+    Directory.CreateDirectory(W("place"));
+    foreach (var name in new[] { "user.md", "plain.md", "beside.md", "asked.md", "front.md" }) File.WriteAllText(W("place", name), $"# {name}\n\nText.\n");
+    async Task<JsonNode?> Eval(string script) => (await Call("debug", new JsonObject { ["action"] = "eval", ["script"] = script }))["result"];
+    async Task<List<string>> ShownTabs() =>
+        ((JsonArray)(await Call("debug", new JsonObject { ["action"] = "posted", ["type"] = "show" }))["messages"]!).OfType<JsonObject>().Select(m => m["docId"]?.ToString() ?? "").ToList();
+    // Each request of the Shell to bring the window to the front, also one that the no-focus switch of the tests stops.
+    async Task<int> FrontRequests() => (await Call("debug", new JsonObject { ["action"] = "windowRequests" }))["activate"]!.GetValue<int>();
+    async Task<string> ActiveTab() => (await Call(Methods.ListTabs))["activeTabId"]?.ToString() ?? "";
+    // The sections above leave panes of their own, so the check counts the panes that an open adds. Each placed file
+    // goes below the one before it, so the opens stay within the limit of 3 panes across.
+    async Task<string> OpenAs(string name, bool focus = false, bool front = false, string? below = null)
+    {
+        var p = new JsonObject { ["paths"] = new JsonArray(W("place", name)) };
+        if (focus) p["focus"] = true;
+        if (front) p["front"] = true;
+        if (below is not null) p["place"] = new JsonObject { ["side"] = "below", ["tabId"] = below };
+        return (await Call(Methods.Open, p))["tabs"]![0]!["tabId"]!.ToString();
+    }
+    async Task<List<JsonObject>> Panes() => ((JsonArray)(await Call(Methods.ListTabs))["panes"]!).OfType<JsonObject>().ToList();
+
+    // The user's tab, and the user's caret: the keyboard focus is in its editor.
+    var userTab = await OpenAs("user.md", focus: true);
+    await WaitEditor();
+    await Eval("window.__zbUser = document.querySelector('.zb-view.is-active .cm-content'); window.__zbUser.focus(); 0");
+    var front0 = await FrontRequests();
+
+    var plain = await OpenAs("plain.md");
+    Check(await ActiveTab() == userTab && !(await ShownTabs()).Contains(plain) && await FrontRequests() == front0,
+        "a plain open stays in the background: the user's tab stays active, the file is not shown, and the window is not asked forward");
+
+    var panesBefore = (await Panes()).Count;
+    var placed = await OpenAs("beside.md", below: userTab);
+    var panes = await Panes();
+    Check(panes.Count == panesBefore + 1 && await ActiveTab() == userTab && panes.Any(p => p["active"]!.GetValue<bool>() && p["showingTabId"]?.ToString() == userTab),
+        $"a placed open makes a pane, and the user's tab and pane stay active ({panesBefore} to {panes.Count} panes)");
+    Check(!(await ShownTabs()).Contains(placed) && await FrontRequests() == front0, "the placed file is not shown, and the window is not asked forward");
+    // The new pane has mounted its editor and some frames have drawn, so a focus lost on the way would show.
+    await Until(async () => (await Eval($"!!document.querySelector('.zb-view[data-doc-id=\"{placed}\"] .cm-content')"))?.GetValue<bool>() == true, 3000);
+    await Eval("window.__zbFrames = 0; (function next() { if (++window.__zbFrames < 5) requestAnimationFrame(next); })(); 0");
+    await Until(async () => (await Eval("window.__zbFrames"))?.GetValue<double>() >= 5, 3000);
+    var frames = (await Eval("window.__zbFrames"))?.GetValue<double>() ?? 0;
+    var sameFocus = (await Eval("document.activeElement === window.__zbUser"))?.GetValue<bool>() == true;
+    Check(sameFocus && frames >= 5, $"the keyboard focus stays in the user's editor after the new pane has drawn ({frames} frames)");
+
+    // focus: the tab becomes the active one, and the window stays where it is.
+    var asked = await OpenAs("asked.md", focus: true, below: placed);
+    var shown = false;
+    await Until(async () => shown = (await ShownTabs()).Contains(asked), 2000);
+    Check(await ActiveTab() == asked && shown && await FrontRequests() == front0, "focus makes the tab the active one and does not ask the window forward");
+
+    // front: the tab becomes the active one, and the window is asked forward once.
+    var fronted = await OpenAs("front.md", front: true);
+    shown = false;
+    await Until(async () => shown = (await ShownTabs()).Contains(fronted), 2000);
+    var frontAfter = await FrontRequests();
+    Check(await ActiveTab() == fronted && shown && frontAfter == front0 + 1, $"front makes the tab the active one and asks the window forward once ({front0} to {frontAfter})");
+
+    // new follows the same rule.
+    var sheet = (await Call(Methods.New))["tab"]!["tabId"]!.ToString();
+    Check(await ActiveTab() == fronted && !(await ShownTabs()).Contains(sheet) && await FrontRequests() == frontAfter, "a plain new stays in the background like an open");
+    foreach (var tab in new[] { sheet, fronted, asked, placed, plain, userTab }) await Call(Methods.CloseTab, new JsonObject { ["tabId"] = tab });
+}
+
 // ---- view state survives a restart ----
 var longFile = W("keep", "long.md");
 File.WriteAllText(longFile, string.Join("\n", Enumerable.Range(1, 400).Select(i => $"Line {i} of a long file with some text.")) + "\n");
-var lt = (JsonArray)(await Call(Methods.Open, new JsonObject { ["paths"] = new JsonArray(longFile) }))["tabs"]!;
+// The user's own tab: it is the active one when the window closes, as after the user's own open.
+var lt = (JsonArray)(await Call(Methods.Open, new JsonObject { ["paths"] = new JsonArray(longFile), ["focus"] = true }))["tabs"]!;
 var lid = lt[0]!["tabId"]!.ToString();
 await Call(Methods.Editor, new JsonObject { ["tabId"] = lid, ["op"] = "scrollTo", ["args"] = new JsonObject { ["line"] = 200 } });
 await Call(Methods.Editor, new JsonObject { ["tabId"] = lid, ["op"] = "setSelection", ["args"] = new JsonObject { ["anchor"] = new JsonObject { ["line"] = 210, ["column"] = 3 }, ["head"] = new JsonObject { ["line"] = 210, ["column"] = 9 } } });

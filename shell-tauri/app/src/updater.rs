@@ -172,6 +172,7 @@ fn describe(e: &tauri_plugin_updater::Error) -> (&'static str, String) {
         E::Minisign(_) | E::SignatureUtf8(_) | E::SignedVersionMismatch { .. } | E::MissingSignedVersion => {
             ("badSignature", english("settings.sections.update_error_bad_signature"))
         }
+        E::Io(io) => ("failed", format!("The update failed: {}", zettelblock_core::error::io_message(io))),
         _ => ("failed", format!("The update failed: {e}")),
     }
 }

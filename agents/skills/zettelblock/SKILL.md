@@ -11,28 +11,47 @@ not run. Zettelblock is not a code editor: do not use it for source code.
 
 ## When to use it
 
-- The user asks to see a file, or a result reads better as a document: open
-  the file as a tab with `zblock open`. Do not paste long text into the chat.
+- The user wants a file in Zettelblock, or a result reads better as a
+  document: open the file as a tab with `zblock open`. Do not paste long text
+  into the chat.
 - The user has a file open in Zettelblock and asks for a change: edit it with
   `zblock`. The cursor of the user, the unsaved text, and the undo history stay.
-- The user wants to follow along: open the file first, then edit it in small
-  steps.
+- The user wants to follow along: open the file first with `--focus`, then
+  edit it in small steps.
+
+A file that you open (`zblock open`, `zblock new`) stays in the background:
+the tab of the user stays active, and the Zettelblock window stays where it
+is. This is right for a file that you open for your own work.
+
+- Add `--focus` when the user asked for that file or wants to follow your
+  edits. Its tab becomes the active one, and the window stays where it is.
+- Add `--front` only when the user asks in this request to see the file now.
+  The tab becomes active and Zettelblock comes in front of other programs. It
+  takes the keyboard from the program that the user is in, so never add it on
+  your own.
 
 ## Commands
 
-A tab is a tab id (from `zblock tabs`) or a file path. Without a tab, a command
+A tab is a tab id or a file path. `zblock open`, `zblock new`, and `zblock tabs`
+print the tab id of each tab: name it in the commands that follow, also for a
+file that waits in the background. Without a tab, a command
 uses the focused tab at that moment, the one the user is working in, and it reports
 which tab that was. Do not rely on it across steps: the user can click elsewhere.
+`zblock set-text` replaces the whole text, so it always needs a tab.
 Add `--json` for structured output.
 
 ```
-zblock open notes.md [--create] [--no-focus]   open files as tabs
+zblock open notes.md [--create] [--focus] [--front]
+                                                open files as tabs
+zblock new [file] [--focus] [--front]           make a new sheet
 zblock tabs                                     list the open tabs
 zblock panes                                    the panes: the place of each, its tabs,
                                                 and the tab it shows
-zblock open notes.md --right draft.md           make a pane beside an open tab
+zblock open notes.md --right draft.md [--focus] [--front]
+                                                make a pane beside an open tab
                                                 (or --left, --above, --below)
-zblock open notes.md --with draft.md            join the pane of an open tab
+zblock open notes.md --with draft.md [--focus] [--front]
+                                                join the pane of an open tab
 zblock read notes.md                            the text as the editor shows it
 zblock outline notes.md                         the headings with line numbers
 zblock selection notes.md                       what the user selected
@@ -73,6 +92,9 @@ also when the user clicks elsewhere. The focused tab can change while you work.
 - You do not know which file: ask one short question that names the options.
 - Rearrange panes only when the user tells you to. `--right`, `--left`,
   `--above`, `--below`, and `--with` move a file that is already open.
+- A file that you place this way also stays in the background. Name the file
+  in the commands that follow, since a command without a tab still goes to the
+  tab of the user.
 
 ## Rules
 
@@ -106,6 +128,8 @@ also when the user clicks elsewhere. The focused tab can change while you work.
      it.
    - `editorTimeout`: the editor did not load or answer in time, so the call
      may have run. Read the tab, then try once more if the change is not there.
+   - `tabRequired`: the command replaces the whole text and named no tab.
+     Nothing changed. Name the tab by its tab id or file path.
 
    An error without a code has only its message. Read it and fix the cause.
 7. Exit code 3 means the user turned this action off in Zettelblock Settings,

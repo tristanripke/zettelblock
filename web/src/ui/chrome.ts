@@ -100,12 +100,19 @@ export function gearPath(teeth = 8, outer = 6.6, inner = 4.9, hole = 2.1): strin
 }
 const COG = gearPath();
 
+/** The parts of the title row that a modal blocks: the tab strips, the + buttons and the cog. The window controls, the drag areas and the logo stay usable. */
+export function tabParts(row: HTMLElement): HTMLElement[] {
+  return [...row.querySelectorAll<HTMLElement>('.zb-bar > :not(.zb-drag), .zb-cog')];
+}
+
 export class Chrome {
   private readonly row: HTMLElement;
   private readonly edges: HTMLElement;
   private leftParts: HTMLElement[] = [];
   private rightParts: HTMLElement[] = [];
   private mounted = false;
+  /** A modal blocks the tabs (blockTabs). The row keeps them blocked when it draws again. */
+  private tabsBlocked = false;
 
   constructor(private readonly options: ChromeOptions) {
     this.row = h('header', { class: 'zb-chrome', style: `height:${STRIP_HEIGHT}px` });
@@ -137,6 +144,22 @@ export class Chrome {
   /** True when the node is in the chrome row or the tab bar of a lower pane (the F6 region "tabs"). */
   contains(node: Node | null): boolean {
     return !!node && (this.row.contains(node) || this.options.panes.barContains(node));
+  }
+
+  /** The window frame for a modal (ModalFrame of whatsnew.ts): the title row and the resize edges, once they show. */
+  frameElements(): HTMLElement[] {
+    return this.mounted && ui.chromeActive ? [this.row, this.edges] : [];
+  }
+
+  /** The bottom of the title row in the viewport, or 0 without one. */
+  frameBottom(): number {
+    return this.mounted && ui.chromeActive ? this.row.getBoundingClientRect().bottom : 0;
+  }
+
+  /** While a modal shows, the tabs and buttons of the row take no input. */
+  blockTabs(on: boolean) {
+    this.tabsBlocked = on;
+    for (const el of tabParts(this.row)) el.inert = on;
   }
 
   /** The width that the title row takes from the first and the last pane along the top. */
@@ -259,6 +282,7 @@ export class Chrome {
     });
     const barArea = h('div', { class: 'zb-bars' }, ...bars.values());
     this.row.replaceChildren(...leftParts, barArea, ...rightParts);
+    if (this.tabsBlocked) this.blockTabs(true);
     panes.attachRow(this.row, barArea, bars);
     // After attachRow: the bars have their widths now. A wider list would cut the place back to 0.
     restoreScroll();

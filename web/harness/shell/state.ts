@@ -99,7 +99,7 @@ export const fakeSettings: Record<string, unknown> = {
   newSheet: { location: 'currentFolder', folder: samplePath('New sheets') },
   showLogo: TAURI ? null : true,
   // The highlight on outside and agent changes (3.5): 0 (off), 1, 2, 3, or 5 seconds.
-  flashSeconds: 2,
+  flashSeconds: 5,
   // The format toolbar near a selection (5.2), default on.
   formatToolbar: true,
   // Line numbers and the word count bar (5), both off by default.

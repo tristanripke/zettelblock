@@ -1116,6 +1116,7 @@ mod tests {
             ("changedOnDisk", crate::disk_sync::SAVE_CHANGED_ON_DISK),
             ("unsavedText", "Untitled has unsaved text and no file, so it stays open. Save it to a path first, or ask the user to close it."),
             ("editorTimeout", "The editor did not load within 15 s."),
+            ("tabRequired", "Name the tab whose whole text to replace, by its tab id or file path (the focused tab is t1, notes.md)."),
             ("other", "Parameter zoom must be from 0.5 to 2.0 (50 % to 200 %)."),
         ];
         let mut cases = vec![

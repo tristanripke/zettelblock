@@ -26,6 +26,8 @@ Zettelblock is not a code editor: do not use it to show source code. \
 Use open_files to show such a file to the user. Each tab has a view mode: markdown (live preview), \
 plain (the text as it is), or table (only .csv and .tsv). Zettelblock picks the mode from the extension. \
 Use set_view_mode to change it. \
+A tab that open_files or new_tab makes waits in the background. Give its tabId or path to every later tool: \
+a tool without either acts on the focused tab, which is the user's tab. \
 You can also edit an open file on disk with your normal file tools, and the tab updates live. \
 Use the other tools of this server for work that needs the cursor, the selection, unsaved text, scrolling, the theme, or the window. \
 The user can turn each action off in Zettelblock Settings, Agent permissions. A tool whose action is off returns an error that says so: \
@@ -180,7 +182,7 @@ fn error_response(id: Value, code: i64, message: &str) -> Value {
 
 fn tab_props() -> Map<String, Value> {
     let mut m = Map::new();
-    m.insert("tabId".into(), json!({ "type": "string", "description": "Id of the tab, from list_tabs. Default: the focused tab, the one that shows in the active pane." }));
+    m.insert("tabId".into(), json!({ "type": "string", "description": "Id of the tab, from the result of open_files or new_tab, or from list_tabs. Default: the focused tab, the one that shows in the active pane, where the user is working. A tab that open_files or new_tab made waits in the background, so it is not the focused tab: name it." }));
     m.insert("path".into(), json!({ "type": "string", "description": "Absolute path of the file, instead of tabId. Zettelblock opens the file if no tab shows it." }));
     m
 }
@@ -317,11 +319,16 @@ fn req_str<'a>(a: &'a Args, key: &str) -> Result<&'a str, String> {
 }
 
 fn opt_bool(a: &Args, key: &str, fallback: bool) -> Result<bool, String> {
+    Ok(given_bool(a, key)?.unwrap_or(fallback))
+}
+
+/// A true or false argument, or None when the agent did not give it.
+fn given_bool(a: &Args, key: &str) -> Result<Option<bool>, String> {
     match a.get(key) {
-        None | Some(Value::Null) => Ok(fallback),
-        Some(Value::Bool(b)) => Ok(*b),
-        Some(Value::String(s)) if s.eq_ignore_ascii_case("true") => Ok(true),
-        Some(Value::String(s)) if s.eq_ignore_ascii_case("false") => Ok(false),
+        None | Some(Value::Null) => Ok(None),
+        Some(Value::Bool(b)) => Ok(Some(*b)),
+        Some(Value::String(s)) if s.eq_ignore_ascii_case("true") => Ok(Some(true)),
+        Some(Value::String(s)) if s.eq_ignore_ascii_case("false") => Ok(Some(false)),
         _ => Err(format!("Argument {key} must be true or false.")),
     }
 }
@@ -396,12 +403,13 @@ fn tools() -> Vec<Tool> {
         Tool {
             name: "open_files",
             title: "Open files in Zettelblock",
-            description: "Open one or more files as tabs in the Zettelblock window. Zettelblock starts if it is not running. Use this tool when the user asks you to show, open, or review a markdown file, a text file or log, a data or config file (JSON, YAML, TOML, INI, XML), or a CSV or TSV file. Do not use it for source code. Markdown opens in live preview, CSV and TSV open as a table, and the other types open as plain text. Give mode to open the files in another view mode. Zettelblock keeps that choice for the next open. A file that is already open gets focus and no second tab opens. Set create to true to create a file that does not exist. Set focus to false to keep the current tab active. Give place to arrange panes, only when the user asks for it: side right, left, above, or below makes a pane beside the open tab that path or tabId names, and side with joins its pane. A file that is already open moves there. The limit is 3 panes across and 3 down. You can also edit the file on disk with your normal file tools. The open tab then updates live and keeps the cursor and the scroll position. Use the editing tools of this server only for work that needs the cursor, the selection, or the unsaved text of the editor.",
+            description: "Open one or more files as tabs in the Zettelblock window. Zettelblock starts if it is not running. Use this tool when the user asks you to show, open, or review a markdown file, a text file or log, a data or config file (JSON, YAML, TOML, INI, XML), or a CSV or TSV file. Do not use it for source code. Markdown opens in live preview, CSV and TSV open as a table, and the other types open as plain text. Give mode to open the files in another view mode. Zettelblock keeps that choice for the next open. A file that is already open opens no second tab. The files open in the background: the user's tab and window stay as they are. The result holds each tab with its tabId. Give that tabId or the path to every later tool for the file: a tool without either acts on the focused tab, which is the user's tab. Set focus to true to make the last file the active tab, or front to true to also bring the Zettelblock window to the front, only when the user asks to see the file. Set create to true to create a file that does not exist. Give place to arrange panes, only when the user asks for it: side right, left, above, or below makes a pane beside the open tab that path or tabId names, and side with joins its pane. A file that is already open moves there. The limit is 3 panes across and 3 down. You can also edit the file on disk with your normal file tools. The open tab then updates live and keeps the cursor and the scroll position. Use the editing tools of this server only for work that needs the cursor, the selection, or the unsaved text of the editor.",
             schema: schema(
                 json!({
                     "paths": { "type": "array", "items": { "type": "string" }, "minItems": 1, "description": "Paths of the files. A relative path starts at the working folder of this server." },
                     "create": { "type": "boolean", "description": "Create a file that does not exist. Default: false." },
-                    "focus": { "type": "boolean", "description": "Show the last opened file. Default: true." },
+                    "focus": { "type": "boolean", "description": "Make the last opened file the active tab. Default: false." },
+                    "front": { "type": "boolean", "description": "Make the last opened file the active tab and bring the Zettelblock window to the front, with the keyboard. Default: false." },
                     "mode": mode_schema(),
                     "place": {
                         "type": "object",
@@ -432,7 +440,7 @@ fn tools() -> Vec<Tool> {
                         Some(link.place(side, reference)?)
                     }
                 };
-                link.open_placed(&paths, opt_bool(a, "create", false)?, opt_bool(a, "focus", true)?, mode.as_deref(), place)
+                link.open_placed(&paths, opt_bool(a, "create", false)?, given_bool(a, "focus")?, opt_bool(a, "front", false)?, mode.as_deref(), place)
             },
         },
         Tool {
@@ -450,11 +458,19 @@ fn tools() -> Vec<Tool> {
         Tool {
             name: "new_tab",
             title: "New sheet",
-            description: "Make a new empty sheet and show it in a new tab. Give path to create that file. The file must not exist. Without path, Zettelblock follows the \"new sheets\" setting: it creates an empty file Untitled.md (or Untitled 2.md, and so on) in the folder of the current tab or in the fixed folder. When the setting is \"ask\", the tab has no file until the user saves it. Use set_text to fill the tab. The result holds the new tab and its path.",
-            schema: schema(json!({ "path": { "type": "string", "description": "Path of the new file. A relative path starts at the working folder of this server. Optional." } }), false, &[]),
+            description: "Make a new empty sheet in a new tab. Like open_files, the tab waits in the background unless focus or front is true. Give path to create that file. The file must not exist. Without path, Zettelblock follows the \"new sheets\" setting: it creates an empty file Untitled.md (or Untitled 2.md, and so on) in the folder of the current tab or in the fixed folder. When the setting is \"ask\", the tab has no file until the user saves it. The result holds the new tab with its tabId and path. To fill the sheet, give that tabId to set_text or insert_text, and to every later tool for the sheet: a tool without a tabId or a path acts on the focused tab, which is the user's tab.",
+            schema: schema(
+                json!({
+                    "path": { "type": "string", "description": "Path of the new file. A relative path starts at the working folder of this server. Optional." },
+                    "focus": { "type": "boolean", "description": "Make the new sheet the active tab. Default: false." },
+                    "front": { "type": "boolean", "description": "Make the new sheet the active tab and bring the Zettelblock window to the front, with the keyboard. Default: false." },
+                }),
+                false,
+                &[],
+            ),
             read_only: false,
             handler: |a, link| {
-                link.new_tab(opt_str(a, "path").filter(|s| !s.is_empty()))
+                link.new_tab(opt_str(a, "path").filter(|s| !s.is_empty()), given_bool(a, "focus")?, opt_bool(a, "front", false)?)
             },
         },
         Tool {
@@ -589,13 +605,14 @@ fn tools() -> Vec<Tool> {
         Tool {
             name: "set_text",
             title: "Replace the whole text",
-            description: "Replace the whole text of a document. Zettelblock compares the old and the new text and changes only the parts that differ. Thus the cursor and the scroll position stay in place when most of the text stays the same. Prefer replace_text for a small change.",
+            description: "Replace the whole text of a document. Give tabId or path: without either, the tool returns the error tabRequired and changes nothing. Zettelblock compares the old and the new text and changes only the parts that differ. Thus the cursor and the scroll position stay in place when most of the text stays the same. Prefer replace_text for a small change.",
             schema: schema(json!({ "text": { "type": "string", "description": "The new text of the document." } }), true, &["text"]),
             read_only: false,
             handler: |a, link| {
                 let text = eol(req_str(a, "text")?);
-                let tab = resolve(a, link, true)?;
-                link.set_text(&tab, &text)
+                let named = opt_str(a, "tabId").or_else(|| opt_str(a, "path")).is_some_and(|s| !s.is_empty());
+                let tab = if named { Some(resolve(a, link, true)?) } else { None };
+                link.set_text(tab.as_deref(), &text)
             },
         },
         Tool {

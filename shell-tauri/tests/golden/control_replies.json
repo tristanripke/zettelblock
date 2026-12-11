@@ -438,7 +438,7 @@
           "words": []
         },
         "showLogo": true,
-        "flashSeconds": 2,
+        "flashSeconds": 5,
         "formatToolbar": true,
         "lineNumbers": false,
         "wordCount": false,
@@ -560,7 +560,7 @@
           "words": []
         },
         "showLogo": true,
-        "flashSeconds": 2,
+        "flashSeconds": 5,
         "formatToolbar": true,
         "lineNumbers": false,
         "wordCount": false,
@@ -665,7 +665,7 @@
           "path": "<work>/new.md",
           "title": "new.md",
           "dirty": false,
-          "active": true,
+          "active": false,
           "deletedOnDisk": false,
           "mode": "markdown",
           "tooLarge": false
@@ -720,7 +720,7 @@
             "path": "<work>/e.md",
             "title": "e.md",
             "dirty": false,
-            "active": true,
+            "active": false,
             "deletedOnDisk": false,
             "mode": "markdown",
             "tooLarge": false
@@ -755,12 +755,12 @@
             "path": "<work>/a.md",
             "title": "a.md",
             "dirty": false,
-            "active": false,
+            "active": true,
             "deletedOnDisk": false,
             "mode": "markdown",
             "tooLarge": false,
             "pane": "left",
-            "showing": false
+            "showing": true
           },
           {
             "tabId": "<tab2>",
@@ -796,14 +796,14 @@
             "mode": "markdown",
             "tooLarge": false,
             "pane": "left",
-            "showing": true
+            "showing": false
           },
           {
             "tabId": "<tab6>",
             "path": "<work>/e.md",
             "title": "e.md",
             "dirty": false,
-            "active": true,
+            "active": false,
             "deletedOnDisk": false,
             "mode": "markdown",
             "tooLarge": false,
@@ -811,12 +811,12 @@
             "showing": true
           }
         ],
-        "activeTabId": "<tab6>",
+        "activeTabId": "<tab1>",
         "panes": [
           {
             "position": "left",
-            "active": false,
-            "showingTabId": "<tab5>",
+            "active": true,
+            "showingTabId": "<tab1>",
             "tabIds": [
               "<tab4>",
               "<tab1>",
@@ -827,7 +827,7 @@
           },
           {
             "position": "right",
-            "active": true,
+            "active": false,
             "showingTabId": "<tab6>",
             "tabIds": [
               "<tab6>"
@@ -1106,6 +1106,24 @@
     "reply": {
       "error": {
         "message": "oldText was not found."
+      }
+    }
+  },
+  {
+    "label": "a whole-text replace with no tab",
+    "request": {
+      "method": "editor",
+      "params": {
+        "op": "setText",
+        "args": {
+          "text": "x"
+        }
+      }
+    },
+    "reply": {
+      "error": {
+        "message": "Name the tab whose whole text to replace, by its tab id or file path (the focused tab is t2, a.md).",
+        "code": "tabRequired"
       }
     }
   },

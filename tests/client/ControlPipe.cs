@@ -146,7 +146,7 @@ public static class SettingsNames
     /// </summary>
     public static readonly IReadOnlyList<int> FlashSeconds = [0, 1, 2, 3, 5];
 
-    public const int DefaultFlashSeconds = 2;
+    public const int DefaultFlashSeconds = 5;
 
     public static bool IsFlashSeconds(double seconds) => seconds == Math.Floor(seconds) && FlashSeconds.Contains((int)seconds);
 

@@ -24,7 +24,7 @@ struct FakeApp {
 }
 
 /// One error of each kind, with the app's wording, for the golden of how zblock shows them.
-const ERRORS: [(&str, &str); 10] = [
+const ERRORS: [(&str, &str); 11] = [
     ("permissionDenied", ""),
     ("unknownMethod", "Unknown method \"save\"."),
     ("noSuchTab", "No tab with id \"t1\"."),
@@ -34,7 +34,8 @@ const ERRORS: [(&str, &str); 10] = [
     ("changedOnDisk", zettelblock_core::disk_sync::SAVE_CHANGED_ON_DISK),
     ("unsavedText", "a.md has unsaved text and no file, so it stays open. Save it to a path first, or ask the user to close it."),
     ("editorTimeout", "The editor did not load within 15 s."),
-    ("other", "Access is denied. (os error 5)"),
+    ("tabRequired", "Name the tab whose whole text to replace, by its tab id or file path (the focused tab is t1, a.md)."),
+    ("other", "Access is denied."),
 ];
 
 fn tab(id: &str, path: &str, active: bool, mode: &str) -> Value {
@@ -118,6 +119,8 @@ impl Handler for FakeApp {
                 Some("getSelection") => Ok(json!({ "anchor": { "line": 3, "column": 1 }, "head": { "line": 3, "column": 5 }, "text": "Some" })),
                 Some("scrollTo") => Ok(json!({ "line": 5 })),
                 Some("replace") => Ok(json!({ "replacements": 1 })),
+                // As the app: a whole-text replace names its tab.
+                Some("setText") if s("tabId").is_none() => Err(ShellError::tab_required(Some(("t1", "a.md")))),
                 Some("flush") | Some("setSelection") | Some("insert") | Some("setText") => Ok(json!({ "ok": true })),
                 other => Err(format!("Unknown editor op {other:?}.").into()),
             },
@@ -215,6 +218,10 @@ fn golden_command_line() {
         (&["open", "a.md", "b.txt"], None),
         (&["open", "c.md", "--create", "--no-focus", "--mode", "plain"], None),
         (&["open", "c.md", "--right", "a.md"], None),
+        (&["open", "c.md", "--right", "a.md", "--focus"], None),
+        (&["open", "c.md", "--focus", "--no-focus"], None),
+        (&["open", "c.md", "--front"], None),
+        (&["open", "c.md", "--focus", "--front"], None),
         (&["open", "c.md", "--with", "t2"], None),
         (&["new", "n.md"], None),
         (&["mode", "plain"], None),
@@ -235,6 +242,8 @@ fn golden_command_line() {
         (&["insert", "--at", "end", "--file", "new.txt"], None),
         (&["insert", "--at", "2:1"], Some("From stdin.\r\n")),
         (&["set-text", "--file", "new.txt"], None),
+        (&["set-text", "t2", "--file", "new.txt"], None),
+        (&["set-text", "a.md", "--file", "new.txt"], None),
         (&["set", "colors.links", "blue"], None),
         (&["set", "spellcheck", "off"], None),
         (&["set", "newSheet.folder", "notes"], None),
@@ -321,6 +330,8 @@ fn golden_mcp_server() {
         ("tools/list", json!({})),
         ("tools/call", a("open_files", json!({ "paths": ["a.md", "c.md"], "create": true, "mode": "plain" }))),
         ("tools/call", a("open_files", json!({ "paths": ["c.md"], "place": { "side": "right", "path": "a.md" } }))),
+        ("tools/call", a("open_files", json!({ "paths": ["c.md"], "place": { "side": "right", "path": "a.md" }, "focus": true }))),
+        ("tools/call", a("open_files", json!({ "paths": ["c.md"], "front": true }))),
         ("tools/call", a("new_tab", json!({ "path": "n.md" }))),
         ("tools/call", a("list_tabs", json!({}))),
         ("tools/call", a("list_panes", json!({}))),
@@ -335,6 +346,8 @@ fn golden_mcp_server() {
         ("tools/call", a("insert_text", json!({ "text": "Added.\r\n", "at": "end" }))),
         ("tools/call", a("insert_text", json!({ "text": "x", "at": { "line": 2 } }))),
         ("tools/call", a("set_text", json!({ "text": "# New\n" }))),
+        ("tools/call", a("set_text", json!({ "text": "# New\n", "tabId": "t2" }))),
+        ("tools/call", a("set_text", json!({ "text": "# New\n", "path": "a.md" }))),
         ("tools/call", a("save", json!({ "tabId": "t1" }))),
         ("tools/call", a("rename_file", json!({ "tabId": "t1", "name": "z.md" }))),
         ("tools/call", a("set_view_mode", json!({ "mode": "plain" }))),

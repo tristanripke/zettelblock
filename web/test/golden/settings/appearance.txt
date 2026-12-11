@@ -247,6 +247,10 @@ color:flash:blue: apply colors {"colors":{"flash":"blue"}}
 -59       <button type="button" role="switch" class="zb-settings-switch" aria-checked="true" aria-labelledby="zb-settings-l-leaf" data-fk="leaf">
 +70 <details class="zb-settings-advanced" open>
 -61 <details class="zb-settings-advanced">
++145           <button type="button" role="radio" aria-checked="false" data-fk="flash:2">
+-136           <button type="button" role="radio" aria-checked="true" data-fk="flash:2">
++149           <button type="button" role="radio" aria-checked="true" data-fk="flash:5">
+-140           <button type="button" role="radio" aria-checked="false" data-fk="flash:5">
 
 ### the controls of "Linux, Yaru buttons, the system default logo, no flash setting"
 mode:system: apply mode {"mode":"system"}

@@ -27,6 +27,7 @@ import { renderHtmlFacet } from './md/safehtml';
 import { nextStep, outsideField, remoteEdit, ROUND_GAP_MS, RoundLog, sameText, stepSpec, type Round, type StepResult } from './outside';
 import { announce } from './announce';
 import { EditBar } from './editbar';
+import { revealEffects } from './reveal';
 import { recoveryBar, type RecoveryAction, type RecoveryOffer } from './recovery';
 import { defaultMode, fileTypeOf, isViewMode, languageFor, loadLanguage, spellKind, TABLE_LIMIT_CHARS, usesTextFont, type ViewMode } from './modes';
 import { codeHighlight, markdownHighlight } from './theme';
@@ -128,6 +129,7 @@ export class Doc {
     undo: () => this.app.undoOutside(this),
     showHistory: () => this.app.showHistory(this),
     close: () => this.dismissBar(),
+    focusText: () => this.view.focus(),
     // The text moved without a change of the view's size, so what the page places by the view follows it here.
     slid: () => this.app.geometryChanged(this),
   });
@@ -509,21 +511,14 @@ export class Doc {
     return nextStep(this.view.state, which);
   }
 
-  /** Apply the next undo or redo step and return the result. On success the text flashes and scrolls into view. */
+  /** Apply the next undo or redo step and return the result. On success the text flashes and shows (revealEffects). */
   runOutsideStep(which: 'undo' | 'redo'): StepResult {
     const next = nextStep(this.view.state, which);
     if (!next.ok) return next;
     const spec = stepSpec(next.step, which);
     const newDoc = spec.changes.apply(this.view.state.doc);
     const flash = flashEffect(spec.changes, newDoc);
-    let first = -1;
-    spec.changes.iterChangedRanges((_fa, _ta, fromB) => {
-      if (first < 0) first = fromB;
-    });
-    this.view.dispatch({
-      ...spec,
-      effects: [flash.effect, ...(first >= 0 ? [EditorView.scrollIntoView(first, { y: 'center' })] : [])],
-    });
+    this.view.dispatch({ ...spec, effects: [flash.effect, ...revealEffects(this.view, spec.changes)] });
     scheduleClear(this.view, flash.id);
     return next;
   }
@@ -536,7 +531,7 @@ export class Doc {
     if (sameText(this.view.state.doc, round.before)) return false;
     const changes = ChangeSet.of(diffToChanges(this.text, round.before) as ChangeSpec[], this.view.state.doc.length);
     const flash = flashEffect(changes, changes.apply(this.view.state.doc));
-    this.view.dispatch({ changes, effects: flash.effect, userEvent: 'input.restore', scrollIntoView: true });
+    this.view.dispatch({ changes, effects: [flash.effect, ...revealEffects(this.view, changes)], userEvent: 'input.restore' });
     scheduleClear(this.view, flash.id);
     return true;
   }
@@ -641,7 +636,7 @@ export class Doc {
     if (disk === null || sameText(this.view.state.doc, disk)) return false;
     const changes = ChangeSet.of(diffToChanges(this.text, disk) as ChangeSpec[], this.view.state.doc.length);
     const flash = flashEffect(changes, changes.apply(this.view.state.doc));
-    this.view.dispatch({ changes, effects: flash.effect, userEvent: 'input.restore', scrollIntoView: true });
+    this.view.dispatch({ changes, effects: [flash.effect, ...revealEffects(this.view, changes)], userEvent: 'input.restore' });
     scheduleClear(this.view, flash.id);
     this.dismissBar();
     return true;

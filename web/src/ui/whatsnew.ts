@@ -60,6 +60,30 @@ export function setPromoForTest(test: { files: Record<string, string>; images: R
 
 type Mode = 'none' | 'privacy' | 'full';
 
+/** The window frame above the modal: the title row and the resize edges stay usable and are not dimmed. */
+export interface ModalFrame {
+  /** The frame's elements in the page, or none when the page draws no title row. */
+  frameElements(): HTMLElement[];
+  /** The bottom of the title row in the viewport, where the backdrop starts. */
+  frameBottom(): number;
+  /** Block the tabs and buttons of the title row, while its window controls and drag area stay usable. */
+  blockTabs(on: boolean): void;
+}
+
+/**
+ * The elements that make the page inert apart from `keep`: each child of `parent`, and inside a child that holds a
+ * kept element, its children in the same way. A web dialog (19.6) can open above the modal and stays usable.
+ */
+function inertTargets(parent: Element, keep: readonly Element[]): HTMLElement[] {
+  const out: HTMLElement[] = [];
+  for (const el of parent.children) {
+    if (!(el instanceof HTMLElement) || el.inert || keep.includes(el) || el.classList.contains('zb-dialog-backdrop')) continue;
+    if (keep.some((k) => el.contains(k))) out.push(...inertTargets(el, keep));
+    else out.push(el);
+  }
+  return out;
+}
+
 /** The What's new of the window, for About, What's new. */
 let instance: WhatsNewCard | null = null;
 
@@ -92,7 +116,7 @@ export class WhatsNewCard {
   /** The elements that the modal made inert, so close() gives back only those. */
   private inertByUs: HTMLElement[] = [];
 
-  constructor(private opts: { container: HTMLElement; onClose: () => void; blocked: () => boolean }) {
+  constructor(private opts: { container: HTMLElement; onClose: () => void; blocked: () => boolean; frame?: ModalFrame }) {
     const onEsc = (e: KeyboardEvent) => {
       if (e.key !== 'Escape') return;
       e.preventDefault();
@@ -213,6 +237,7 @@ export class WhatsNewCard {
     this.error = null;
     this.render();
     if (this.mode === 'full') {
+      this.backdrop.style.top = `${this.opts.frame?.frameBottom() ?? 0}px`;
       this.backdrop.hidden = false;
       this.setPageInert(true);
       this.focusFirst();
@@ -243,15 +268,13 @@ export class WhatsNewCard {
 
   private setPageInert(on: boolean) {
     if (on) {
-      this.inertByUs = [...document.body.children].filter(
-        // A web dialog (19.6) can open above the modal and stays usable.
-        (el): el is HTMLElement => el instanceof HTMLElement && el !== this.backdrop && !el.inert && !el.classList.contains('zb-dialog-backdrop'),
-      );
+      this.inertByUs = inertTargets(document.body, [this.backdrop, ...(this.opts.frame?.frameElements() ?? [])]);
       for (const el of this.inertByUs) el.inert = true;
     } else {
       for (const el of this.inertByUs) el.inert = false;
       this.inertByUs = [];
     }
+    this.opts.frame?.blockTabs(on);
   }
 
   private focusFirst(): boolean {

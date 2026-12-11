@@ -253,22 +253,50 @@
       }
     },
     {
-      "case": "other",
+      "case": "tabRequired",
       "cli": {
         "exit": 1,
         "stdout": "",
-        "stderr": "zblock: no tab named, used the focused tab: t1  a.md  <cwd>/a.md\nzblock: Access is denied. (os error 5)\n"
+        "stderr": "zblock: no tab named, used the focused tab: t1  a.md  <cwd>/a.md\nzblock: Name the tab whose whole text to replace, by its tab id or file path (the focused tab is t1, a.md).\n"
       },
       "cliJson": {
         "exit": 1,
-        "stdout": "",
-        "stderr": "zblock: no tab named, used the focused tab: t1  a.md  <cwd>/a.md\nzblock: Access is denied. (os error 5)\n"
+        "stdout": "{\"error\":{\"code\":\"tabRequired\",\"message\":\"Name the tab whose whole text to replace, by its tab id or file path (the focused tab is t1, a.md).\"}}\n",
+        "stderr": "zblock: no tab named, used the focused tab: t1  a.md  <cwd>/a.md\nzblock: Name the tab whose whole text to replace, by its tab id or file path (the focused tab is t1, a.md).\n"
       },
       "mcpTool": {
         "content": [
           {
             "type": "text",
-            "text": "Access is denied. (os error 5)"
+            "text": "Name the tab whose whole text to replace, by its tab id or file path (the focused tab is t1, a.md)."
+          }
+        ],
+        "isError": true,
+        "structuredContent": {
+          "error": {
+            "code": "tabRequired",
+            "message": "Name the tab whose whole text to replace, by its tab id or file path (the focused tab is t1, a.md)."
+          }
+        }
+      }
+    },
+    {
+      "case": "other",
+      "cli": {
+        "exit": 1,
+        "stdout": "",
+        "stderr": "zblock: no tab named, used the focused tab: t1  a.md  <cwd>/a.md\nzblock: Access is denied.\n"
+      },
+      "cliJson": {
+        "exit": 1,
+        "stdout": "",
+        "stderr": "zblock: no tab named, used the focused tab: t1  a.md  <cwd>/a.md\nzblock: Access is denied.\n"
+      },
+      "mcpTool": {
+        "content": [
+          {
+            "type": "text",
+            "text": "Access is denied."
           }
         ],
         "isError": true

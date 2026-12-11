@@ -16,7 +16,7 @@
           "title": "Zettelblock",
           "version": "<version>"
         },
-        "instructions": "Zettelblock is a markdown editor with live preview. It also shows plain text and logs (.txt, .log), data and config files (.json, .jsonc, .yaml, .yml, .toml, .ini, .xml), and CSV or TSV files (.csv, .tsv) as an editable table. Zettelblock is not a code editor: do not use it to show source code. Use open_files to show such a file to the user. Each tab has a view mode: markdown (live preview), plain (the text as it is), or table (only .csv and .tsv). Zettelblock picks the mode from the extension. Use set_view_mode to change it. You can also edit an open file on disk with your normal file tools, and the tab updates live. Use the other tools of this server for work that needs the cursor, the selection, unsaved text, scrolling, the theme, or the window. The user can turn each action off in Zettelblock Settings, Agent permissions. A tool whose action is off returns an error that says so: do not retry it and do not work around it (for example by writing the file on disk). Tell the user which action is off."
+        "instructions": "Zettelblock is a markdown editor with live preview. It also shows plain text and logs (.txt, .log), data and config files (.json, .jsonc, .yaml, .yml, .toml, .ini, .xml), and CSV or TSV files (.csv, .tsv) as an editable table. Zettelblock is not a code editor: do not use it to show source code. Use open_files to show such a file to the user. Each tab has a view mode: markdown (live preview), plain (the text as it is), or table (only .csv and .tsv). Zettelblock picks the mode from the extension. Use set_view_mode to change it. A tab that open_files or new_tab makes waits in the background. Give its tabId or path to every later tool: a tool without either acts on the focused tab, which is the user's tab. You can also edit an open file on disk with your normal file tools, and the tab updates live. Use the other tools of this server for work that needs the cursor, the selection, unsaved text, scrolling, the theme, or the window. The user can turn each action off in Zettelblock Settings, Agent permissions. A tool whose action is off returns an error that says so: do not retry it and do not work around it (for example by writing the file on disk). Tell the user which action is off."
       }
     },
     {
@@ -27,7 +27,7 @@
           {
             "name": "open_files",
             "title": "Open files in Zettelblock",
-            "description": "Open one or more files as tabs in the Zettelblock window. Zettelblock starts if it is not running. Use this tool when the user asks you to show, open, or review a markdown file, a text file or log, a data or config file (JSON, YAML, TOML, INI, XML), or a CSV or TSV file. Do not use it for source code. Markdown opens in live preview, CSV and TSV open as a table, and the other types open as plain text. Give mode to open the files in another view mode. Zettelblock keeps that choice for the next open. A file that is already open gets focus and no second tab opens. Set create to true to create a file that does not exist. Set focus to false to keep the current tab active. Give place to arrange panes, only when the user asks for it: side right, left, above, or below makes a pane beside the open tab that path or tabId names, and side with joins its pane. A file that is already open moves there. The limit is 3 panes across and 3 down. You can also edit the file on disk with your normal file tools. The open tab then updates live and keeps the cursor and the scroll position. Use the editing tools of this server only for work that needs the cursor, the selection, or the unsaved text of the editor.",
+            "description": "Open one or more files as tabs in the Zettelblock window. Zettelblock starts if it is not running. Use this tool when the user asks you to show, open, or review a markdown file, a text file or log, a data or config file (JSON, YAML, TOML, INI, XML), or a CSV or TSV file. Do not use it for source code. Markdown opens in live preview, CSV and TSV open as a table, and the other types open as plain text. Give mode to open the files in another view mode. Zettelblock keeps that choice for the next open. A file that is already open opens no second tab. The files open in the background: the user's tab and window stay as they are. The result holds each tab with its tabId. Give that tabId or the path to every later tool for the file: a tool without either acts on the focused tab, which is the user's tab. Set focus to true to make the last file the active tab, or front to true to also bring the Zettelblock window to the front, only when the user asks to see the file. Set create to true to create a file that does not exist. Give place to arrange panes, only when the user asks for it: side right, left, above, or below makes a pane beside the open tab that path or tabId names, and side with joins its pane. A file that is already open moves there. The limit is 3 panes across and 3 down. You can also edit the file on disk with your normal file tools. The open tab then updates live and keeps the cursor and the scroll position. Use the editing tools of this server only for work that needs the cursor, the selection, or the unsaved text of the editor.",
             "inputSchema": {
               "type": "object",
               "properties": {
@@ -45,7 +45,11 @@
                 },
                 "focus": {
                   "type": "boolean",
-                  "description": "Show the last opened file. Default: true."
+                  "description": "Make the last opened file the active tab. Default: false."
+                },
+                "front": {
+                  "type": "boolean",
+                  "description": "Make the last opened file the active tab and bring the Zettelblock window to the front, with the keyboard. Default: false."
                 },
                 "mode": {
                   "type": "string",
@@ -114,7 +118,7 @@
                 },
                 "tabId": {
                   "type": "string",
-                  "description": "Id of the tab, from list_tabs. Default: the focused tab, the one that shows in the active pane."
+                  "description": "Id of the tab, from the result of open_files or new_tab, or from list_tabs. Default: the focused tab, the one that shows in the active pane, where the user is working. A tab that open_files or new_tab made waits in the background, so it is not the focused tab: name it."
                 },
                 "path": {
                   "type": "string",
@@ -135,13 +139,21 @@
           {
             "name": "new_tab",
             "title": "New sheet",
-            "description": "Make a new empty sheet and show it in a new tab. Give path to create that file. The file must not exist. Without path, Zettelblock follows the \"new sheets\" setting: it creates an empty file Untitled.md (or Untitled 2.md, and so on) in the folder of the current tab or in the fixed folder. When the setting is \"ask\", the tab has no file until the user saves it. Use set_text to fill the tab. The result holds the new tab and its path.",
+            "description": "Make a new empty sheet in a new tab. Like open_files, the tab waits in the background unless focus or front is true. Give path to create that file. The file must not exist. Without path, Zettelblock follows the \"new sheets\" setting: it creates an empty file Untitled.md (or Untitled 2.md, and so on) in the folder of the current tab or in the fixed folder. When the setting is \"ask\", the tab has no file until the user saves it. The result holds the new tab with its tabId and path. To fill the sheet, give that tabId to set_text or insert_text, and to every later tool for the sheet: a tool without a tabId or a path acts on the focused tab, which is the user's tab.",
             "inputSchema": {
               "type": "object",
               "properties": {
                 "path": {
                   "type": "string",
                   "description": "Path of the new file. A relative path starts at the working folder of this server. Optional."
+                },
+                "focus": {
+                  "type": "boolean",
+                  "description": "Make the new sheet the active tab. Default: false."
+                },
+                "front": {
+                  "type": "boolean",
+                  "description": "Make the new sheet the active tab and bring the Zettelblock window to the front, with the keyboard. Default: false."
                 }
               },
               "required": [],
@@ -166,7 +178,7 @@
                 },
                 "tabId": {
                   "type": "string",
-                  "description": "Id of the tab, from list_tabs. Default: the focused tab, the one that shows in the active pane."
+                  "description": "Id of the tab, from the result of open_files or new_tab, or from list_tabs. Default: the focused tab, the one that shows in the active pane, where the user is working. A tab that open_files or new_tab made waits in the background, so it is not the focused tab: name it."
                 },
                 "path": {
                   "type": "string",
@@ -225,7 +237,7 @@
               "properties": {
                 "tabId": {
                   "type": "string",
-                  "description": "Id of the tab, from list_tabs. Default: the focused tab, the one that shows in the active pane."
+                  "description": "Id of the tab, from the result of open_files or new_tab, or from list_tabs. Default: the focused tab, the one that shows in the active pane, where the user is working. A tab that open_files or new_tab made waits in the background, so it is not the focused tab: name it."
                 },
                 "path": {
                   "type": "string",
@@ -250,7 +262,7 @@
               "properties": {
                 "tabId": {
                   "type": "string",
-                  "description": "Id of the tab, from list_tabs. Default: the focused tab, the one that shows in the active pane."
+                  "description": "Id of the tab, from the result of open_files or new_tab, or from list_tabs. Default: the focused tab, the one that shows in the active pane, where the user is working. A tab that open_files or new_tab made waits in the background, so it is not the focused tab: name it."
                 },
                 "path": {
                   "type": "string",
@@ -275,7 +287,7 @@
               "properties": {
                 "tabId": {
                   "type": "string",
-                  "description": "Id of the tab, from list_tabs. Default: the focused tab, the one that shows in the active pane."
+                  "description": "Id of the tab, from the result of open_files or new_tab, or from list_tabs. Default: the focused tab, the one that shows in the active pane, where the user is working. A tab that open_files or new_tab made waits in the background, so it is not the focused tab: name it."
                 },
                 "path": {
                   "type": "string",
@@ -300,7 +312,7 @@
               "properties": {
                 "tabId": {
                   "type": "string",
-                  "description": "Id of the tab, from list_tabs. Default: the focused tab, the one that shows in the active pane."
+                  "description": "Id of the tab, from the result of open_files or new_tab, or from list_tabs. Default: the focused tab, the one that shows in the active pane, where the user is working. A tab that open_files or new_tab made waits in the background, so it is not the focused tab: name it."
                 },
                 "path": {
                   "type": "string",
@@ -337,7 +349,7 @@
                 },
                 "tabId": {
                   "type": "string",
-                  "description": "Id of the tab, from list_tabs. Default: the focused tab, the one that shows in the active pane."
+                  "description": "Id of the tab, from the result of open_files or new_tab, or from list_tabs. Default: the focused tab, the one that shows in the active pane, where the user is working. A tab that open_files or new_tab made waits in the background, so it is not the focused tab: name it."
                 },
                 "path": {
                   "type": "string",
@@ -400,7 +412,7 @@
                 },
                 "tabId": {
                   "type": "string",
-                  "description": "Id of the tab, from list_tabs. Default: the focused tab, the one that shows in the active pane."
+                  "description": "Id of the tab, from the result of open_files or new_tab, or from list_tabs. Default: the focused tab, the one that shows in the active pane, where the user is working. A tab that open_files or new_tab made waits in the background, so it is not the focused tab: name it."
                 },
                 "path": {
                   "type": "string",
@@ -421,7 +433,7 @@
           {
             "name": "set_text",
             "title": "Replace the whole text",
-            "description": "Replace the whole text of a document. Zettelblock compares the old and the new text and changes only the parts that differ. Thus the cursor and the scroll position stay in place when most of the text stays the same. Prefer replace_text for a small change.",
+            "description": "Replace the whole text of a document. Give tabId or path: without either, the tool returns the error tabRequired and changes nothing. Zettelblock compares the old and the new text and changes only the parts that differ. Thus the cursor and the scroll position stay in place when most of the text stays the same. Prefer replace_text for a small change.",
             "inputSchema": {
               "type": "object",
               "properties": {
@@ -431,7 +443,7 @@
                 },
                 "tabId": {
                   "type": "string",
-                  "description": "Id of the tab, from list_tabs. Default: the focused tab, the one that shows in the active pane."
+                  "description": "Id of the tab, from the result of open_files or new_tab, or from list_tabs. Default: the focused tab, the one that shows in the active pane, where the user is working. A tab that open_files or new_tab made waits in the background, so it is not the focused tab: name it."
                 },
                 "path": {
                   "type": "string",
@@ -458,7 +470,7 @@
               "properties": {
                 "tabId": {
                   "type": "string",
-                  "description": "Id of the tab, from list_tabs. Default: the focused tab, the one that shows in the active pane."
+                  "description": "Id of the tab, from the result of open_files or new_tab, or from list_tabs. Default: the focused tab, the one that shows in the active pane, where the user is working. A tab that open_files or new_tab made waits in the background, so it is not the focused tab: name it."
                 },
                 "path": {
                   "type": "string",
@@ -519,7 +531,7 @@
                 },
                 "tabId": {
                   "type": "string",
-                  "description": "Id of the tab, from list_tabs. Default: the focused tab, the one that shows in the active pane."
+                  "description": "Id of the tab, from the result of open_files or new_tab, or from list_tabs. Default: the focused tab, the one that shows in the active pane, where the user is working. A tab that open_files or new_tab made waits in the background, so it is not the focused tab: name it."
                 },
                 "path": {
                   "type": "string",
@@ -555,7 +567,7 @@
                 },
                 "tabId": {
                   "type": "string",
-                  "description": "Id of the tab, from list_tabs. Default: the focused tab, the one that shows in the active pane."
+                  "description": "Id of the tab, from the result of open_files or new_tab, or from list_tabs. Default: the focused tab, the one that shows in the active pane, where the user is working. A tab that open_files or new_tab made waits in the background, so it is not the focused tab: name it."
                 },
                 "path": {
                   "type": "string",
@@ -580,7 +592,7 @@
               "properties": {
                 "tabId": {
                   "type": "string",
-                  "description": "Id of the tab, from list_tabs. Default: the focused tab, the one that shows in the active pane."
+                  "description": "Id of the tab, from the result of open_files or new_tab, or from list_tabs. Default: the focused tab, the one that shows in the active pane, where the user is working. A tab that open_files or new_tab made waits in the background, so it is not the focused tab: name it."
                 },
                 "path": {
                   "type": "string",
@@ -1439,7 +1451,7 @@
         "content": [
           {
             "type": "text",
-            "text": "{\n  \"tab\": {\n    \"tabId\": \"t9\",\n    \"path\": \"<cwd>/n.md\",\n    \"title\": \"n.md\",\n    \"dirty\": false,\n    \"active\": true,\n    \"deletedOnDisk\": false,\n    \"mode\": \"markdown\",\n    \"tooLarge\": false\n  }\n}"
+            "text": "{\n  \"tabs\": [\n    {\n      \"tabId\": \"t3\",\n      \"path\": \"<cwd>/c.md\",\n      \"title\": \"c.md\",\n      \"dirty\": false,\n      \"active\": true,\n      \"deletedOnDisk\": false,\n      \"mode\": \"markdown\",\n      \"tooLarge\": false\n    }\n  ]\n}"
           }
         ],
         "isError": false
@@ -1452,7 +1464,7 @@
         "content": [
           {
             "type": "text",
-            "text": "{\n  \"tabs\": [\n    {\n      \"tabId\": \"t1\",\n      \"path\": \"<cwd>/a.md\",\n      \"title\": \"a.md\",\n      \"dirty\": false,\n      \"active\": true,\n      \"deletedOnDisk\": false,\n      \"mode\": \"markdown\",\n      \"tooLarge\": false,\n      \"pane\": \"left\",\n      \"showing\": true\n    },\n    {\n      \"tabId\": \"t2\",\n      \"path\": \"<cwd>/b.txt\",\n      \"title\": \"b.txt\",\n      \"dirty\": true,\n      \"active\": false,\n      \"deletedOnDisk\": false,\n      \"mode\": \"plain\",\n      \"tooLarge\": false,\n      \"pane\": \"right\",\n      \"showing\": true\n    }\n  ],\n  \"activeTabId\": \"t1\",\n  \"panes\": [\n    {\n      \"position\": \"left\",\n      \"active\": true,\n      \"showingTabId\": \"t1\",\n      \"tabIds\": [\n        \"t1\"\n      ]\n    },\n    {\n      \"position\": \"right\",\n      \"active\": false,\n      \"showingTabId\": \"t2\",\n      \"tabIds\": [\n        \"t2\"\n      ]\n    }\n  ],\n  \"collapsed\": false\n}"
+            "text": "{\n  \"tabs\": [\n    {\n      \"tabId\": \"t3\",\n      \"path\": \"<cwd>/c.md\",\n      \"title\": \"c.md\",\n      \"dirty\": false,\n      \"active\": true,\n      \"deletedOnDisk\": false,\n      \"mode\": \"markdown\",\n      \"tooLarge\": false\n    }\n  ]\n}"
           }
         ],
         "isError": false
@@ -1465,7 +1477,7 @@
         "content": [
           {
             "type": "text",
-            "text": "{\n  \"tabs\": [\n    {\n      \"tabId\": \"t1\",\n      \"path\": \"<cwd>/a.md\",\n      \"title\": \"a.md\",\n      \"dirty\": false,\n      \"active\": true,\n      \"deletedOnDisk\": false,\n      \"mode\": \"markdown\",\n      \"tooLarge\": false,\n      \"pane\": \"left\",\n      \"showing\": true\n    },\n    {\n      \"tabId\": \"t2\",\n      \"path\": \"<cwd>/b.txt\",\n      \"title\": \"b.txt\",\n      \"dirty\": true,\n      \"active\": false,\n      \"deletedOnDisk\": false,\n      \"mode\": \"plain\",\n      \"tooLarge\": false,\n      \"pane\": \"right\",\n      \"showing\": true\n    }\n  ],\n  \"activeTabId\": \"t1\",\n  \"panes\": [\n    {\n      \"position\": \"left\",\n      \"active\": true,\n      \"showingTabId\": \"t1\",\n      \"tabIds\": [\n        \"t1\"\n      ]\n    },\n    {\n      \"position\": \"right\",\n      \"active\": false,\n      \"showingTabId\": \"t2\",\n      \"tabIds\": [\n        \"t2\"\n      ]\n    }\n  ],\n  \"collapsed\": false\n}"
+            "text": "{\n  \"tab\": {\n    \"tabId\": \"t9\",\n    \"path\": \"<cwd>/n.md\",\n    \"title\": \"n.md\",\n    \"dirty\": false,\n    \"active\": true,\n    \"deletedOnDisk\": false,\n    \"mode\": \"markdown\",\n    \"tooLarge\": false\n  }\n}"
           }
         ],
         "isError": false
@@ -1478,7 +1490,7 @@
         "content": [
           {
             "type": "text",
-            "text": "{\n  \"ok\": true\n}"
+            "text": "{\n  \"tabs\": [\n    {\n      \"tabId\": \"t1\",\n      \"path\": \"<cwd>/a.md\",\n      \"title\": \"a.md\",\n      \"dirty\": false,\n      \"active\": true,\n      \"deletedOnDisk\": false,\n      \"mode\": \"markdown\",\n      \"tooLarge\": false,\n      \"pane\": \"left\",\n      \"showing\": true\n    },\n    {\n      \"tabId\": \"t2\",\n      \"path\": \"<cwd>/b.txt\",\n      \"title\": \"b.txt\",\n      \"dirty\": true,\n      \"active\": false,\n      \"deletedOnDisk\": false,\n      \"mode\": \"plain\",\n      \"tooLarge\": false,\n      \"pane\": \"right\",\n      \"showing\": true\n    }\n  ],\n  \"activeTabId\": \"t1\",\n  \"panes\": [\n    {\n      \"position\": \"left\",\n      \"active\": true,\n      \"showingTabId\": \"t1\",\n      \"tabIds\": [\n        \"t1\"\n      ]\n    },\n    {\n      \"position\": \"right\",\n      \"active\": false,\n      \"showingTabId\": \"t2\",\n      \"tabIds\": [\n        \"t2\"\n      ]\n    }\n  ],\n  \"collapsed\": false\n}"
           }
         ],
         "isError": false
@@ -1491,7 +1503,7 @@
         "content": [
           {
             "type": "text",
-            "text": "{\n  \"tabId\": \"t1\",\n  \"text\": \"# Title\\n\\nSome text.\\n\",\n  \"focusedTab\": {\n    \"tabId\": \"t1\",\n    \"path\": \"<cwd>/a.md\",\n    \"title\": \"a.md\"\n  }\n}"
+            "text": "{\n  \"tabs\": [\n    {\n      \"tabId\": \"t1\",\n      \"path\": \"<cwd>/a.md\",\n      \"title\": \"a.md\",\n      \"dirty\": false,\n      \"active\": true,\n      \"deletedOnDisk\": false,\n      \"mode\": \"markdown\",\n      \"tooLarge\": false,\n      \"pane\": \"left\",\n      \"showing\": true\n    },\n    {\n      \"tabId\": \"t2\",\n      \"path\": \"<cwd>/b.txt\",\n      \"title\": \"b.txt\",\n      \"dirty\": true,\n      \"active\": false,\n      \"deletedOnDisk\": false,\n      \"mode\": \"plain\",\n      \"tooLarge\": false,\n      \"pane\": \"right\",\n      \"showing\": true\n    }\n  ],\n  \"activeTabId\": \"t1\",\n  \"panes\": [\n    {\n      \"position\": \"left\",\n      \"active\": true,\n      \"showingTabId\": \"t1\",\n      \"tabIds\": [\n        \"t1\"\n      ]\n    },\n    {\n      \"position\": \"right\",\n      \"active\": false,\n      \"showingTabId\": \"t2\",\n      \"tabIds\": [\n        \"t2\"\n      ]\n    }\n  ],\n  \"collapsed\": false\n}"
           }
         ],
         "isError": false
@@ -1504,7 +1516,7 @@
         "content": [
           {
             "type": "text",
-            "text": "{\n  \"tabId\": \"t2\",\n  \"text\": \"# Title\\n\\nSome text.\\n\"\n}"
+            "text": "{\n  \"ok\": true\n}"
           }
         ],
         "isError": false
@@ -1517,7 +1529,7 @@
         "content": [
           {
             "type": "text",
-            "text": "{\n  \"headings\": [\n    {\n      \"level\": 1,\n      \"text\": \"Title\",\n      \"line\": 1\n    },\n    {\n      \"level\": 2,\n      \"text\": \"Second\",\n      \"line\": 5\n    }\n  ],\n  \"focusedTab\": {\n    \"tabId\": \"t1\",\n    \"path\": \"<cwd>/a.md\",\n    \"title\": \"a.md\"\n  }\n}"
+            "text": "{\n  \"tabId\": \"t1\",\n  \"text\": \"# Title\\n\\nSome text.\\n\",\n  \"focusedTab\": {\n    \"tabId\": \"t1\",\n    \"path\": \"<cwd>/a.md\",\n    \"title\": \"a.md\"\n  }\n}"
           }
         ],
         "isError": false
@@ -1530,7 +1542,7 @@
         "content": [
           {
             "type": "text",
-            "text": "{\n  \"anchor\": {\n    \"line\": 3,\n    \"column\": 1\n  },\n  \"head\": {\n    \"line\": 3,\n    \"column\": 5\n  },\n  \"text\": \"Some\",\n  \"focusedTab\": {\n    \"tabId\": \"t1\",\n    \"path\": \"<cwd>/a.md\",\n    \"title\": \"a.md\"\n  }\n}"
+            "text": "{\n  \"tabId\": \"t2\",\n  \"text\": \"# Title\\n\\nSome text.\\n\"\n}"
           }
         ],
         "isError": false
@@ -1543,7 +1555,7 @@
         "content": [
           {
             "type": "text",
-            "text": "{\n  \"ok\": true,\n  \"focusedTab\": {\n    \"tabId\": \"t1\",\n    \"path\": \"<cwd>/a.md\",\n    \"title\": \"a.md\"\n  }\n}"
+            "text": "{\n  \"headings\": [\n    {\n      \"level\": 1,\n      \"text\": \"Title\",\n      \"line\": 1\n    },\n    {\n      \"level\": 2,\n      \"text\": \"Second\",\n      \"line\": 5\n    }\n  ],\n  \"focusedTab\": {\n    \"tabId\": \"t1\",\n    \"path\": \"<cwd>/a.md\",\n    \"title\": \"a.md\"\n  }\n}"
           }
         ],
         "isError": false
@@ -1556,7 +1568,7 @@
         "content": [
           {
             "type": "text",
-            "text": "{\n  \"line\": 5,\n  \"focusedTab\": {\n    \"tabId\": \"t1\",\n    \"path\": \"<cwd>/a.md\",\n    \"title\": \"a.md\"\n  }\n}"
+            "text": "{\n  \"anchor\": {\n    \"line\": 3,\n    \"column\": 1\n  },\n  \"head\": {\n    \"line\": 3,\n    \"column\": 5\n  },\n  \"text\": \"Some\",\n  \"focusedTab\": {\n    \"tabId\": \"t1\",\n    \"path\": \"<cwd>/a.md\",\n    \"title\": \"a.md\"\n  }\n}"
           }
         ],
         "isError": false
@@ -1569,7 +1581,7 @@
         "content": [
           {
             "type": "text",
-            "text": "{\n  \"replacements\": 1,\n  \"focusedTab\": {\n    \"tabId\": \"t1\",\n    \"path\": \"<cwd>/a.md\",\n    \"title\": \"a.md\"\n  }\n}"
+            "text": "{\n  \"ok\": true,\n  \"focusedTab\": {\n    \"tabId\": \"t1\",\n    \"path\": \"<cwd>/a.md\",\n    \"title\": \"a.md\"\n  }\n}"
           }
         ],
         "isError": false
@@ -1582,7 +1594,7 @@
         "content": [
           {
             "type": "text",
-            "text": "{\n  \"ok\": true,\n  \"focusedTab\": {\n    \"tabId\": \"t1\",\n    \"path\": \"<cwd>/a.md\",\n    \"title\": \"a.md\"\n  }\n}"
+            "text": "{\n  \"line\": 5,\n  \"focusedTab\": {\n    \"tabId\": \"t1\",\n    \"path\": \"<cwd>/a.md\",\n    \"title\": \"a.md\"\n  }\n}"
           }
         ],
         "isError": false
@@ -1595,7 +1607,7 @@
         "content": [
           {
             "type": "text",
-            "text": "{\n  \"ok\": true,\n  \"focusedTab\": {\n    \"tabId\": \"t1\",\n    \"path\": \"<cwd>/a.md\",\n    \"title\": \"a.md\"\n  }\n}"
+            "text": "{\n  \"replacements\": 1,\n  \"focusedTab\": {\n    \"tabId\": \"t1\",\n    \"path\": \"<cwd>/a.md\",\n    \"title\": \"a.md\"\n  }\n}"
           }
         ],
         "isError": false
@@ -1621,7 +1633,7 @@
         "content": [
           {
             "type": "text",
-            "text": "{\n  \"ok\": true,\n  \"path\": \"<cwd>/a.md\"\n}"
+            "text": "{\n  \"ok\": true,\n  \"focusedTab\": {\n    \"tabId\": \"t1\",\n    \"path\": \"<cwd>/a.md\",\n    \"title\": \"a.md\"\n  }\n}"
           }
         ],
         "isError": false
@@ -1634,10 +1646,16 @@
         "content": [
           {
             "type": "text",
-            "text": "{\n  \"tab\": {\n    \"tabId\": \"t1\",\n    \"path\": \"<cwd>/z.md\",\n    \"title\": \"z.md\",\n    \"dirty\": false,\n    \"active\": true,\n    \"deletedOnDisk\": false,\n    \"mode\": \"markdown\",\n    \"tooLarge\": false\n  }\n}"
+            "text": "Name the tab whose whole text to replace, by its tab id or file path (the focused tab is t1, a.md)."
           }
         ],
-        "isError": false
+        "isError": true,
+        "structuredContent": {
+          "error": {
+            "code": "tabRequired",
+            "message": "Name the tab whose whole text to replace, by its tab id or file path (the focused tab is t1, a.md)."
+          }
+        }
       }
     },
     {
@@ -1647,7 +1665,7 @@
         "content": [
           {
             "type": "text",
-            "text": "{\n  \"tab\": {\n    \"tabId\": \"t1\",\n    \"path\": \"<cwd>/a.md\",\n    \"title\": \"a.md\",\n    \"dirty\": false,\n    \"active\": true,\n    \"deletedOnDisk\": false,\n    \"mode\": \"plain\",\n    \"tooLarge\": false\n  },\n  \"focusedTab\": {\n    \"tabId\": \"t1\",\n    \"path\": \"<cwd>/a.md\",\n    \"title\": \"a.md\"\n  }\n}"
+            "text": "{\n  \"ok\": true\n}"
           }
         ],
         "isError": false
@@ -1673,7 +1691,7 @@
         "content": [
           {
             "type": "text",
-            "text": "{\n  \"mode\": \"dark\",\n  \"name\": \"moos\"\n}"
+            "text": "{\n  \"ok\": true,\n  \"path\": \"<cwd>/a.md\"\n}"
           }
         ],
         "isError": false
@@ -1686,7 +1704,7 @@
         "content": [
           {
             "type": "text",
-            "text": "{\n  \"width\": 900.0\n}"
+            "text": "{\n  \"tab\": {\n    \"tabId\": \"t1\",\n    \"path\": \"<cwd>/z.md\",\n    \"title\": \"z.md\",\n    \"dirty\": false,\n    \"active\": true,\n    \"deletedOnDisk\": false,\n    \"mode\": \"markdown\",\n    \"tooLarge\": false\n  }\n}"
           }
         ],
         "isError": false
@@ -1699,7 +1717,7 @@
         "content": [
           {
             "type": "text",
-            "text": "{\n  \"mode\": \"light\",\n  \"name\": \"moos\",\n  \"colors\": {\n    \"links\": null,\n    \"headings\": null,\n    \"bold\": null,\n    \"italic\": null,\n    \"highlight\": null,\n    \"code\": null,\n    \"flash\": null\n  },\n  \"zoom\": 1.0,\n  \"spellcheck\": {\n    \"enabled\": true,\n    \"languages\": [\n      \"en-GB\",\n      \"en-US\",\n      \"de-DE\"\n    ],\n    \"words\": []\n  },\n  \"showLogo\": true,\n  \"flashSeconds\": 2,\n  \"formatToolbar\": true,\n  \"lineNumbers\": false,\n  \"wordCount\": false,\n  \"renderHtml\": true,\n  \"whatsNew\": true,\n  \"language\": \"system\",\n  \"contentWidth\": 900.0,\n  \"keymap\": {\n    \"newTab\": \"ctrl+n\",\n    \"openFiles\": \"ctrl+o\",\n    \"save\": \"ctrl+s\",\n    \"saveAs\": \"ctrl+shift+s\",\n    \"closeTab\": \"ctrl+w\",\n    \"reopenClosedTab\": \"ctrl+shift+t\",\n    \"nextTab\": \"ctrl+tab\",\n    \"previousTab\": \"ctrl+shift+tab\",\n    \"settings\": \"ctrl+comma\",\n    \"zoomIn\": \"ctrl+plus\",\n    \"zoomOut\": \"ctrl+minus\",\n    \"zoomReset\": \"ctrl+0\",\n    \"find\": \"ctrl+f\",\n    \"findReplace\": \"ctrl+h\",\n    \"widthNarrower\": \"ctrl+alt+arrowleft\",\n    \"widthWider\": \"ctrl+alt+arrowright\",\n    \"widthFull\": \"ctrl+alt+f\",\n    \"undoAgentChange\": \"ctrl+alt+z\",\n    \"redoAgentChange\": \"ctrl+alt+shift+z\",\n    \"agentHistory\": null,\n    \"bold\": \"ctrl+b\",\n    \"italic\": \"ctrl+i\",\n    \"strikethrough\": \"ctrl+shift+x\",\n    \"highlight\": \"ctrl+shift+h\",\n    \"inlineCode\": \"ctrl+e\",\n    \"link\": \"ctrl+k\",\n    \"heading1\": \"ctrl+shift+1\",\n    \"heading2\": \"ctrl+shift+2\",\n    \"heading3\": \"ctrl+shift+3\",\n    \"heading4\": \"ctrl+shift+4\",\n    \"heading5\": \"ctrl+shift+5\",\n    \"heading6\": \"ctrl+shift+6\",\n    \"normalText\": \"ctrl+shift+0\",\n    \"bulletList\": \"ctrl+shift+8\",\n    \"numberedList\": \"ctrl+shift+7\",\n    \"taskList\": \"ctrl+shift+9\",\n    \"quote\": \"ctrl+shift+period\",\n    \"pastePlainText\": \"ctrl+shift+v\",\n    \"toggleLineNumbers\": null,\n    \"toggleWordCount\": null\n  },\n  \"newSheet\": {\n    \"location\": \"ask\",\n    \"folder\": \"<home>/Documents/Zettelblock\"\n  },\n  \"systemTitleBar\": false,\n  \"updateMode\": null,\n  \"version\": \"0.0.0\",\n  \"update\": {\n    \"state\": \"idle\",\n    \"available\": null\n  },\n  \"agentPermissions\": {\n    \"tabs\": true,\n    \"read\": true,\n    \"outline\": true,\n    \"selection\": true,\n    \"settings\": true,\n    \"replace\": true,\n    \"insert\": true,\n    \"setText\": true,\n    \"open\": true,\n    \"focus\": true,\n    \"scroll\": true,\n    \"select\": true,\n    \"arrange\": true,\n    \"save\": true,\n    \"close\": true,\n    \"rename\": true,\n    \"new\": true,\n    \"set\": true,\n    \"keymap\": false,\n    \"theme\": true,\n    \"width\": true,\n    \"zoom\": true,\n    \"mode\": true,\n    \"window\": true\n  }\n}"
+            "text": "{\n  \"tab\": {\n    \"tabId\": \"t1\",\n    \"path\": \"<cwd>/a.md\",\n    \"title\": \"a.md\",\n    \"dirty\": false,\n    \"active\": true,\n    \"deletedOnDisk\": false,\n    \"mode\": \"plain\",\n    \"tooLarge\": false\n  },\n  \"focusedTab\": {\n    \"tabId\": \"t1\",\n    \"path\": \"<cwd>/a.md\",\n    \"title\": \"a.md\"\n  }\n}"
           }
         ],
         "isError": false
@@ -1712,7 +1730,7 @@
         "content": [
           {
             "type": "text",
-            "text": "{\n  \"mode\": \"light\",\n  \"name\": \"moos\",\n  \"colors\": {\n    \"links\": null,\n    \"headings\": null,\n    \"bold\": null,\n    \"italic\": null,\n    \"highlight\": null,\n    \"code\": null,\n    \"flash\": null\n  },\n  \"zoom\": 1.0,\n  \"spellcheck\": {\n    \"enabled\": true,\n    \"languages\": [\n      \"en-GB\",\n      \"en-US\",\n      \"de-DE\"\n    ],\n    \"words\": []\n  },\n  \"showLogo\": true,\n  \"flashSeconds\": 2,\n  \"formatToolbar\": true,\n  \"lineNumbers\": false,\n  \"wordCount\": false,\n  \"renderHtml\": true,\n  \"whatsNew\": true,\n  \"language\": \"system\",\n  \"contentWidth\": 900.0,\n  \"keymap\": {\n    \"newTab\": \"ctrl+n\",\n    \"openFiles\": \"ctrl+o\",\n    \"save\": \"ctrl+s\",\n    \"saveAs\": \"ctrl+shift+s\",\n    \"closeTab\": \"ctrl+w\",\n    \"reopenClosedTab\": \"ctrl+shift+t\",\n    \"nextTab\": \"ctrl+tab\",\n    \"previousTab\": \"ctrl+shift+tab\",\n    \"settings\": \"ctrl+comma\",\n    \"zoomIn\": \"ctrl+plus\",\n    \"zoomOut\": \"ctrl+minus\",\n    \"zoomReset\": \"ctrl+0\",\n    \"find\": \"ctrl+f\",\n    \"findReplace\": \"ctrl+h\",\n    \"widthNarrower\": \"ctrl+alt+arrowleft\",\n    \"widthWider\": \"ctrl+alt+arrowright\",\n    \"widthFull\": \"ctrl+alt+f\",\n    \"undoAgentChange\": \"ctrl+alt+z\",\n    \"redoAgentChange\": \"ctrl+alt+shift+z\",\n    \"agentHistory\": null,\n    \"bold\": \"ctrl+b\",\n    \"italic\": \"ctrl+i\",\n    \"strikethrough\": \"ctrl+shift+x\",\n    \"highlight\": \"ctrl+shift+h\",\n    \"inlineCode\": \"ctrl+e\",\n    \"link\": \"ctrl+k\",\n    \"heading1\": \"ctrl+shift+1\",\n    \"heading2\": \"ctrl+shift+2\",\n    \"heading3\": \"ctrl+shift+3\",\n    \"heading4\": \"ctrl+shift+4\",\n    \"heading5\": \"ctrl+shift+5\",\n    \"heading6\": \"ctrl+shift+6\",\n    \"normalText\": \"ctrl+shift+0\",\n    \"bulletList\": \"ctrl+shift+8\",\n    \"numberedList\": \"ctrl+shift+7\",\n    \"taskList\": \"ctrl+shift+9\",\n    \"quote\": \"ctrl+shift+period\",\n    \"pastePlainText\": \"ctrl+shift+v\",\n    \"toggleLineNumbers\": null,\n    \"toggleWordCount\": null\n  },\n  \"newSheet\": {\n    \"location\": \"ask\",\n    \"folder\": \"<home>/Documents/Zettelblock\"\n  },\n  \"systemTitleBar\": false,\n  \"updateMode\": null,\n  \"version\": \"0.0.0\",\n  \"update\": {\n    \"state\": \"idle\",\n    \"available\": null\n  },\n  \"agentPermissions\": {\n    \"tabs\": true,\n    \"read\": true,\n    \"outline\": true,\n    \"selection\": true,\n    \"settings\": true,\n    \"replace\": true,\n    \"insert\": true,\n    \"setText\": true,\n    \"open\": true,\n    \"focus\": true,\n    \"scroll\": true,\n    \"select\": true,\n    \"arrange\": true,\n    \"save\": true,\n    \"close\": true,\n    \"rename\": true,\n    \"new\": true,\n    \"set\": true,\n    \"keymap\": false,\n    \"theme\": true,\n    \"width\": true,\n    \"zoom\": true,\n    \"mode\": true,\n    \"window\": true\n  }\n}"
+            "text": "{\n  \"ok\": true\n}"
           }
         ],
         "isError": false
@@ -1725,7 +1743,7 @@
         "content": [
           {
             "type": "text",
-            "text": "{\n  \"ok\": true\n}"
+            "text": "{\n  \"mode\": \"dark\",\n  \"name\": \"moos\"\n}"
           }
         ],
         "isError": false
@@ -1738,6 +1756,58 @@
         "content": [
           {
             "type": "text",
+            "text": "{\n  \"width\": 900.0\n}"
+          }
+        ],
+        "isError": false
+      }
+    },
+    {
+      "jsonrpc": "2.0",
+      "id": 29,
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\n  \"mode\": \"light\",\n  \"name\": \"moos\",\n  \"colors\": {\n    \"links\": null,\n    \"headings\": null,\n    \"bold\": null,\n    \"italic\": null,\n    \"highlight\": null,\n    \"code\": null,\n    \"flash\": null\n  },\n  \"zoom\": 1.0,\n  \"spellcheck\": {\n    \"enabled\": true,\n    \"languages\": [\n      \"en-GB\",\n      \"en-US\",\n      \"de-DE\"\n    ],\n    \"words\": []\n  },\n  \"showLogo\": true,\n  \"flashSeconds\": 5,\n  \"formatToolbar\": true,\n  \"lineNumbers\": false,\n  \"wordCount\": false,\n  \"renderHtml\": true,\n  \"whatsNew\": true,\n  \"language\": \"system\",\n  \"contentWidth\": 900.0,\n  \"keymap\": {\n    \"newTab\": \"ctrl+n\",\n    \"openFiles\": \"ctrl+o\",\n    \"save\": \"ctrl+s\",\n    \"saveAs\": \"ctrl+shift+s\",\n    \"closeTab\": \"ctrl+w\",\n    \"reopenClosedTab\": \"ctrl+shift+t\",\n    \"nextTab\": \"ctrl+tab\",\n    \"previousTab\": \"ctrl+shift+tab\",\n    \"settings\": \"ctrl+comma\",\n    \"zoomIn\": \"ctrl+plus\",\n    \"zoomOut\": \"ctrl+minus\",\n    \"zoomReset\": \"ctrl+0\",\n    \"find\": \"ctrl+f\",\n    \"findReplace\": \"ctrl+h\",\n    \"widthNarrower\": \"ctrl+alt+arrowleft\",\n    \"widthWider\": \"ctrl+alt+arrowright\",\n    \"widthFull\": \"ctrl+alt+f\",\n    \"undoAgentChange\": \"ctrl+alt+z\",\n    \"redoAgentChange\": \"ctrl+alt+shift+z\",\n    \"agentHistory\": null,\n    \"bold\": \"ctrl+b\",\n    \"italic\": \"ctrl+i\",\n    \"strikethrough\": \"ctrl+shift+x\",\n    \"highlight\": \"ctrl+shift+h\",\n    \"inlineCode\": \"ctrl+e\",\n    \"link\": \"ctrl+k\",\n    \"heading1\": \"ctrl+shift+1\",\n    \"heading2\": \"ctrl+shift+2\",\n    \"heading3\": \"ctrl+shift+3\",\n    \"heading4\": \"ctrl+shift+4\",\n    \"heading5\": \"ctrl+shift+5\",\n    \"heading6\": \"ctrl+shift+6\",\n    \"normalText\": \"ctrl+shift+0\",\n    \"bulletList\": \"ctrl+shift+8\",\n    \"numberedList\": \"ctrl+shift+7\",\n    \"taskList\": \"ctrl+shift+9\",\n    \"quote\": \"ctrl+shift+period\",\n    \"pastePlainText\": \"ctrl+shift+v\",\n    \"toggleLineNumbers\": null,\n    \"toggleWordCount\": null\n  },\n  \"newSheet\": {\n    \"location\": \"ask\",\n    \"folder\": \"<home>/Documents/Zettelblock\"\n  },\n  \"systemTitleBar\": false,\n  \"updateMode\": null,\n  \"version\": \"0.0.0\",\n  \"update\": {\n    \"state\": \"idle\",\n    \"available\": null\n  },\n  \"agentPermissions\": {\n    \"tabs\": true,\n    \"read\": true,\n    \"outline\": true,\n    \"selection\": true,\n    \"settings\": true,\n    \"replace\": true,\n    \"insert\": true,\n    \"setText\": true,\n    \"open\": true,\n    \"focus\": true,\n    \"scroll\": true,\n    \"select\": true,\n    \"arrange\": true,\n    \"save\": true,\n    \"close\": true,\n    \"rename\": true,\n    \"new\": true,\n    \"set\": true,\n    \"keymap\": false,\n    \"theme\": true,\n    \"width\": true,\n    \"zoom\": true,\n    \"mode\": true,\n    \"window\": true\n  }\n}"
+          }
+        ],
+        "isError": false
+      }
+    },
+    {
+      "jsonrpc": "2.0",
+      "id": 30,
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\n  \"mode\": \"light\",\n  \"name\": \"moos\",\n  \"colors\": {\n    \"links\": null,\n    \"headings\": null,\n    \"bold\": null,\n    \"italic\": null,\n    \"highlight\": null,\n    \"code\": null,\n    \"flash\": null\n  },\n  \"zoom\": 1.0,\n  \"spellcheck\": {\n    \"enabled\": true,\n    \"languages\": [\n      \"en-GB\",\n      \"en-US\",\n      \"de-DE\"\n    ],\n    \"words\": []\n  },\n  \"showLogo\": true,\n  \"flashSeconds\": 5,\n  \"formatToolbar\": true,\n  \"lineNumbers\": false,\n  \"wordCount\": false,\n  \"renderHtml\": true,\n  \"whatsNew\": true,\n  \"language\": \"system\",\n  \"contentWidth\": 900.0,\n  \"keymap\": {\n    \"newTab\": \"ctrl+n\",\n    \"openFiles\": \"ctrl+o\",\n    \"save\": \"ctrl+s\",\n    \"saveAs\": \"ctrl+shift+s\",\n    \"closeTab\": \"ctrl+w\",\n    \"reopenClosedTab\": \"ctrl+shift+t\",\n    \"nextTab\": \"ctrl+tab\",\n    \"previousTab\": \"ctrl+shift+tab\",\n    \"settings\": \"ctrl+comma\",\n    \"zoomIn\": \"ctrl+plus\",\n    \"zoomOut\": \"ctrl+minus\",\n    \"zoomReset\": \"ctrl+0\",\n    \"find\": \"ctrl+f\",\n    \"findReplace\": \"ctrl+h\",\n    \"widthNarrower\": \"ctrl+alt+arrowleft\",\n    \"widthWider\": \"ctrl+alt+arrowright\",\n    \"widthFull\": \"ctrl+alt+f\",\n    \"undoAgentChange\": \"ctrl+alt+z\",\n    \"redoAgentChange\": \"ctrl+alt+shift+z\",\n    \"agentHistory\": null,\n    \"bold\": \"ctrl+b\",\n    \"italic\": \"ctrl+i\",\n    \"strikethrough\": \"ctrl+shift+x\",\n    \"highlight\": \"ctrl+shift+h\",\n    \"inlineCode\": \"ctrl+e\",\n    \"link\": \"ctrl+k\",\n    \"heading1\": \"ctrl+shift+1\",\n    \"heading2\": \"ctrl+shift+2\",\n    \"heading3\": \"ctrl+shift+3\",\n    \"heading4\": \"ctrl+shift+4\",\n    \"heading5\": \"ctrl+shift+5\",\n    \"heading6\": \"ctrl+shift+6\",\n    \"normalText\": \"ctrl+shift+0\",\n    \"bulletList\": \"ctrl+shift+8\",\n    \"numberedList\": \"ctrl+shift+7\",\n    \"taskList\": \"ctrl+shift+9\",\n    \"quote\": \"ctrl+shift+period\",\n    \"pastePlainText\": \"ctrl+shift+v\",\n    \"toggleLineNumbers\": null,\n    \"toggleWordCount\": null\n  },\n  \"newSheet\": {\n    \"location\": \"ask\",\n    \"folder\": \"<home>/Documents/Zettelblock\"\n  },\n  \"systemTitleBar\": false,\n  \"updateMode\": null,\n  \"version\": \"0.0.0\",\n  \"update\": {\n    \"state\": \"idle\",\n    \"available\": null\n  },\n  \"agentPermissions\": {\n    \"tabs\": true,\n    \"read\": true,\n    \"outline\": true,\n    \"selection\": true,\n    \"settings\": true,\n    \"replace\": true,\n    \"insert\": true,\n    \"setText\": true,\n    \"open\": true,\n    \"focus\": true,\n    \"scroll\": true,\n    \"select\": true,\n    \"arrange\": true,\n    \"save\": true,\n    \"close\": true,\n    \"rename\": true,\n    \"new\": true,\n    \"set\": true,\n    \"keymap\": false,\n    \"theme\": true,\n    \"width\": true,\n    \"zoom\": true,\n    \"mode\": true,\n    \"window\": true\n  }\n}"
+          }
+        ],
+        "isError": false
+      }
+    },
+    {
+      "jsonrpc": "2.0",
+      "id": 31,
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\n  \"ok\": true\n}"
+          }
+        ],
+        "isError": false
+      }
+    },
+    {
+      "jsonrpc": "2.0",
+      "id": 32,
+      "result": {
+        "content": [
+          {
+            "type": "text",
             "text": "Argument paths is required and must be an array of strings."
           }
         ],
@@ -1746,7 +1816,7 @@
     },
     {
       "jsonrpc": "2.0",
-      "id": 29,
+      "id": 33,
       "result": {
         "content": [
           {
@@ -1759,7 +1829,7 @@
     },
     {
       "jsonrpc": "2.0",
-      "id": 30,
+      "id": 34,
       "result": {
         "content": [
           {
@@ -1772,7 +1842,7 @@
     },
     {
       "jsonrpc": "2.0",
-      "id": 31,
+      "id": 35,
       "result": {
         "content": [
           {
@@ -1785,7 +1855,7 @@
     },
     {
       "jsonrpc": "2.0",
-      "id": 32,
+      "id": 36,
       "result": {
         "content": [
           {
@@ -1804,7 +1874,7 @@
     },
     {
       "jsonrpc": "2.0",
-      "id": 33,
+      "id": 37,
       "result": {
         "content": [
           {
@@ -1817,7 +1887,7 @@
     },
     {
       "jsonrpc": "2.0",
-      "id": 34,
+      "id": 38,
       "error": {
         "code": -32602,
         "message": "Unknown tool: no_such_tool"
@@ -1825,7 +1895,7 @@
     },
     {
       "jsonrpc": "2.0",
-      "id": 35,
+      "id": 39,
       "error": {
         "code": -32601,
         "message": "Method not found: no/such/method"
@@ -1841,8 +1911,26 @@
           "<cwd>/c.md"
         ],
         "create": true,
-        "focus": true,
         "mode": "plain"
+      }
+    },
+    {
+      "method": "resolveTab",
+      "params": {
+        "tabId": "a.md"
+      }
+    },
+    {
+      "method": "open",
+      "params": {
+        "paths": [
+          "<cwd>/c.md"
+        ],
+        "create": false,
+        "place": {
+          "side": "right",
+          "path": "<cwd>/a.md"
+        }
       }
     },
     {
@@ -1863,6 +1951,16 @@
           "side": "right",
           "path": "<cwd>/a.md"
         }
+      }
+    },
+    {
+      "method": "open",
+      "params": {
+        "paths": [
+          "<cwd>/c.md"
+        ],
+        "create": false,
+        "front": true
       }
     },
     {
@@ -2020,17 +2118,38 @@
       }
     },
     {
-      "method": "resolveTab",
-      "params": {}
-    },
-    {
       "method": "editor",
       "params": {
-        "tabId": "t1",
         "op": "setText",
         "args": {
           "text": "# New\n"
         }
+      }
+    },
+    {
+      "method": "editor",
+      "params": {
+        "op": "setText",
+        "args": {
+          "text": "# New\n"
+        },
+        "tabId": "t2"
+      }
+    },
+    {
+      "method": "resolveTab",
+      "params": {
+        "path": "<cwd>/a.md"
+      }
+    },
+    {
+      "method": "editor",
+      "params": {
+        "op": "setText",
+        "args": {
+          "text": "# New\n"
+        },
+        "tabId": "t1"
       }
     },
     {
@@ -2118,8 +2237,7 @@
         "paths": [
           "<cwd>/c.md"
         ],
-        "create": false,
-        "focus": true
+        "create": false
       }
     },
     {

@@ -2,10 +2,10 @@
 // The hanging indent of a numbered list (ARCHITECTURE.md 5): a list whose widest number has two digits or more marks
 // each of its lines with that digit count, so the box of the mark is wide enough in any font and every item's text
 // starts at the same place. A list of single digits, a bullet list and a task list keep the box of a fixed width.
-import { ensureSyntaxTree } from '@codemirror/language';
 import { afterEach, beforeAll, describe, expect, it } from 'vitest';
 import { Doc, type DocHost } from '../src/doc';
 import { setLanguage } from '../src/i18n';
+import { parseView } from './parsed-state';
 
 beforeAll(() => {
   setLanguage('en');
@@ -34,10 +34,8 @@ function lineClasses(text: string): string[] {
   const doc = new Doc(`l${docs.length}`, text, 'C:\\Notes\\lists.md', 'C:\\Notes', document.body, host);
   docs.push(doc);
   doc.show();
-  // The first parse stops when its time is up, which a busy machine can reach before the list: parse to the end,
-  // and let the view draw the decorations of the whole tree.
-  ensureSyntaxTree(doc.view.state, doc.view.state.doc.length, 10_000);
-  doc.view.dispatch({});
+  // The first parse stops when its time is up, which a busy machine can reach before the list.
+  parseView(doc.view);
   return [...doc.view.contentDOM.querySelectorAll<HTMLElement>('.cm-line.cm-list-line, .cm-line.cm-list-cont')].map((line) =>
     [...line.classList]
       .filter((c) => /^cm-list-(wide|digits-)/.test(c))

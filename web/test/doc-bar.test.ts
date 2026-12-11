@@ -119,6 +119,81 @@ describe('the edit bar of a document', () => {
     expect(document.activeElement).toBe(doc.view.contentDOM);
   });
 
+  describe('the focus after a button that draws the bar again', () => {
+    /** A shown document whose Undo agent change does what the page does: the step, then the note. */
+    function mountForUndo(text: string) {
+      const { host } = fakeHost();
+      let doc!: Doc;
+      host.undoOutside = () => {
+        doc.runOutsideStep('undo');
+        doc.showBarNote('Took back the agent change.');
+      };
+      doc = new Doc(`u${docs.length}`, text, 'C:\\Notes\\notes.md', 'C:\\Notes', document.body, host);
+      docs.push(doc);
+      // A document that does not show is inert and takes no focus, so it shows, as the page does for the active tab.
+      doc.show();
+      return doc;
+    }
+    const button = (doc: Doc, fk: string) => doc.view.dom.querySelector<HTMLButtonElement>(`[data-fk="${fk}"]`)!;
+    /** A press focuses the button, then the click runs: detail counts the presses, and a key's click has 0. */
+    const press = (doc: Doc, fk: string, by: 'pointer' | 'key') => {
+      const b = button(doc, fk);
+      b.focus();
+      b.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true, detail: by === 'pointer' ? 1 : 0 }));
+    };
+
+    it('a pointer click on Undo agent change puts the focus in the text at its caret', () => {
+      const doc = mountForUndo('one\n');
+      doc.view.dispatch({ selection: { anchor: 2 } });
+      doc.applyText('one\ntwo\n', 'agent');
+      press(doc, 'agentbar:undo', 'pointer');
+      expect(doc.text).toBe('one\n');
+      expect(document.activeElement).toBe(doc.view.contentDOM);
+      expect(doc.view.state.selection.main.head).toBe(2);
+    });
+
+    it('a pointer click puts the focus in the text also while the bar still offers Undo agent change', () => {
+      const doc = mountForUndo('one\n');
+      doc.applyText('one\ntwo\n', 'agent');
+      doc.applyText('one\ntwo\nthree\n', 'agent');
+      press(doc, 'agentbar:undo', 'pointer');
+      expect(bar(doc)?.buttons).toContain('agentbar:undo');
+      expect(document.activeElement).toBe(doc.view.contentDOM);
+    });
+
+    it('Enter on Undo agent change keeps the focus on the button while the bar still offers it', () => {
+      const doc = mountForUndo('one\n');
+      doc.applyText('one\ntwo\n', 'agent');
+      doc.applyText('one\ntwo\nthree\n', 'agent');
+      press(doc, 'agentbar:undo', 'key');
+      expect(document.activeElement).toBe(button(doc, 'agentbar:undo'));
+    });
+
+    it('Enter on the last Undo agent change puts the focus in the text', () => {
+      const doc = mountForUndo('one\n');
+      doc.applyText('one\ntwo\n', 'agent');
+      press(doc, 'agentbar:undo', 'key');
+      expect(bar(doc)?.buttons).toEqual(['agentbar:history', 'agentbar:close']);
+      expect(document.activeElement).toBe(doc.view.contentDOM);
+    });
+
+    it('a pointer click on History leaves the focus to the History list', () => {
+      const doc = mountForUndo('one\n');
+      doc.applyText('one\ntwo\n', 'agent');
+      // The fake host opens no list, so the focus stays where the press put it.
+      press(doc, 'agentbar:history', 'pointer');
+      expect(document.activeElement).toBe(button(doc, 'agentbar:history'));
+    });
+
+    it('a button keeps the focus when an agent write draws the bar again', () => {
+      const doc = mountForUndo('one\n');
+      doc.applyText('one\ntwo\n', 'agent');
+      button(doc, 'agentbar:history').focus();
+      doc.applyText('one\ntwo\nthree\n', 'agent');
+      expect(document.activeElement).toBe(button(doc, 'agentbar:history'));
+    });
+  });
+
   it('shows a note, and hides on close until the next outside change', () => {
     const { doc } = mount('one\n');
     doc.showBarNote('A note.');

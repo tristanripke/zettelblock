@@ -132,21 +132,24 @@ try
     var (restored, afterRestore) = await NewMaximized(sent, false);
     Check(restored, "restore sends a new windowState with maximized false: sent after the call " + afterRestore);
 
-    // tabState: after an agent open, with TabInfo fields.
+    // tabState: after an agent open, with TabInfo fields. The agent's files wait in the background, so
+    // the user's file stays the active tab.
     await Call(Methods.Open, new JsonObject { ["paths"] = new JsonArray(b, c) });
     var ts = (await Posted("tabState")).Last();
     var tabs = ts["tabs"]!.AsArray().OfType<JsonObject>().ToList();
-    Check(tabs.Count == 3 && ts["activeTabId"]?.ToString() == tabs[2]["tabId"]?.ToString() && tabs.All(t => t.ContainsKey("mode") && t.ContainsKey("deletedOnDisk")), "tabState after an agent open: three tabs, the last active, TabInfo fields");
+    Check(tabs.Count == 3 && ts["activeTabId"]?.ToString() == tabs[0]["tabId"]?.ToString() && tabs.All(t => t.ContainsKey("mode") && t.ContainsKey("deletedOnDisk")), "tabState after an agent open: three tabs, the user's file still active, TabInfo fields");
     string Id(int i) => tabs[i]["tabId"]!.ToString();
     var countBefore = (await Posted("tabState")).Count;
     await Call(Methods.ListTabs);
     Check((await Posted("tabState")).Count == countBefore, "no tabState without a change");
 
-    // tabOrder from the page: a new order and a new active tab.
-    var order = await Page($"window.zettelblock.shellCall('tabOrder', {{ order: ['{Id(2)}', '{Id(0)}', '{Id(1)}'], activeTabId: '{Id(0)}' }})");
+    // tabOrder from the page: a new order and a new active tab, one of the agent's background files.
+    var showsBefore = (await Posted("show")).Count;
+    var order = await Page($"window.zettelblock.shellCall('tabOrder', {{ order: ['{Id(2)}', '{Id(0)}', '{Id(1)}'], activeTabId: '{Id(2)}' }})");
     var listed = (await Call(Methods.ListTabs))["tabs"]!.AsArray().Select(t => t!["tabId"]!.ToString()).ToList();
-    Check(order.ContainsKey("ok") && listed.SequenceEqual([Id(2), Id(0), Id(1)]) && (await Call(Methods.ListTabs))["activeTabId"]!.ToString() == Id(0), "tabOrder reorders and activates: " + order.ToJsonString());
-    Check((await Posted("show")).Last()["docId"]?.ToString() == Id(0), "tabOrder with a new active tab sends show");
+    Check(order.ContainsKey("ok") && listed.SequenceEqual([Id(2), Id(0), Id(1)]) && (await Call(Methods.ListTabs))["activeTabId"]!.ToString() == Id(2), "tabOrder reorders and activates: " + order.ToJsonString());
+    var shows = await Posted("show");
+    Check(shows.Count > showsBefore && shows.Last()["docId"]?.ToString() == Id(2), "tabOrder with a new active tab sends show");
 
     // closeTab, reopenClosedTab, closeOtherTabs from the page.
     var closed = await Page($"window.zettelblock.shellCall('closeTab', {{ tabId: '{Id(1)}' }})");

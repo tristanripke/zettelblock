@@ -9,6 +9,7 @@ import { findHeading } from '../src/outline';
 import { findHeadingAnchor } from '../src/heading-anchors';
 import { classifyLink } from '../src/paths';
 import { runOp } from '../src/agent';
+import { fullyParsed, parseView } from './parsed-state';
 
 const state = (text: string) => EditorState.create({ doc: text, extensions: [markdownSupport()] });
 
@@ -62,7 +63,8 @@ describe('heading anchor lookup', () => {
 
   it('resolves every link in the architecture contents', () => {
     const text = readFileSync('../docs/ARCHITECTURE.md', 'utf8');
-    const doc = state(text);
+    // The document is long, so the parse must not stop at the time budget of the outline.
+    const doc = fullyParsed(state(text));
     const contents = text.slice(text.indexOf('## Contents'), text.indexOf('## 1.'));
     const targets = [...contents.matchAll(/\]\(#([^)]+)\)/g)].map((match) => match[1]);
     expect(targets).toHaveLength(20);
@@ -96,6 +98,8 @@ function mount(text: string) {
     recoveryAction() {},
   };
   doc = new Doc('heading-links', text, '/notes.md', '/', document.body, host);
+  // The links are drawn from the syntax tree, which a busy machine may not have finished.
+  parseView(doc.view);
   return doc;
 }
 
@@ -126,6 +130,15 @@ describe('heading link navigation', () => {
     openLink(current.view, link!.kind, link!.target);
     expect(scroll).toHaveBeenCalledWith(3);
     expect(runOp(current, 'scrollTo', { heading: 'Goals' })).toEqual({ line: 3 });
+  });
+
+  it('scrolls when the user clicks a rendered local wikilink', () => {
+    const current = mount('Intro\n\n[[#1. Goals]]\n\n## 1. Goals\n');
+    const scroll = vi.spyOn(current, 'scrollToLine').mockImplementation(() => {});
+    const link = current.view.dom.querySelector<HTMLElement>('[data-link-target="1. Goals"]');
+    expect(link).not.toBeNull();
+    link!.dispatchEvent(new MouseEvent('mousedown', { bubbles: true, button: 0 }));
+    expect(scroll).toHaveBeenCalledWith(5);
   });
 
   it('does not scroll for an unknown anchor', () => {

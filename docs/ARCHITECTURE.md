@@ -284,7 +284,7 @@ both a restart of the app and a shutdown of the computer.
    - The merge runs on the page's main thread and works for at most 750 ms.
      When that time is spent, the editor text stays and the bar counts one
      conflict, so a merge never holds up the window for longer.
-5. Changed ranges flash with a soft highlight that fades in 2 s (the setting
+5. Changed ranges flash with a soft highlight that fades in 5 s (the setting
    `flashSeconds`, section 3.5), so the user sees what the agent changed.
 
 A minimal diff (common prefix and suffix, or diff-match-patch for larger
@@ -333,9 +333,10 @@ the edit bar in `web/src/editbar.ts`, and `web/src/ui/history.ts`.
   keeps the edits that came after it. Repeat it for older changes, from the
   newest to the oldest. **Redo agent change** (Ctrl+Alt+Shift+Z) does a change
   again, and a new outside change ends the redo chain while a user edit does
-  not. The text of an undone change flashes and the view scrolls to it. The
-  undo is a user edit for autosave, but it does not go into the Ctrl+Z
-  history. A tab keeps the last 100 steps.
+  not. The text of an undone change flashes, and the view centres it only
+  when its start is out of view (`web/src/reveal.ts`), so a user who sees
+  the text keeps their place. The undo is a user edit for autosave, but it
+  does not go into the Ctrl+Z history. A tab keeps the last 100 steps.
 - **Conflicts.** If an edit after the outside change changed the text that it
   wrote, or deleted across the place where it deleted text, the change cannot
   be undone on its own, although edits right at its edges are fine. In that
@@ -389,6 +390,12 @@ the edit bar in `web/src/editbar.ts`, and `web/src/ui/history.ts`.
     buttons shrink with an ellipsis too while the close button keeps its
     size. Screen readers still get the full texts, and a hover shows them
     (`title`).
+  - **Focus.** The bar draws its buttons again at each outside write and
+    after each step, so it gives the focus back to the same button, or to
+    the text when that button is gone. After a pointer click on "Undo agent
+    change", the focus goes to the text at its caret, so the user can type
+    on. After Enter or Space, the rule of the redraw applies. Close puts the
+    focus in the text.
   - **Check.** `editBarSlideCheck` fails when a frame moves the text by more
     than half the bar, when the text does not end one bar height lower and
     come back when the bar closes, or when the scroll position or the caret
@@ -410,7 +417,7 @@ the edit bar in `web/src/editbar.ts`, and `web/src/ui/history.ts`.
   with the Agent permission for keyboard shortcuts, which is off by default
   (section 8.2).
 - **The highlight.** The setting `flashSeconds` (section 11.6) holds the
-  duration, which is 0 (off), 1, 2, 3, or 5 seconds with a default of 2, and
+  duration, which is 0 (off), 1, 2, 3, or 5 seconds with a default of 5, and
   the Advanced area of Settings, Appearance (section 19.5) has one row for it
   with these five choices. The same duration applies to every highlight: agent
   edits, disk changes, Undo agent change, Restore, and table cells. The Shell
@@ -479,11 +486,12 @@ Rust code and with the test library of `tests/shell.cs`.
   (`scroll`, an `open` at a line), and by the smallest step that keeps the
   caret visible after the user's own editing or arrow keys. Commands whose
   purpose is to go somewhere (Find, a link to a heading) count as the user's
-  own. There are a few exceptions: Undo agent change and Redo agent change
-  centre the changed text, Restore and Use disk version bring the restored text
-  into view, a growing file in plain mode follows its end while the user is at
-  the end, and the edit bar slides the text down by its height when it shows
-  and back up when it goes (section 3.5). Nothing else scrolls, whether it is a
+  own. There are a few exceptions: Undo agent change, Redo agent change,
+  Restore and Use disk version centre the changed text when its start is out
+  of view and leave the view as it is when it is in view, a growing file in
+  plain mode follows its end while the user is at the end, and the edit bar
+  slides the text down by its height when it shows and back up when it goes
+  (section 3.5). Nothing else scrolls, whether it is a
   table redraw, a cell open or close, the write-back of a cell, a spelling fix,
   autosave, a disk change, the Render HTML switch, or a theme, font or zoom
   change. Layout changes keep the same content in view (`scrollSnapshot`), and
@@ -564,8 +572,8 @@ Rust code and with the test library of `tests/shell.cs`.
     widest number has two digits or more, the box is as wide as that many
     digits (`1ch` each, the digit width of the line's font) and 0.85 em for the
     dot and the space, and never less than 1.4 em. So the mark fits in any font,
-    and every item's text in the list starts at the same place. The harness check
-    `listIndentCheck` measures all this at 80, 100, and 150 %.
+    and every item's text in the list starts at the same place. The harness
+    check `listIndentCheck` measures all this at 80, 100, and 150 %.
   - Block quotes have a left bar. Callouts `> [!type] Title` (note,
     abstract, info, todo, tip, success, question, warning, failure, danger,
     bug, example, quote, and their aliases) render as coloured boxes with an
@@ -885,9 +893,9 @@ uses only to show Save As for untitled tabs, getting the text with `read`.
   message, one of the list in `zettelblock_core::error::CODES`:
   `permissionDenied` (with `"action"`, section 8.2), `unknownMethod`,
   `noSuchTab`, `fileNotFound`, `fileTooLarge`, `fileNotText`, `changedOnDisk`,
-  `unsavedText` and `editorTimeout`. A code keeps its name, so a client acts on
-  the code, not on the message, which is written for people. Any other error
-  has no code, and its reply is the message alone.
+  `unsavedText`, `editorTimeout` and `tabRequired`. A code keeps its name, so a
+  client acts on the code, not on the message, which is written for people.
+  Any other error has no code, and its reply is the message alone.
 
 `tabId` is the same string as `docId`, and when a method takes an optional
 `tabId`, the active tab is the default.
@@ -895,8 +903,8 @@ uses only to show Save As for untitled tabs, getting the text with `read`.
 | method | params | result |
 |--------|--------|--------|
 | `ping` | none | `{ version, pid, contentWidth, shell }` (`shell` is `"tauri"`) |
-| `open` | `paths` (absolute), `create` (bool, default false), `focus` (bool, default true), `place` (optional: `{ side, tabId }` or `{ side, path }`, with `side` one of `right`, `left`, `above`, `below`, or `with`) | `{ tabs: [TabInfo] }`. A file that is already open gets focus, not a second tab. With `place`, the files open in a new pane on that side of the named open tab, or in its pane for `with` (the Panes paragraph of section 19.4). |
-| `new` | `path` (absolute, optional) | `{ tab: TabInfo }`. See section 14.4. |
+| `open` | `paths` (absolute), `create` (bool, default false), `focus` (bool, default false), `front` (bool, default false), `place` (optional: `{ side, tabId }` or `{ side, path }`, with `side` one of `right`, `left`, `above`, `below`, or `with`) | `{ tabs: [TabInfo] }`. A file that is already open keeps its tab, with no second tab. With `place`, the files open in a new pane on that side of the named open tab, or in its pane for `with` (the Panes paragraph of section 19.4). By default the files open in the background: the active pane, the active tab and the keyboard focus stay as they are, and the window stays where it is, so the user writes on. One case differs: when the window shows only an empty untitled tab and does not have the keyboard, the last file of an open with no `place` takes the place of that tab, so no file waits behind an empty sheet. With `focus`, the last file becomes the active tab and its pane the active pane, and the window stays where it is. `front` does the same and also brings the window to the front. |
+| `new` | `path` (absolute, optional), `focus` and `front` (bool, default false, as for `open`) | `{ tab: TabInfo }`. See section 14.4. |
 | `listTabs` | none | `{ tabs: [TabInfo], activeTabId, panes, collapsed }`. Each of `panes` is `{ position, active, showingTabId, tabIds }`, with `position` in words such as "right, top". `collapsed` is true while a narrow window draws only the active pane, and the panes still count as in the tree. Each tab also has `pane` (its pane's `position`) and `showing`. No pane ids (the Panes paragraph of section 19.4). |
 | `focusTab` | `tabId` | `{ ok }` |
 | `closeTab` | `tabId` | `{ ok }`. It saves first. |
@@ -913,24 +921,27 @@ uses only to show Save As for untitled tabs, getting the text with `read`.
 | `debug` | `action` and its fields | Only in a debug build that runs a named instance (`ZETTELBLOCK_INSTANCE`). The test hooks send a message as if the Editor sent it (`postFromEditor`), run a script in the page (`eval`), read the messages that the Shell sent to the Editor (`posted`), read the state of the snap overlay (`snapOverlay`) and of the updater (`updates`), play a file drag or drop (`fileDrag`, `fileDrop`), check the menu bar (`menuCheck`), run a window action (`runAction`), and set native full-screen state (`setFullscreen`, with boolean `on`). The release build has no `debug` method. |
 
 `TabInfo` is `{ tabId, path, title, dirty, active, deletedOnDisk, mode,
-tooLarge }` (section 17 covers `mode` and `tooLarge`), and `listTabs` adds `pane`
-and `showing`. `open` also takes an optional `mode`.
+tooLarge }` (section 17 covers `mode` and `tooLarge`), and `listTabs` adds
+`pane` and `showing`. `open` also takes an optional `mode`.
 
 ## 8. CLI (`zblock`)
 
 - `zblock` controls the running app with these commands: `open <files...>
-  [--create] [--no-focus] [--mode markdown|plain|table]
-  [--right|--left|--above|--below|--with <tab>]`, `new [file]`, `tabs`,
+  [--create] [--focus] [--front] [--mode markdown|plain|table]
+  [--right|--left|--above|--below|--with <tab>]`, `new [file] [--focus]
+  [--front]`, `tabs`,
   `panes`, `read [tab]`, `save [tab]`, `close <tab>`, `focus <tab>`, `rename
   <tab> <name>`, `mode [tab] <markdown|plain|table>`, `outline [tab]`,
   `selection [tab]`, `select [tab] <line[:col]> [<line[:col]>]`, `scroll [tab]
   --line <n> | --heading <text>`, `replace [tab] --old <file> --new <file>
   [--all]`, `insert [tab] [--at start|end|cursor|<line[:col]>] [--file
-  <file>]`, `set-text [tab] [--file <file>]`, `theme [system|light|dark]
+  <file>]`, `set-text <tab> [--file <file>]`, `theme [system|light|dark]
   [blatt|papier|moos|tinte]`, `width`, `zoom <percent>`, `window`, `settings`,
   `set <key> <value>`, `set --file <file>`, `connect`, `mcp`, and `help`. A tab
   is a tab id or a path, and the output is JSON when `--json` is set, else
-  short text.
+  short text. Without a tab, a command uses the focused tab, except
+  `set-text` and the MCP tool `set_text`: a whole-text replace must name its
+  tab, so without one it is refused with `tabRequired` and changes nothing.
 - **Parity with the MCP tools.** Each MCP tool has a command with the same
   control channel call and the same checks. The text of `replace`, `insert`,
   `set-text`, and `set --file` comes from a file or from stdin (`-`), never
@@ -1135,9 +1146,10 @@ applies at once and persists.
 - **The Editor owns all colour values.** Themes and named colours live only in
   the Editor CSS, and the Editor reports them to the Shell with the `palette`
   message, so the Shell never hard-codes theme colours.
-- **The page background of each theme as data.** `web/src/theme-backgrounds.json`
-  holds the `--bg` of each mode and theme, keyed as the page sets its attributes
-  (`"light/blatt"`), so a program can know the colour before the page has drawn.
+- **The page background of each theme as data.**
+  `web/src/theme-backgrounds.json` holds the `--bg` of each mode and theme,
+  keyed as the page sets its attributes (`"light/blatt"`), so a program can
+  know the colour before the page has drawn.
   `web/scripts/theme-backgrounds.mjs` writes it from `themes.css` with a
   browser engine that computes the cascade (`npm run themes`). `npm run build`
   runs it with `--check` and fails when the committed file differs from what it
@@ -1261,7 +1273,9 @@ messages, and the context menu.
     the row "Language".
   - `flashSeconds`: the duration of the highlight on outside and agent
     changes (section 3.5), which is 0 (off), 1, 2, 3, or 5, with a default
-    of 2, and any other value is an error. The Shell also sends it to the
+    of 5, and any other value is an error. A settings file keeps the value
+    that it holds, so only a file without the key, or with a value outside
+    the choices, gets the default. The Shell also sends it to the
     Editor in the `settings` message. `zblock set flashSeconds 3` changes it,
     and `off` means 0. Agents change it with the "Change settings" permission
     (section 8.2), but they cannot set 0, because only the user turns the
@@ -1641,7 +1655,8 @@ deletes any other file.
 
 - `new` takes an optional `path`, and without `path` it follows section 14.1,
   except that "Ask every time" makes an untitled tab (section 3.2), because an
-  agent cannot answer a dialog.
+  agent cannot answer a dialog. The new sheet stays in the background unless
+  the agent asks for `focus` or `front`, as for `open` (section 7).
 - The control method `rename` with `tabId` and `name` (a file name, not a path)
   returns the new `TabInfo`. The MCP tool is `rename_file`, and the CLI
   command is `zblock rename <tab>
@@ -3111,15 +3126,34 @@ address, so an update always gets the files that the signatures belong to.
 - **Windows.** The Windows files of a release are signed with Azure
   Artifact Signing outside CI. A build that you make yourself is not signed.
   - Tauri `bundle.windows.signCommand` signs each file during the build: the
-    programs, the NSIS plugins, the uninstaller (through
+    programs, its own list of NSIS plugins, the uninstaller (through
     `!uninstfinalize`), and the setup. Tauri must sign the program inside the
     installer during the build, so a tool that signs only finished files
     does not fit.
+  - The installer also uses NSIS plugins that are not on Tauri's list, such
+    as `nsExec.dll` and `LangDLL.dll`. The signed build keeps Tauri's NSIS
+    tools in the target folder (`bundle.useLocalToolsDir`) and signs every
+    plugin there before the build. Tauri's
+    own `nsis_tauri_utils.dll` stays as it is: Tauri checks it by its hash
+    and signs its copy itself.
   - Tauri signs the program that it packs into the installer, but the file
     in `target/release` can stay unsigned, so the portable zip signs its
     own copies of `Zettelblock.exe` and `zblock.exe`.
-  - Every signature is checked with its timestamp (`signtool verify /pa /tw`)
-    on the setup and the programs of the zip.
+  - Every Windows file of a release is signed. A check at the end of the
+    signed build verifies every PE file with its timestamp
+    (`signtool verify /pa /tw`): the
+    setup, every file inside it (unpacked with 7-Zip of a pinned version and
+    SHA-256), every NSIS plugin that the setup was packed from, and the files
+    of the portable zip. One file without a valid signature stops the build.
+    The plugin folder is read too, because 7-Zip does not list every plugin
+    of an NSIS setup. The uninstaller inside the setup is not listed either.
+    So the signing step checks each file right after its signature, the
+    uninstaller included. makensis ignores the exit code of an
+    `!uninstfinalize` command unless the line compares it, so the installer
+    template requires success (`!uninstfinalize '...' = 0`), and an unsigned
+    uninstaller stops the build.
+  - The signed build copies Tauri's NSIS tools into the target folder anew
+    each time, and the check confirms the SHA-256 of its 7-Zip on each run.
   - Every signature has an RFC 3161 timestamp (SHA-256) from
     `http://timestamp.acs.microsoft.com`. Artifact Signing certificates are
     valid for 3 days only, so the timestamp is mandatory.
@@ -3707,10 +3741,14 @@ sends moves.
   `below`, or `with`) and a `tabId` or `path`, which names a new pane beside an
   open tab, or its pane, and a file that is open moves there. It needs the
   switch `arrange` as well as `open` (section 8.2), and the place is checked
-  before a file is made, so a refusal leaves nothing behind. `listTabs` adds
-  `panes` (`position` such as "right, top", `active`, `showingTabId`, `tabIds`)
-  and `collapsed`, and each tab adds `pane` and `showing`, but agents get no
-  pane ids.
+  before a file is made, so a refusal leaves nothing behind. Like every
+  agent's open, a placed open stays in the background unless the agent asks
+  for `focus` or `front` (section 7): the user's pane, tab and caret stay,
+  and the page puts the keyboard focus back on the same element after the
+  tree changes. `listTabs`
+  adds `panes` (`position` such as "right, top", `active`, `showingTabId`,
+  `tabIds`) and `collapsed`, and each tab adds `pane` and `showing`, but
+  agents get no pane ids.
 - **No file.** A control call with no `tabId` goes to the tab that shows in
   the active pane, with any number of panes. Because the focused tab can
   change while an agent works, the skill tells an agent to find the tab once
@@ -3918,10 +3956,15 @@ persists.
       `parseNotes` reads tolerantly instead, so a damaged file in an install
       shows no What's new rather than an error.
     - The modal sits in the middle over a backdrop and makes the rest of
-      the page inert. The width is 60 % of the window, at least 600 px where
-      there is room and at most 720 px, and the height follows the content:
-      the modal is as tall as the taller of its two columns, up to the
-      window, after which the columns scroll. Beside a promo, "All changes"
+      the page inert. The backdrop starts below the title row, which keeps
+      its colours: the window controls, the drag area and the resize edges
+      stay usable, while the tabs, + and the cog take no input
+      (`ModalFrame`, which `Chrome` gives the modal). Without the page's
+      title row, the backdrop covers the whole window. The width is 60 % of
+      the window, at least 600 px where there is room and at most 720 px,
+      and the height follows the content: the modal is as tall as the
+      taller of its two columns, up to the window, after which the columns
+      scroll. Beside a promo, "All changes"
       sits at the bottom edge of the notes column, so when the promo is the
       taller column the link ends level with it and leaves no empty space
       below the notes. The modal takes the focus, Tab goes round inside
@@ -4448,12 +4491,16 @@ showing document, and the active tab is the last one clicked.
   arrow keys work as usual.
 - Tab in an editor text box indents, and in a table cell it goes to the
   next cell. That is typing, not navigation, so the mode stays off.
-- A text field shows its ring at once, also without the mode, because the
-  ring shows where typing goes.
+- A text field shows where typing goes by its own border, which takes the
+  highlight colour when the field has the focus. So a click gives it that
+  border and no ring, and keyboard navigation adds the ring, as for every
+  control.
 - `keynavCheck` checks the unsaved-close question by Ctrl+W and by the
   close button (no ring), Tab (ring), a click (no ring), a right-click
-  menu, Settings, the tab strip and table cells, and it scans all style
-  rules for a ring outside `.zb-keynav`.
+  menu, Settings, the search field of Settings in light and dark (a click
+  gives its border and no ring, Tab adds the ring), the tab strip and
+  table cells, and it scans all style rules for a ring outside
+  `.zb-keynav`.
 - **Names.** The editor text box is named by the file name, or "Untitled",
   and a tab is named by its title (`aria-labelledby`), not by all its
   text. A task checkbox is named by its task, each menu has its own name,

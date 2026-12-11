@@ -190,7 +190,7 @@ pub(crate) mod imp {
     }
 
     fn exe() -> Result<PathBuf, String> {
-        std::env::current_exe().map_err(|e| format!("The path of the program is unknown: {e}"))
+        std::env::current_exe().map_err(|e| format!("The path of the program is unknown: {}", zettelblock_core::error::io_message(&e)))
     }
 
     fn list_path(instance: Option<&str>) -> Result<PathBuf, String> {
@@ -205,7 +205,7 @@ pub(crate) mod imp {
     fn write_list(instance: Option<&str>, list: &Installed) -> Result<(), String> {
         let path = list_path(instance)?;
         let text = serde_json::to_string_pretty(list).map_err(|e| e.to_string())?;
-        std::fs::write(&path, text).map_err(|e| format!("{}: {e}", path.display()))
+        std::fs::write(&path, text).map_err(|e| format!("{}: {}", path.display(), zettelblock_core::error::io_message(&e)))
     }
 
     /// The key that holds the PATH value: the real one, or a test key.
@@ -374,7 +374,7 @@ pub(crate) mod imp {
             match std::fs::remove_file(lnk) {
                 Ok(()) => lines.push(format!("removed the desktop shortcut {lnk}.")),
                 Err(e) if e.kind() == std::io::ErrorKind::NotFound => {}
-                Err(e) => lines.push(format!("could not remove {lnk}: {e}")),
+                Err(e) => lines.push(format!("could not remove {lnk}: {}", zettelblock_core::error::io_message(&e))),
             }
         }
         if let Some(folder) = &list.path {

@@ -1030,7 +1030,7 @@ impl App {
                 self.move_offer_to_tab(&key, true)?;
             }
             "discard" => {
-                self.unsaved.delete(&copy).map_err(|e| e.to_string())?;
+                self.unsaved.delete(&copy).map_err(|e| ShellError::from(&e))?;
                 self.lock().recoveries.remove(&key);
             }
             _ => return Err("Parameter action must be openSeparately or discard.".into()),
@@ -1052,7 +1052,7 @@ impl App {
             (doc, name)
         };
         let separate = doc.into_separate(name);
-        self.unsaved.write(&separate).map_err(|e| e.to_string())?;
+        self.unsaved.write(&separate).map_err(|e| ShellError::from(&e))?;
         let mut st = self.lock();
         st.recoveries.remove(key);
         Ok(self.insert_unsaved_locked(&mut st, separate, None, activate))
@@ -1107,11 +1107,12 @@ impl App {
         s.effective_folder(&self.documents)
     }
 
-    /// A new sheet in the folder of the setting (14.1). Failure: an untitled tab.
-    fn new_sheet_in_folder(&self) -> String {
+    /// A new sheet in the folder of the setting (14.1). Failure: an untitled tab. `activate`: the
+    /// new tab becomes the active tab.
+    fn new_sheet_in_folder(&self, activate: bool) -> String {
         let folder = self.new_sheet_folder(&self.lock());
         let made = (|| -> R<String> {
-            std::fs::create_dir_all(&folder).map_err(|e| e.to_string())?;
+            std::fs::create_dir_all(&folder).map_err(|e| ShellError::from(&e))?;
             for n in 1..1000 {
                 // The name in the UI language, such as "Unbenannt 2.md" in German.
                 let name = format!("{}.md", zettelblock_core::i18n::untitled_name(n));
@@ -1119,17 +1120,17 @@ impl App {
                 if Path::new(&path).exists() || self.lock().tabs.find_by_path(&path).is_some() {
                     continue;
                 }
-                if !Self::create_empty_file(&path).map_err(|e| e.to_string())? {
+                if !Self::create_empty_file(&path).map_err(|e| ShellError::from(&e))? {
                     continue;
                 }
                 self.lock().created_sheets.push(path_key(&path));
-                return self.open_file(&path, true, None, None);
+                return self.open_file(&path, activate, None, None);
             }
             Err("No free name from Untitled.md to Untitled 999.md.".into())
         })();
         made.unwrap_or_else(|e| {
             log::warn!("Cannot create a new sheet in {}: {e}. The tab stays untitled.", folder.display());
-            self.new_tab(true)
+            self.new_tab(activate)
         })
     }
 
@@ -1139,26 +1140,27 @@ impl App {
         if self.lock().settings.new_sheet.location == NEW_SHEET_ASK {
             return self.new_tab(true);
         }
-        self.new_sheet_in_folder()
+        self.new_sheet_in_folder(true)
     }
 
     /// The pipe "new": with a path, that file, else the setting ("ask" gives an untitled tab).
-    pub fn new_sheet_for_agent(&self, path: Option<&str>) -> R<String> {
+    /// `activate`: the new tab becomes the active tab, else it waits in the background.
+    pub fn new_sheet_for_agent(&self, path: Option<&str>, activate: bool) -> R<String> {
         if let Some(path) = path {
             let path = Self::full(path)?;
             if Path::new(&path).exists() {
                 return Err(format!("{path} already exists. Use open to show it.").into());
             }
             if let Some(dir) = Path::new(&path).parent() {
-                std::fs::create_dir_all(dir).map_err(|e| e.to_string())?;
+                std::fs::create_dir_all(dir).map_err(|e| ShellError::from(&e))?;
             }
-            Self::create_empty_file(&path).map_err(|e| e.to_string())?;
-            return self.open_file(&path, true, None, None);
+            Self::create_empty_file(&path).map_err(|e| ShellError::from(&e))?;
+            return self.open_file(&path, activate, None, None);
         }
         if self.lock().settings.new_sheet.location == NEW_SHEET_ASK {
-            return Ok(self.new_tab(true));
+            return Ok(self.new_tab(activate));
         }
-        Ok(self.new_sheet_in_folder())
+        Ok(self.new_sheet_in_folder(activate))
     }
 
     // ---- Activation and order ----
@@ -1305,7 +1307,7 @@ impl App {
             return Err(open_in_another_tab(&path));
         }
         if let Some(dir) = Path::new(&path).parent() {
-            std::fs::create_dir_all(dir).map_err(|e| e.to_string())?;
+            std::fs::create_dir_all(dir).map_err(|e| ShellError::from(&e))?;
         }
         let tab = st.tabs.find_by_id_mut(id).ok_or_else(tab_closed)?;
         let old_path = tab.path.clone();
@@ -1609,7 +1611,7 @@ impl App {
             return Err(if e.kind() == std::io::ErrorKind::AlreadyExists {
                 already_exists(&file_name)
             } else {
-                e.to_string().into()
+                ShellError::from(&e)
             });
         }
         if let Some(w) = watcher.as_mut() {
@@ -1704,8 +1706,8 @@ impl App {
             }
             effect @ SyncEffect::External { .. } => self.post_external(&self.lock(), effect),
             SyncEffect::Written { doc_id, seq } => self.editor.post(json!({ "type": "written", "docId": doc_id, "seq": seq })),
-            SyncEffect::WriteFailed { doc_id, path, error, seq } => {
-                log::warn!("Write failed for {path}: {error}");
+            SyncEffect::WriteFailed { doc_id, path, error, os_error, seq } => {
+                log::warn!("Write failed for {path}: {error}{}", os_error.map_or_else(String::new, |code| format!(" (os error {code})")));
                 self.editor.post(json!({ "type": "writeFailed", "docId": doc_id, "seq": seq, "error": error }));
             }
             SyncEffect::Refused { doc_id, error } => {

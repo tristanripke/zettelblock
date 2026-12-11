@@ -1,5 +1,6 @@
 // The whatsNewCheck group of the test page: npm run harness -- --only whatsNewCheck.
 import { EditorView } from '@codemirror/view';
+import { tabParts } from '../../src/ui/chrome';
 import { BUILD_HAS_PROMO, setPromoForTest, setReleaseNotesForTest } from '../../src/ui/whatsnew';
 import { PRESET, TAURI } from '../env';
 import { $ } from '../kit';
@@ -18,6 +19,7 @@ export async function whatsNewCheck(): Promise<string[]> {
       whatsNew: Card;
       firstStart: { isShown: boolean; reset(): void };
       settings: { isOpen: boolean; toggle(): void };
+      chrome: { render(): void };
       shellCall(m: string, p: Record<string, unknown>): Promise<unknown>;
       active(): { view: EditorView } | undefined;
     };
@@ -96,6 +98,8 @@ export async function whatsNewCheck(): Promise<string[]> {
     // the window. So one of the two columns is filled by its content, and "All changes" sits at the bottom of the
     // notes column, also when the promo beside it is the taller one.
     const box = card()!.getBoundingClientRect();
+    // The backdrop starts below the page's title row, and the modal sits in the middle of the backdrop.
+    const area = document.querySelector<HTMLElement>('.zb-wn-backdrop')!.getBoundingClientRect();
     const modalWidth = Math.min(Math.max(0.6 * innerWidth, 600), 720, innerWidth - 64);
     const filled = (column: HTMLElement | null, first: Element | null | undefined, last: Element | null | undefined) => {
       if (!column || !first || !last) return false;
@@ -111,23 +115,44 @@ export async function whatsNewCheck(): Promise<string[]> {
     const pinned = !!notesColumn && !!allLink && Math.abs(notesColumn.getBoundingClientRect().bottom - parseFloat(getComputedStyle(notesColumn).paddingBottom) - allLink.getBoundingClientRect().bottom) < 2;
     check(
       Math.abs(box.width - modalWidth) < 3 &&
-        box.height <= innerHeight - 64 + 1 &&
+        box.height <= area.height - 64 + 1 &&
         (promoFilled || notesFilled) &&
         pinned &&
         Math.abs((box.left + box.right) / 2 - innerWidth / 2) < 2 &&
-        Math.abs((box.top + box.bottom) / 2 - innerHeight / 2) < 2,
-      `the modal is at most 720 px wide, as tall as its taller column with All changes at the bottom of the notes, and sits in the middle (${box.width.toFixed(0)}x${box.height.toFixed(0)}, promo filled ${promoFilled}, notes filled ${notesFilled}, link at the bottom ${pinned})`,
+        Math.abs((box.top + box.bottom) / 2 - (area.top + area.bottom) / 2) < 2,
+      `the modal is at most 720 px wide, as tall as its taller column with All changes at the bottom of the notes, and sits in the middle of the backdrop (${box.width.toFixed(0)}x${box.height.toFixed(0)}, promo filled ${promoFilled}, notes filled ${notesFilled}, link at the bottom ${pinned})`,
     );
     check(Math.abs(closeGaps().top - closeGaps().right) < 0.5, `the × of the modal has the same distance to the top and the right (${closeGaps().top} and ${closeGaps().right} px)`);
     const editor = document.querySelector<HTMLElement>('#app');
     check(!!editor?.closest('[inert]') || !!editor?.inert, 'the page behind the modal is inert');
+    // The page's title row stays above the backdrop, undimmed: its window controls and its drag area answer, and its
+    // tabs, + and the cog take no input, also after the row draws again.
+    const row = document.querySelector<HTMLElement>('.zb-chrome');
+    const blocked = () => (row ? tabParts(row).map((el) => !!el.closest('[inert]')) : []);
+    if (row && row.getClientRects().length > 0) {
+      const r = row.getBoundingClientRect();
+      check(Math.abs(area.top - r.bottom) < 1 && !row.closest('[inert]'), `the backdrop starts below the title row, which stays usable (backdrop top ${area.top.toFixed(0)}, row bottom ${r.bottom.toFixed(0)} px)`);
+      const live = [...row.querySelectorAll<HTMLElement>('.zb-controls button, .zb-drag')].filter((el) => el.getBoundingClientRect().width > 0);
+      const answers = (el: HTMLElement) => {
+        const b = el.getBoundingClientRect();
+        const hit = document.elementFromPoint((b.left + b.right) / 2, (b.top + b.bottom) / 2);
+        return !!hit && el.contains(hit) && !el.closest('[inert]');
+      };
+      check(live.length > 0 && live.every(answers), `the window controls and the drag area answer above the modal (${live.filter(answers).length} of ${live.length})`);
+      check(blocked().length >= 2 && blocked().every(Boolean), `the tabs, + and the cog of the title row take no input (${blocked().join(', ')})`);
+      zb.chrome.render();
+      check(blocked().length >= 2 && blocked().every(Boolean), 'the title row keeps them blocked when it draws again');
+    } else check(area.top === 0 && area.bottom === innerHeight, `without the page's title row the backdrop covers the whole window (${area.top}, ${area.bottom})`);
     setWindowNote('');
     click('wn:all');
     await settle();
     check(windowNote === 'open https://zettelblock.app/changelog/', `All changes opens the changelog (${windowNote})`);
     click('wn:close');
     await settle();
-    check(!shown() && card()?.childElementCount === 0 && !editor?.closest('[inert]'), 'one click closes the modal, it keeps no hidden buttons, and the page is usable again');
+    check(
+      !shown() && card()?.childElementCount === 0 && !editor?.closest('[inert]') && !blocked().some(Boolean),
+      'one click closes the modal, it keeps no hidden buttons, and the page and the tabs are usable again',
+    );
     zb.whatsNew.check();
     check(!shown(), 'the card shows once a start');
 

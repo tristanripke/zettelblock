@@ -13,7 +13,13 @@ import { askDialog } from '../shell/window';
 export async function keynavCheck(): Promise<string[]> {
   const out: string[] = [];
   const check = (ok: boolean, text: string) => out.push(`${ok ? 'PASS' : 'FAIL'} ${text}`);
-  const zb = (window as unknown as { zettelblock: { active(): { view: EditorView } | undefined } }).zettelblock;
+  const zb = (window as unknown as {
+    zettelblock: {
+      active(): { view: EditorView } | undefined;
+      shellCall(m: string, p: Record<string, unknown>): Promise<unknown>;
+      ui: { settings: { mode?: string } | null };
+    };
+  }).zettelblock;
   const root = document.documentElement;
   const on = () => root.classList.contains('zb-keynav');
   const look = (el: Element) => {
@@ -117,15 +123,39 @@ export async function keynavCheck(): Promise<string[]> {
   send({ type: 'command', action: 'settings' });
   await settle(() => !!document.activeElement?.closest('.zb-settings-dialog'));
   check(!!document.activeElement?.closest('.zb-settings-dialog'), 'Settings: the focus is in Settings');
-  if (document.activeElement instanceof HTMLInputElement && document.activeElement.type !== 'checkbox') {
-    // The search field keeps its ring: it shows where typing goes. Tab to the next control.
-    key('Tab');
-    await settle();
-    press();
-    (document.querySelector<HTMLElement>('.zb-settings-dialog .zb-settings-nav button, .zb-settings-dialog .zb-settings-nav [tabindex]') ?? document.activeElement as HTMLElement)?.focus();
-  }
   noRingYet('Settings');
   ringAfterTab('Settings');
+  // A text field shows where typing goes by its own border in the highlight colour. A click gives that border and no
+  // ring, and keyboard navigation adds the ring, in light and dark.
+  const field = document.querySelector<HTMLInputElement>('.zb-settings-dialog .zb-settings-search-input')!;
+  const savedMode = zb.ui.settings?.mode ?? 'system';
+  for (const mode of ['light', 'dark'] as const) {
+    await zb.shellCall('updateSettings', { mode });
+    await settle(() => root.dataset.theme === mode);
+    press();
+    field.blur();
+    const idle = getComputedStyle(field).borderTopColor;
+    const probe = document.createElement('i');
+    probe.style.color = 'var(--accent)';
+    field.parentElement!.append(probe);
+    const accent = getComputedStyle(probe).color;
+    probe.remove();
+    field.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true, cancelable: true }));
+    field.focus();
+    const clicked = getComputedStyle(field);
+    check(
+      !on() && clicked.borderTopColor === accent && idle !== accent && clicked.outlineStyle === 'none',
+      `${mode}: a click in the search field of Settings gives its highlight border and no ring (border ${clicked.borderTopColor}, ring ${clicked.outlineStyle} ${clicked.outlineWidth})`,
+    );
+    key('Tab');
+    const tabbed = getComputedStyle(field);
+    check(
+      on() && document.activeElement === field && tabbed.borderTopColor === accent && tabbed.outlineStyle !== 'none' && parseFloat(tabbed.outlineWidth) > 0,
+      `${mode}: in keyboard navigation the search field shows its highlight border and the ring (ring ${tabbed.outlineStyle} ${tabbed.outlineWidth})`,
+    );
+  }
+  await zb.shellCall('updateSettings', { mode: savedMode });
+  press();
   key('Escape');
   await settle(() => !root.classList.contains('zb-settings-open'));
 
@@ -152,7 +182,7 @@ export async function keynavCheck(): Promise<string[]> {
   check(!on() && look(widget) === tableWith, 'table cells: Tab goes to the next cell with no mode, and the table looks the same in both');
   key('Escape');
 
-  // 7. Every ring of the app waits for the mode (text fields excepted: they show where typing goes).
+  // 7. Every ring of the app waits for the mode.
   const loose: string[] = [];
   const walk = (rules: CSSRuleList, sheet: string) => {
     for (const r of Array.from(rules)) {
@@ -172,7 +202,7 @@ export async function keynavCheck(): Promise<string[]> {
         }
         parts.push(r.selectorText.slice(start));
         for (const sel of parts) {
-          if (sel.includes(':focus-visible') && !sel.includes('zb-keynav') && !/input:is\(\[type="?text/.test(sel)) loose.push(`${sheet}: ${sel.trim()}`);
+          if (sel.includes(':focus-visible') && !sel.includes('zb-keynav')) loose.push(`${sheet}: ${sel.trim()}`);
         }
       }
       if ('cssRules' in r && (r as CSSGroupingRule).cssRules) walk((r as CSSGroupingRule).cssRules, sheet);

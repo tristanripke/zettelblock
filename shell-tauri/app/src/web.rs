@@ -69,7 +69,7 @@ pub fn on_editor_message(app: &Arc<App>, message: Value) {
                     let mut st = app.lock();
                     app.store_unsaved(&mut st, id, text);
                     match st.tabs.find_by_id(id).and_then(|t| t.save_error.clone()) {
-                        Some(error) => Some(SyncEffect::WriteFailed { doc_id: id.to_owned(), path: "the unsaved store".into(), error: error.message, seq }),
+                        Some(error) => Some(SyncEffect::WriteFailed { doc_id: id.to_owned(), path: "the unsaved store".into(), error: error.message, os_error: None, seq }),
                         None => seq.map(|seq| SyncEffect::Written { doc_id: id.to_owned(), seq }),
                     }
                 }
@@ -331,7 +331,7 @@ pub fn shell_call(app: &Arc<App>, method: &str, p: &Map<String, Value>) -> R<Val
         "privacyNoticeSeen" => {
             let version = str_of(p, "version").ok_or("Parameter version is required.")?;
             let file = app.settings_file.with_file_name(zettelblock_core::settings::PRIVACY_NOTICE_FILE);
-            zettelblock_core::settings::set_privacy_notice_seen(&file, version).map_err(|e| e.to_string())?;
+            zettelblock_core::settings::set_privacy_notice_seen(&file, version).map_err(|e| zettelblock_core::error::ShellError::from(&e))?;
             *app.privacy_notice_seen.locked() = version.to_owned();
             Ok(json!({ "ok": true }))
         }
@@ -471,7 +471,7 @@ pub fn shell_call(app: &Arc<App>, method: &str, p: &Map<String, Value>) -> R<Val
             let id = required_tab(app, p)?;
             let path = app.lock().tabs.find_by_id(&id).and_then(|t| t.path.clone()).ok_or("The tab has no file yet.")?;
             use tauri_plugin_opener::OpenerExt;
-            app.handle.opener().reveal_item_in_dir(&path).map_err(|e| e.to_string())?;
+            app.handle.opener().reveal_item_in_dir(&path).map_err(|e| crate::opener_message(&e))?;
             Ok(json!({ "ok": true }))
         }
         "openDialog" => {

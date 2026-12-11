@@ -70,7 +70,7 @@ function onEditorMessage(msg: PageMessage) {
       // Rule 1: the page has not merged the newest disk text yet. The external is on its way.
       if (seq !== null && (typeof msg.version === 'number' ? msg.version : 0) < (fakeWrites.version.get(id) ?? 0)) break;
       if (seq !== null && fakeWrites.fail) {
-        send({ type: 'writeFailed', docId: id, seq, error: 'Access is denied. (os error 5)' });
+        send({ type: 'writeFailed', docId: id, seq, error: 'Access is denied.' });
         break;
       }
       disk.set(id, msg.text);

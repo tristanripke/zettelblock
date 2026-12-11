@@ -28,7 +28,7 @@
         "code": null,
         "flash": null
       },
-      "flashSeconds": 2,
+      "flashSeconds": 5,
       "formatToolbar": true,
       "zoom": 1.0
     },
@@ -111,7 +111,7 @@
         "words": []
       },
       "showLogo": true,
-      "flashSeconds": 2,
+      "flashSeconds": 5,
       "formatToolbar": true,
       "lineNumbers": false,
       "wordCount": false,
@@ -339,7 +339,7 @@
           "words": []
         },
         "showLogo": true,
-        "flashSeconds": 2,
+        "flashSeconds": 5,
         "formatToolbar": true,
         "lineNumbers": false,
         "wordCount": false,

@@ -141,7 +141,7 @@ pub(crate) mod imp {
     }
 
     fn exe() -> Result<(String, String), String> {
-        let path = std::env::current_exe().map_err(|e| format!("The path of the program is unknown: {e}"))?;
+        let path = std::env::current_exe().map_err(|e| format!("The path of the program is unknown: {}", zettelblock_core::error::io_message(&e)))?;
         let name = path.file_name().map(|n| n.to_string_lossy().into_owned()).ok_or("The program has no file name.")?;
         Ok((path.to_string_lossy().into_owned(), name))
     }

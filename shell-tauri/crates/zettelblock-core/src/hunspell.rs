@@ -88,8 +88,8 @@ fn decode(bytes: &[u8], set: &str) -> String {
 
 /// Loads one dictionary from its .aff path.
 pub fn load(aff: &Path) -> Result<Dictionary, String> {
-    let aff_bytes = fs::read(aff).map_err(|e| format!("{}: {e}", aff.display()))?;
-    let dic_bytes = fs::read(aff.with_extension("dic")).map_err(|e| format!("{}: {e}", aff.display()))?;
+    let aff_bytes = fs::read(aff).map_err(|e| format!("{}: {}", aff.display(), crate::error::io_message(&e)))?;
+    let dic_bytes = fs::read(aff.with_extension("dic")).map_err(|e| format!("{}: {}", aff.display(), crate::error::io_message(&e)))?;
     let set = String::from_utf8_lossy(&aff_bytes)
         .lines()
         .find_map(|l| l.trim().strip_prefix("SET ").map(str::to_owned))

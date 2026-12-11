@@ -26,9 +26,9 @@ pub const COLORS: [&str; 9] = ["violet", "blue", "teal", "green", "amber", "oran
 /// "flash" is the highlight on outside and agent changes (3.5).
 pub const COLOR_KEYS: [&str; 7] = ["links", "headings", "bold", "italic", "highlight", "code", "flash"];
 /// The choices for the highlight on outside and agent changes, in seconds (3.5).
-/// 0 is off. The default is 2 s.
+/// 0 is off. The default is 5 s.
 pub const FLASH_SECONDS: [i64; 5] = [0, 1, 2, 3, 5];
-pub const DEFAULT_FLASH_SECONDS: i64 = 2;
+pub const DEFAULT_FLASH_SECONDS: i64 = 5;
 
 /// True for a whole number of seconds in FLASH_SECONDS.
 pub fn is_flash_seconds(seconds: f64) -> bool {
@@ -806,18 +806,22 @@ mod tests {
 
     #[test]
     fn flash_seconds_and_the_flash_color() {
-        // A missing value is 2 s, an unknown or bad one goes back to 2 s, and 0 (off) stays.
+        // A missing value is 5 s, an unknown or bad one goes back to 5 s, and a stored choice stays, 0 (off) and 2 too.
         let read = |json: &str| {
             let mut s: AppSettings = serde_json::from_str(json).unwrap();
             s.sanitize();
             s
         };
-        assert_eq!(read("{}").flash_seconds, 2);
+        assert_eq!(AppSettings::default().flash_seconds, 5, "a first start with no settings file");
+        assert_eq!(read("{}").flash_seconds, 5);
         assert_eq!(read(r#"{"flashSeconds":0}"#).flash_seconds, 0);
+        assert_eq!(read(r#"{"flashSeconds":2}"#).flash_seconds, 2, "a settings file that holds 2 keeps it");
+        // The file always holds the value, also at the default, so a later default never changes a saved choice.
+        assert_eq!(serde_json::to_value(AppSettings::default()).unwrap()["flashSeconds"].as_i64(), Some(DEFAULT_FLASH_SECONDS));
         assert_eq!(read(r#"{"flashSeconds":5}"#).flash_seconds, 5);
-        assert_eq!(read(r#"{"flashSeconds":4}"#).flash_seconds, 2);
-        assert_eq!(read(r#"{"flashSeconds":1.5}"#).flash_seconds, 2);
-        assert_eq!(read(r#"{"flashSeconds":"3"}"#).flash_seconds, 2);
+        assert_eq!(read(r#"{"flashSeconds":4}"#).flash_seconds, DEFAULT_FLASH_SECONDS);
+        assert_eq!(read(r#"{"flashSeconds":1.5}"#).flash_seconds, DEFAULT_FLASH_SECONDS);
+        assert_eq!(read(r#"{"flashSeconds":"3"}"#).flash_seconds, DEFAULT_FLASH_SECONDS);
         assert!(is_flash_seconds(3.0) && !is_flash_seconds(3.5) && !is_flash_seconds(-1.0));
         // The seventh color: a named color stays, an unknown one goes back to the theme.
         assert_eq!(COLOR_KEYS.len(), 7);

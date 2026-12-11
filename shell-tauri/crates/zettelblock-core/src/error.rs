@@ -37,13 +37,15 @@ pub enum ErrorKind {
     UnsavedText,
     /// The editor did not load or answer in time. An agent waits and tries again.
     EditorTimeout,
+    /// A call that replaces a whole document named no tab. An agent names the tab by its id or path.
+    TabRequired,
     /// Every other error.
     Other,
 }
 
 /// The public codes, in the order they were added. The one list that the documents and the
 /// tests read. A code is only ever added at the end.
-pub const CODES: [(ErrorKind, &str); 9] = [
+pub const CODES: [(ErrorKind, &str); 10] = [
     (ErrorKind::PermissionDenied, "permissionDenied"),
     (ErrorKind::UnknownMethod, "unknownMethod"),
     (ErrorKind::NoSuchTab, "noSuchTab"),
@@ -53,6 +55,7 @@ pub const CODES: [(ErrorKind, &str); 9] = [
     (ErrorKind::ChangedOnDisk, "changedOnDisk"),
     (ErrorKind::UnsavedText, "unsavedText"),
     (ErrorKind::EditorTimeout, "editorTimeout"),
+    (ErrorKind::TabRequired, "tabRequired"),
 ];
 
 impl ErrorKind {
@@ -102,6 +105,13 @@ impl ShellError {
         ShellError::new(ErrorKind::NoSuchTab, format!("No tab with id \"{id}\"."))
     }
 
+    /// The refusal of a whole-document replace that names no tab: the focused tab is the user's tab,
+    /// so the call never falls back to it. `focused` is its id and title, the example for the agent.
+    pub fn tab_required(focused: Option<(&str, &str)>) -> Self {
+        let example = focused.map_or_else(String::new, |(id, title)| format!(" (the focused tab is {id}, {title})"));
+        ShellError::new(ErrorKind::TabRequired, format!("Name the tab whose whole text to replace, by its tab id or file path{example}."))
+    }
+
     /// The same error, with the catalog key and values of its message.
     pub fn with_key(mut self, key: &'static str, values: Vec<(&'static str, String)>) -> Self {
         self.key = Some(key);
@@ -144,8 +154,16 @@ impl From<&io::Error> for ShellError {
                 let kind = if refused.too_large { ErrorKind::FileTooLarge } else { ErrorKind::FileNotText };
                 ShellError::new(kind, refused.to_string()).with_key(refused.key(), refused.values())
             }
-            None => ShellError::other(error.to_string()),
+            None => ShellError::other(io_message(error)),
         }
+    }
+}
+
+pub fn io_message(error: &io::Error) -> String {
+    let text = error.to_string();
+    match error.raw_os_error() {
+        Some(code) => text.strip_suffix(&format!(" (os error {code})")).unwrap_or(&text).to_owned(),
+        None => text,
     }
 }
 
@@ -167,7 +185,7 @@ mod tests {
         let names: Vec<&str> = CODES.iter().map(|(_, c)| *c).collect();
         assert_eq!(
             names,
-            ["permissionDenied", "unknownMethod", "noSuchTab", "fileNotFound", "fileTooLarge", "fileNotText", "changedOnDisk", "unsavedText", "editorTimeout"],
+            ["permissionDenied", "unknownMethod", "noSuchTab", "fileNotFound", "fileTooLarge", "fileNotText", "changedOnDisk", "unsavedText", "editorTimeout", "tabRequired"],
             "a code is only ever added at the end"
         );
         for (kind, code) in CODES {
@@ -177,6 +195,28 @@ mod tests {
         assert_eq!(ErrorKind::Other.code(), None);
         assert_eq!(ErrorKind::from_code("someLaterCode"), ErrorKind::Other, "a code of a newer app");
         assert_eq!(crate::permissions::ERROR_CODE, "permissionDenied");
+    }
+
+    /// The refusal of a whole-document replace that names no tab says what to do, with the focused
+    /// tab as the example when there is one.
+    #[test]
+    fn a_whole_text_replace_needs_a_tab() {
+        let e = ShellError::tab_required(Some(("t1", "notes.md")));
+        assert_eq!((e.kind, e.code()), (ErrorKind::TabRequired, Some("tabRequired")));
+        assert_eq!(e.message, "Name the tab whose whole text to replace, by its tab id or file path (the focused tab is t1, notes.md).");
+        assert_eq!(ShellError::tab_required(None).message, "Name the tab whose whole text to replace, by its tab id or file path.");
+    }
+
+    #[test]
+    fn a_file_error_shows_the_system_message_without_its_code() {
+        for code in [2, 3, 5] {
+            let error = io::Error::from_raw_os_error(code);
+            let shown = ShellError::from(&error).message;
+            assert!(!shown.contains("os error"), "{shown}");
+            assert_eq!(format!("{shown} (os error {code})"), error.to_string());
+        }
+        let own = io::Error::other("The disk is full (os error 112)");
+        assert_eq!(ShellError::from(&own).message, "The disk is full (os error 112)");
     }
 
     #[test]

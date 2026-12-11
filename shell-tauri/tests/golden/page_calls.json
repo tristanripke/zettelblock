@@ -27,7 +27,7 @@
           "words": []
         },
         "showLogo": true,
-        "flashSeconds": 2,
+        "flashSeconds": 5,
         "formatToolbar": true,
         "lineNumbers": false,
         "wordCount": false,

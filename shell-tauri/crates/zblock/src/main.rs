@@ -18,12 +18,13 @@ use link::{AppLink, ScrollTarget, full_path};
 const HELP: &str = "zblock: command line for Zettelblock, the markdown editor.
 
 Usage:
-  zblock open <files...> [--create] [--no-focus] [--mode markdown|plain|table]
-                                                  Open files as tabs, in a view mode if given.
+  zblock open <files...> [--create] [--focus] [--front] [--mode markdown|plain|table]
+                                                  Open files as tabs in the background, in a view mode if given.
+                                                  --focus shows the last file. --front also brings the window forward.
   zblock open <files...> --right|--left|--above|--below <tab>
                                                   Make a pane beside that open tab. An open file moves there.
   zblock open <files...> --with <tab>              Join the pane of that open tab. An open file moves there.
-  zblock new [file]                                Make a new sheet (an empty file).
+  zblock new [file] [--focus] [--front]            Make a new sheet (an empty file), in the background as an open.
   zblock tabs                                      List the open tabs and their view modes.
   zblock panes                                     Print the panes: the place of each, its tabs, and the tab it shows.
   zblock mode [tab] <markdown|plain|table>         Set the view mode of a tab.
@@ -41,7 +42,7 @@ Usage:
                                                   Replace text. It must match exactly. --all replaces every match.
   zblock insert [tab] [--at start|end|cursor|<line[:col]>] [--file <file>]
                                                   Insert text (default: at the cursor).
-  zblock set-text [tab] [--file <file>]            Replace the whole text. Only the changed parts change.
+  zblock set-text <tab> [--file <file>]            Replace the whole text of that tab. Only the changed parts change.
   zblock set <key> <value>                         Change one setting, for example: set colors.links blue,
                                                   set spellcheck off, set keymap.closeTab ctrl+alt+w,
                                                   set flashSeconds 3 (0 or off: no highlight).
@@ -60,7 +61,9 @@ Usage:
   zblock help                                      Print this text.
 
 A tab is a tab id or a file path. The default is the focused tab: the tab that shows in the
-active pane, where the user is working. A window has up to 3 panes across and 3 down.
+active pane, where the user is working. A tab that open or new makes waits in the background,
+so name it in the commands that follow, by its path or the tab id that they print.
+A window has up to 3 panes across and 3 down.
 Text for replace, insert, set-text, and set --file comes from a file or from stdin (- or no --file),
 never from an argument. Thus multi-line markdown with quotes, backticks, and backslashes stays
 exact. The text is UTF-8. A BOM goes away, and CRLF becomes LF. Edits keep the cursor of the user.
@@ -129,7 +132,10 @@ fn fail(message: &str) -> i32 {
 struct Options {
     json: bool,
     create: bool,
-    no_focus: bool,
+    /// --focus or --no-focus. None leaves the choice to the app.
+    focus: Option<bool>,
+    /// --front: the window comes to the front.
+    front: bool,
     version: bool,
     help: bool,
     mode: Option<String>,
@@ -209,7 +215,14 @@ fn parse(args: &[String]) -> R<(Options, Vec<String>)> {
             "--" => ended = true,
             "--json" => o.json = true,
             "--create" => o.create = true,
-            "--no-focus" => o.no_focus = true,
+            "--focus" | "--no-focus" => {
+                let wanted = arg == "--focus";
+                if o.focus == Some(!wanted) {
+                    return usage("Give only one of --focus and --no-focus.");
+                }
+                o.focus = Some(wanted);
+            }
+            "--front" => o.front = true,
             "--version" | "-V" => o.version = true,
             "--help" | "-h" | "-?" => o.help = true,
             other => return usage(format!("Unknown option {other}.")),
@@ -332,11 +345,11 @@ fn read_text(source: Option<&str>, what: &str) -> R<String> {
             return usage(format!("Give {what} in a file (--file <path>) or on stdin."));
         }
         let mut buf = Vec::new();
-        std::io::stdin().read_to_end(&mut buf).map_err(|e| e.to_string())?;
+        std::io::stdin().read_to_end(&mut buf).map_err(|e| zettelblock_core::error::io_message(&e))?;
         buf
     } else {
         let path = full_path(source.unwrap_or_default());
-        std::fs::read(&path).map_err(|e| format!("{path}: {e}"))?
+        std::fs::read(&path).map_err(|e| format!("{path}: {}", zettelblock_core::error::io_message(&e)))?
     };
     let text = String::from_utf8_lossy(&bytes);
     let text = text.strip_prefix('\u{feff}').unwrap_or(&text);
@@ -557,11 +570,11 @@ fn dispatch(args: &[String]) -> R<i32> {
                 Some((side, reference)) => Some(link.place(side, reference)?),
                 None => None,
             };
-            let r = link.open_placed(&rest, o.create, !o.no_focus, o.mode.as_deref(), place)?;
+            let r = link.open_placed(&rest, o.create, o.focus, o.front, o.mode.as_deref(), place)?;
             print(&r, json, |r| tabs(r).iter().map(|t| format!("opened {}", describe(t))).collect::<Vec<_>>().join("\n"));
         }
         "new" => {
-            let r = link.new_tab(arg(0))?;
+            let r = link.new_tab(arg(0), o.focus, o.front)?;
             print(&r, json, |r| format!("new {}", describe(&r["tab"])));
         }
         "rename" => {
@@ -747,9 +760,10 @@ fn dispatch(args: &[String]) -> R<i32> {
         }
         "set-text" => {
             let text = read_text(o.file.as_deref(), "the new text")?;
-            let tab = resolve(&mut link, arg(0), true)?;
-            let r = link.set_text(&tab, &text)?;
-            print(&r, json, |_| format!("set the text of {tab} ({} characters)", text.encode_utf16().count()));
+            // No tab named: the app refuses a whole-text replace, so nothing falls back to the focused tab.
+            let tab = arg(0).map(|reference| resolve(&mut link, Some(reference), true)).transpose()?;
+            let r = link.set_text(tab.as_deref(), &text)?;
+            print(&r, json, |_| format!("set the text of {} ({} characters)", tab.as_deref().unwrap_or_default(), text.encode_utf16().count()));
         }
         "set" => {
             let p = if o.file.is_some() {
@@ -815,7 +829,13 @@ mod tests {
         assert!(matches!(parse(&strings(&["open", "a.md", "--right"])), Err(Error::Usage(_))), "a place needs a tab");
         assert!(matches!(parse(&strings(&["open", "a.md", "--right", "b.md", "--with", "c.md"])), Err(Error::Usage(_))), "only one place");
         let (o, pos) = parse(&strings(&["open", "a.md", "--mode", "Plain", "--no-focus", "--json"])).ok().unwrap();
-        assert_eq!((o.mode.as_deref(), o.no_focus, o.json, pos), (Some("plain"), true, true, strings(&["open", "a.md"])));
+        assert_eq!((o.mode.as_deref(), o.focus, o.json, pos), (Some("plain"), Some(false), true, strings(&["open", "a.md"])));
+        assert_eq!(parse(&strings(&["open", "a.md", "--right", "b.md", "--focus"])).ok().unwrap().0.focus, Some(true));
+        assert_eq!(parse(&strings(&["open", "a.md"])).ok().unwrap().0.focus, None, "no option: the app decides");
+        assert!(matches!(parse(&strings(&["open", "a.md", "--focus", "--no-focus"])), Err(Error::Usage(_))), "only one of the two");
+        let (o, _) = parse(&strings(&["open", "a.md", "--front"])).ok().unwrap();
+        assert_eq!((o.front, o.focus), (true, None), "--front alone does not choose the tab");
+        assert!(!parse(&strings(&["open", "a.md"])).ok().unwrap().0.front, "no option: the window stays");
         let (o, pos) = parse(&strings(&["scroll", "--line", "12", "--", "--weird.md"])).ok().unwrap();
         assert_eq!((o.line, pos), (Some(12), strings(&["scroll", "--weird.md"])));
         assert!(matches!(parse(&strings(&["--line", "0"])), Err(Error::Usage(_))));

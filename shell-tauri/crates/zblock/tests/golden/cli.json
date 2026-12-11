@@ -15,7 +15,7 @@
     ],
     "stdin": null,
     "exit": 0,
-    "stdout": "zblock: command line for Zettelblock, the markdown editor.\n\nUsage:\n  zblock open <files...> [--create] [--no-focus] [--mode markdown|plain|table]\n                                                  Open files as tabs, in a view mode if given.\n  zblock open <files...> --right|--left|--above|--below <tab>\n                                                  Make a pane beside that open tab. An open file moves there.\n  zblock open <files...> --with <tab>              Join the pane of that open tab. An open file moves there.\n  zblock new [file]                                Make a new sheet (an empty file).\n  zblock tabs                                      List the open tabs and their view modes.\n  zblock panes                                     Print the panes: the place of each, its tabs, and the tab it shows.\n  zblock mode [tab] <markdown|plain|table>         Set the view mode of a tab.\n  zblock read [tab]                                Print the text of a tab.\n  zblock save [tab]                                Save a tab to its file.\n  zblock close <tab>                               Close a tab (it saves first).\n  zblock focus <tab>                               Show a tab.\n  zblock rename <tab> <name>                       Rename the file of a tab (a file name, not a path).\n  zblock outline [tab]                             List the headings with their line numbers.\n  zblock selection [tab]                           Print the selection: anchor, head, and the selected text.\n  zblock select [tab] <line[:col]> [<line[:col]>]  Move the cursor, or select from the first to the second place.\n  zblock scroll [tab] --line <n> | --heading <text>\n                                                  Scroll to a line or a heading.\n  zblock replace [tab] --old <file> --new <file> [--all]\n                                                  Replace text. It must match exactly. --all replaces every match.\n  zblock insert [tab] [--at start|end|cursor|<line[:col]>] [--file <file>]\n                                                  Insert text (default: at the cursor).\n  zblock set-text [tab] [--file <file>]            Replace the whole text. Only the changed parts change.\n  zblock set <key> <value>                         Change one setting, for example: set colors.links blue,\n                                                  set spellcheck off, set keymap.closeTab ctrl+alt+w,\n                                                  set flashSeconds 3 (0 or off: no highlight).\n  zblock set --file <file>                         Change several settings from a JSON object.\n  zblock theme [system|light|dark] [blatt|papier|moos|tinte]\n                                                  Set the theme mode, the theme, or both.\n  zblock width <px|full>                           Set the text column width (400 px or more).\n  zblock zoom <percent>                            Set the zoom of the text, 50 to 200 (10 % steps).\n  zblock settings                                  Print the settings.\n  zblock window <show|activate|minimize|maximize|restore>\n  zblock connect [--claude] [--codex] [--opencode] [--all] [--remove]\n                                                  Install the Zettelblock skill for coding agents (no option: show the state).\n  zblock connect --print                           Print the skill (SKILL.md) for another agent.\n  zblock mcp                                       Run the MCP server on stdio, for apps without a terminal.\n  zblock --version                                 Print the version.\n  zblock help                                      Print this text.\n\nA tab is a tab id or a file path. The default is the focused tab: the tab that shows in the\nactive pane, where the user is working. A window has up to 3 panes across and 3 down.\nText for replace, insert, set-text, and set --file comes from a file or from stdin (- or no --file),\nnever from an argument. Thus multi-line markdown with quotes, backticks, and backslashes stays\nexact. The text is UTF-8. A BOM goes away, and CRLF becomes LF. Edits keep the cursor of the user.\nFile types: markdown (.md and more), plain text and logs (.txt, .log), data and config\n(.json, .yaml, .toml, .ini, .xml), and CSV or TSV (.csv, .tsv). The view modes are markdown\n(live preview), plain (the text as it is), and table (only .csv and .tsv). Zettelblock is not a code editor.\nAdd --json to print the raw JSON result.\nWith --json, zblock also prints an error that has a code as JSON on stdout.\nZettelblock starts by itself when it does not run.\nEnvironment: ZETTELBLOCK_APP_DIR is the folder of the Zettelblock program (default: the folder of zblock).\nZETTELBLOCK_INSTANCE selects a separate development instance with its own pipe and settings.\nExit code: 0 on success, 1 on error, 3 when the user turned the action off in\nZettelblock Settings, Agent permissions. Do not retry then. Ask the user to turn it on.\n",
+    "stdout": "zblock: command line for Zettelblock, the markdown editor.\n\nUsage:\n  zblock open <files...> [--create] [--focus] [--front] [--mode markdown|plain|table]\n                                                  Open files as tabs in the background, in a view mode if given.\n                                                  --focus shows the last file. --front also brings the window forward.\n  zblock open <files...> --right|--left|--above|--below <tab>\n                                                  Make a pane beside that open tab. An open file moves there.\n  zblock open <files...> --with <tab>              Join the pane of that open tab. An open file moves there.\n  zblock new [file] [--focus] [--front]            Make a new sheet (an empty file), in the background as an open.\n  zblock tabs                                      List the open tabs and their view modes.\n  zblock panes                                     Print the panes: the place of each, its tabs, and the tab it shows.\n  zblock mode [tab] <markdown|plain|table>         Set the view mode of a tab.\n  zblock read [tab]                                Print the text of a tab.\n  zblock save [tab]                                Save a tab to its file.\n  zblock close <tab>                               Close a tab (it saves first).\n  zblock focus <tab>                               Show a tab.\n  zblock rename <tab> <name>                       Rename the file of a tab (a file name, not a path).\n  zblock outline [tab]                             List the headings with their line numbers.\n  zblock selection [tab]                           Print the selection: anchor, head, and the selected text.\n  zblock select [tab] <line[:col]> [<line[:col]>]  Move the cursor, or select from the first to the second place.\n  zblock scroll [tab] --line <n> | --heading <text>\n                                                  Scroll to a line or a heading.\n  zblock replace [tab] --old <file> --new <file> [--all]\n                                                  Replace text. It must match exactly. --all replaces every match.\n  zblock insert [tab] [--at start|end|cursor|<line[:col]>] [--file <file>]\n                                                  Insert text (default: at the cursor).\n  zblock set-text <tab> [--file <file>]            Replace the whole text of that tab. Only the changed parts change.\n  zblock set <key> <value>                         Change one setting, for example: set colors.links blue,\n                                                  set spellcheck off, set keymap.closeTab ctrl+alt+w,\n                                                  set flashSeconds 3 (0 or off: no highlight).\n  zblock set --file <file>                         Change several settings from a JSON object.\n  zblock theme [system|light|dark] [blatt|papier|moos|tinte]\n                                                  Set the theme mode, the theme, or both.\n  zblock width <px|full>                           Set the text column width (400 px or more).\n  zblock zoom <percent>                            Set the zoom of the text, 50 to 200 (10 % steps).\n  zblock settings                                  Print the settings.\n  zblock window <show|activate|minimize|maximize|restore>\n  zblock connect [--claude] [--codex] [--opencode] [--all] [--remove]\n                                                  Install the Zettelblock skill for coding agents (no option: show the state).\n  zblock connect --print                           Print the skill (SKILL.md) for another agent.\n  zblock mcp                                       Run the MCP server on stdio, for apps without a terminal.\n  zblock --version                                 Print the version.\n  zblock help                                      Print this text.\n\nA tab is a tab id or a file path. The default is the focused tab: the tab that shows in the\nactive pane, where the user is working. A tab that open or new makes waits in the background,\nso name it in the commands that follow, by its path or the tab id that they print.\nA window has up to 3 panes across and 3 down.\nText for replace, insert, set-text, and set --file comes from a file or from stdin (- or no --file),\nnever from an argument. Thus multi-line markdown with quotes, backticks, and backslashes stays\nexact. The text is UTF-8. A BOM goes away, and CRLF becomes LF. Edits keep the cursor of the user.\nFile types: markdown (.md and more), plain text and logs (.txt, .log), data and config\n(.json, .yaml, .toml, .ini, .xml), and CSV or TSV (.csv, .tsv). The view modes are markdown\n(live preview), plain (the text as it is), and table (only .csv and .tsv). Zettelblock is not a code editor.\nAdd --json to print the raw JSON result.\nWith --json, zblock also prints an error that has a code as JSON on stdout.\nZettelblock starts by itself when it does not run.\nEnvironment: ZETTELBLOCK_APP_DIR is the folder of the Zettelblock program (default: the folder of zblock).\nZETTELBLOCK_INSTANCE selects a separate development instance with its own pipe and settings.\nExit code: 0 on success, 1 on error, 3 when the user turned the action off in\nZettelblock Settings, Agent permissions. Do not retry then. Ask the user to turn it on.\n",
     "stderr": "",
     "requests": []
   },
@@ -83,8 +83,7 @@
             "<cwd>/a.md",
             "<cwd>/b.txt"
           ],
-          "create": false,
-          "focus": true
+          "create": false
         }
       }
     ]
@@ -141,11 +140,106 @@
             "<cwd>/c.md"
           ],
           "create": false,
+          "place": {
+            "side": "right",
+            "path": "<cwd>/a.md"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "args": [
+      "open",
+      "c.md",
+      "--right",
+      "a.md",
+      "--focus"
+    ],
+    "stdin": null,
+    "exit": 0,
+    "stdout": "opened t3  c.md  [markdown]  <cwd>/c.md\n",
+    "stderr": "",
+    "requests": [
+      {
+        "method": "resolveTab",
+        "params": {
+          "tabId": "a.md"
+        }
+      },
+      {
+        "method": "open",
+        "params": {
+          "paths": [
+            "<cwd>/c.md"
+          ],
+          "create": false,
           "focus": true,
           "place": {
             "side": "right",
             "path": "<cwd>/a.md"
           }
+        }
+      }
+    ]
+  },
+  {
+    "args": [
+      "open",
+      "c.md",
+      "--focus",
+      "--no-focus"
+    ],
+    "stdin": null,
+    "exit": 1,
+    "stdout": "",
+    "stderr": "zblock: Give only one of --focus and --no-focus. Run zblock help.\n",
+    "requests": []
+  },
+  {
+    "args": [
+      "open",
+      "c.md",
+      "--front"
+    ],
+    "stdin": null,
+    "exit": 0,
+    "stdout": "opened t3  c.md  [markdown]  <cwd>/c.md\n",
+    "stderr": "",
+    "requests": [
+      {
+        "method": "open",
+        "params": {
+          "paths": [
+            "<cwd>/c.md"
+          ],
+          "create": false,
+          "front": true
+        }
+      }
+    ]
+  },
+  {
+    "args": [
+      "open",
+      "c.md",
+      "--focus",
+      "--front"
+    ],
+    "stdin": null,
+    "exit": 0,
+    "stdout": "opened t3  c.md  [markdown]  <cwd>/c.md\n",
+    "stderr": "",
+    "requests": [
+      {
+        "method": "open",
+        "params": {
+          "paths": [
+            "<cwd>/c.md"
+          ],
+          "create": false,
+          "focus": true,
+          "front": true
         }
       }
     ]
@@ -175,7 +269,6 @@
             "<cwd>/c.md"
           ],
           "create": false,
-          "focus": true,
           "place": {
             "side": "with",
             "tabId": "t2"
@@ -693,22 +786,83 @@
       "new.txt"
     ],
     "stdin": null,
-    "exit": 0,
-    "stdout": "set the text of t1 (11 characters)\n",
-    "stderr": "zblock: no tab named, used the focused tab: t1  a.md  <cwd>/a.md\n",
+    "exit": 1,
+    "stdout": "",
+    "stderr": "zblock: Name the tab whose whole text to replace, by its tab id or file path (the focused tab is t1, a.md).\n",
     "requests": [
-      {
-        "method": "resolveTab",
-        "params": {}
-      },
       {
         "method": "editor",
         "params": {
-          "tabId": "t1",
           "op": "setText",
           "args": {
             "text": "Other text."
           }
+        }
+      }
+    ]
+  },
+  {
+    "args": [
+      "set-text",
+      "t2",
+      "--file",
+      "new.txt"
+    ],
+    "stdin": null,
+    "exit": 0,
+    "stdout": "set the text of t2 (11 characters)\n",
+    "stderr": "",
+    "requests": [
+      {
+        "method": "resolveTab",
+        "params": {
+          "tabId": "t2"
+        }
+      },
+      {
+        "method": "editor",
+        "params": {
+          "op": "setText",
+          "args": {
+            "text": "Other text."
+          },
+          "tabId": "t2"
+        }
+      }
+    ]
+  },
+  {
+    "args": [
+      "set-text",
+      "a.md",
+      "--file",
+      "new.txt"
+    ],
+    "stdin": null,
+    "exit": 0,
+    "stdout": "set the text of t1 (11 characters)\n",
+    "stderr": "",
+    "requests": [
+      {
+        "method": "resolveTab",
+        "params": {
+          "tabId": "a.md"
+        }
+      },
+      {
+        "method": "resolveTab",
+        "params": {
+          "path": "<cwd>/a.md"
+        }
+      },
+      {
+        "method": "editor",
+        "params": {
+          "op": "setText",
+          "args": {
+            "text": "Other text."
+          },
+          "tabId": "t1"
         }
       }
     ]
@@ -721,7 +875,7 @@
     ],
     "stdin": null,
     "exit": 0,
-    "stdout": "mode          light\ntheme         moos\nzoom          100 %\nspellcheck    on  en-GB, en-US, de-DE\nshowLogo      on\nformatToolbar on\nlineNumbers   off\nwordCount     off\nrenderHtml    on\nwhatsNew      on\ncontentWidth  900.0 px\nflashSeconds  2 s\ncolor links    theme\ncolor headings theme\ncolor bold     theme\ncolor italic   theme\ncolor highlight theme\ncolor code     theme\ncolor flash    theme\nnewSheet      ask  <home>/Documents/Zettelblock\nkey newTab           ctrl+n\nkey openFiles        ctrl+o\nkey save             ctrl+s\nkey saveAs           ctrl+shift+s\nkey closeTab         ctrl+w\nkey reopenClosedTab  ctrl+shift+t\nkey nextTab          ctrl+tab\nkey previousTab      ctrl+shift+tab\nkey settings         ctrl+comma\nkey zoomIn           ctrl+plus\nkey zoomOut          ctrl+minus\nkey zoomReset        ctrl+0\nkey find             ctrl+f\nkey findReplace      ctrl+h\nkey widthNarrower    ctrl+alt+arrowleft\nkey widthWider       ctrl+alt+arrowright\nkey widthFull        ctrl+alt+f\nkey undoAgentChange  ctrl+alt+z\nkey redoAgentChange  ctrl+alt+shift+z\nkey agentHistory     (none)\nkey bold             ctrl+b\nkey italic           ctrl+i\nkey strikethrough    ctrl+shift+x\nkey highlight        ctrl+shift+h\nkey inlineCode       ctrl+e\nkey link             ctrl+k\nkey heading1         ctrl+shift+1\nkey heading2         ctrl+shift+2\nkey heading3         ctrl+shift+3\nkey heading4         ctrl+shift+4\nkey heading5         ctrl+shift+5\nkey heading6         ctrl+shift+6\nkey normalText       ctrl+shift+0\nkey bulletList       ctrl+shift+8\nkey numberedList     ctrl+shift+7\nkey taskList         ctrl+shift+9\nkey quote            ctrl+shift+period\nkey pastePlainText   ctrl+shift+v\nkey toggleLineNumbers (none)\nkey toggleWordCount  (none)\nagents off    set keymap\n",
+    "stdout": "mode          light\ntheme         moos\nzoom          100 %\nspellcheck    on  en-GB, en-US, de-DE\nshowLogo      on\nformatToolbar on\nlineNumbers   off\nwordCount     off\nrenderHtml    on\nwhatsNew      on\ncontentWidth  900.0 px\nflashSeconds  5 s\ncolor links    theme\ncolor headings theme\ncolor bold     theme\ncolor italic   theme\ncolor highlight theme\ncolor code     theme\ncolor flash    theme\nnewSheet      ask  <home>/Documents/Zettelblock\nkey newTab           ctrl+n\nkey openFiles        ctrl+o\nkey save             ctrl+s\nkey saveAs           ctrl+shift+s\nkey closeTab         ctrl+w\nkey reopenClosedTab  ctrl+shift+t\nkey nextTab          ctrl+tab\nkey previousTab      ctrl+shift+tab\nkey settings         ctrl+comma\nkey zoomIn           ctrl+plus\nkey zoomOut          ctrl+minus\nkey zoomReset        ctrl+0\nkey find             ctrl+f\nkey findReplace      ctrl+h\nkey widthNarrower    ctrl+alt+arrowleft\nkey widthWider       ctrl+alt+arrowright\nkey widthFull        ctrl+alt+f\nkey undoAgentChange  ctrl+alt+z\nkey redoAgentChange  ctrl+alt+shift+z\nkey agentHistory     (none)\nkey bold             ctrl+b\nkey italic           ctrl+i\nkey strikethrough    ctrl+shift+x\nkey highlight        ctrl+shift+h\nkey inlineCode       ctrl+e\nkey link             ctrl+k\nkey heading1         ctrl+shift+1\nkey heading2         ctrl+shift+2\nkey heading3         ctrl+shift+3\nkey heading4         ctrl+shift+4\nkey heading5         ctrl+shift+5\nkey heading6         ctrl+shift+6\nkey normalText       ctrl+shift+0\nkey bulletList       ctrl+shift+8\nkey numberedList     ctrl+shift+7\nkey taskList         ctrl+shift+9\nkey quote            ctrl+shift+period\nkey pastePlainText   ctrl+shift+v\nkey toggleLineNumbers (none)\nkey toggleWordCount  (none)\nagents off    set keymap\n",
     "stderr": "",
     "requests": [
       {
@@ -742,7 +896,7 @@
     ],
     "stdin": null,
     "exit": 0,
-    "stdout": "mode          light\ntheme         moos\nzoom          100 %\nspellcheck    on  en-GB, en-US, de-DE\nshowLogo      on\nformatToolbar on\nlineNumbers   off\nwordCount     off\nrenderHtml    on\nwhatsNew      on\ncontentWidth  900.0 px\nflashSeconds  2 s\ncolor links    theme\ncolor headings theme\ncolor bold     theme\ncolor italic   theme\ncolor highlight theme\ncolor code     theme\ncolor flash    theme\nnewSheet      ask  <home>/Documents/Zettelblock\nkey newTab           ctrl+n\nkey openFiles        ctrl+o\nkey save             ctrl+s\nkey saveAs           ctrl+shift+s\nkey closeTab         ctrl+w\nkey reopenClosedTab  ctrl+shift+t\nkey nextTab          ctrl+tab\nkey previousTab      ctrl+shift+tab\nkey settings         ctrl+comma\nkey zoomIn           ctrl+plus\nkey zoomOut          ctrl+minus\nkey zoomReset        ctrl+0\nkey find             ctrl+f\nkey findReplace      ctrl+h\nkey widthNarrower    ctrl+alt+arrowleft\nkey widthWider       ctrl+alt+arrowright\nkey widthFull        ctrl+alt+f\nkey undoAgentChange  ctrl+alt+z\nkey redoAgentChange  ctrl+alt+shift+z\nkey agentHistory     (none)\nkey bold             ctrl+b\nkey italic           ctrl+i\nkey strikethrough    ctrl+shift+x\nkey highlight        ctrl+shift+h\nkey inlineCode       ctrl+e\nkey link             ctrl+k\nkey heading1         ctrl+shift+1\nkey heading2         ctrl+shift+2\nkey heading3         ctrl+shift+3\nkey heading4         ctrl+shift+4\nkey heading5         ctrl+shift+5\nkey heading6         ctrl+shift+6\nkey normalText       ctrl+shift+0\nkey bulletList       ctrl+shift+8\nkey numberedList     ctrl+shift+7\nkey taskList         ctrl+shift+9\nkey quote            ctrl+shift+period\nkey pastePlainText   ctrl+shift+v\nkey toggleLineNumbers (none)\nkey toggleWordCount  (none)\nagents off    set keymap\n",
+    "stdout": "mode          light\ntheme         moos\nzoom          100 %\nspellcheck    on  en-GB, en-US, de-DE\nshowLogo      on\nformatToolbar on\nlineNumbers   off\nwordCount     off\nrenderHtml    on\nwhatsNew      on\ncontentWidth  900.0 px\nflashSeconds  5 s\ncolor links    theme\ncolor headings theme\ncolor bold     theme\ncolor italic   theme\ncolor highlight theme\ncolor code     theme\ncolor flash    theme\nnewSheet      ask  <home>/Documents/Zettelblock\nkey newTab           ctrl+n\nkey openFiles        ctrl+o\nkey save             ctrl+s\nkey saveAs           ctrl+shift+s\nkey closeTab         ctrl+w\nkey reopenClosedTab  ctrl+shift+t\nkey nextTab          ctrl+tab\nkey previousTab      ctrl+shift+tab\nkey settings         ctrl+comma\nkey zoomIn           ctrl+plus\nkey zoomOut          ctrl+minus\nkey zoomReset        ctrl+0\nkey find             ctrl+f\nkey findReplace      ctrl+h\nkey widthNarrower    ctrl+alt+arrowleft\nkey widthWider       ctrl+alt+arrowright\nkey widthFull        ctrl+alt+f\nkey undoAgentChange  ctrl+alt+z\nkey redoAgentChange  ctrl+alt+shift+z\nkey agentHistory     (none)\nkey bold             ctrl+b\nkey italic           ctrl+i\nkey strikethrough    ctrl+shift+x\nkey highlight        ctrl+shift+h\nkey inlineCode       ctrl+e\nkey link             ctrl+k\nkey heading1         ctrl+shift+1\nkey heading2         ctrl+shift+2\nkey heading3         ctrl+shift+3\nkey heading4         ctrl+shift+4\nkey heading5         ctrl+shift+5\nkey heading6         ctrl+shift+6\nkey normalText       ctrl+shift+0\nkey bulletList       ctrl+shift+8\nkey numberedList     ctrl+shift+7\nkey taskList         ctrl+shift+9\nkey quote            ctrl+shift+period\nkey pastePlainText   ctrl+shift+v\nkey toggleLineNumbers (none)\nkey toggleWordCount  (none)\nagents off    set keymap\n",
     "stderr": "",
     "requests": [
       {
@@ -761,7 +915,7 @@
     ],
     "stdin": null,
     "exit": 0,
-    "stdout": "mode          light\ntheme         moos\nzoom          100 %\nspellcheck    on  en-GB, en-US, de-DE\nshowLogo      on\nformatToolbar on\nlineNumbers   off\nwordCount     off\nrenderHtml    on\nwhatsNew      on\ncontentWidth  900.0 px\nflashSeconds  2 s\ncolor links    theme\ncolor headings theme\ncolor bold     theme\ncolor italic   theme\ncolor highlight theme\ncolor code     theme\ncolor flash    theme\nnewSheet      ask  <home>/Documents/Zettelblock\nkey newTab           ctrl+n\nkey openFiles        ctrl+o\nkey save             ctrl+s\nkey saveAs           ctrl+shift+s\nkey closeTab         ctrl+w\nkey reopenClosedTab  ctrl+shift+t\nkey nextTab          ctrl+tab\nkey previousTab      ctrl+shift+tab\nkey settings         ctrl+comma\nkey zoomIn           ctrl+plus\nkey zoomOut          ctrl+minus\nkey zoomReset        ctrl+0\nkey find             ctrl+f\nkey findReplace      ctrl+h\nkey widthNarrower    ctrl+alt+arrowleft\nkey widthWider       ctrl+alt+arrowright\nkey widthFull        ctrl+alt+f\nkey undoAgentChange  ctrl+alt+z\nkey redoAgentChange  ctrl+alt+shift+z\nkey agentHistory     (none)\nkey bold             ctrl+b\nkey italic           ctrl+i\nkey strikethrough    ctrl+shift+x\nkey highlight        ctrl+shift+h\nkey inlineCode       ctrl+e\nkey link             ctrl+k\nkey heading1         ctrl+shift+1\nkey heading2         ctrl+shift+2\nkey heading3         ctrl+shift+3\nkey heading4         ctrl+shift+4\nkey heading5         ctrl+shift+5\nkey heading6         ctrl+shift+6\nkey normalText       ctrl+shift+0\nkey bulletList       ctrl+shift+8\nkey numberedList     ctrl+shift+7\nkey taskList         ctrl+shift+9\nkey quote            ctrl+shift+period\nkey pastePlainText   ctrl+shift+v\nkey toggleLineNumbers (none)\nkey toggleWordCount  (none)\nagents off    set keymap\n",
+    "stdout": "mode          light\ntheme         moos\nzoom          100 %\nspellcheck    on  en-GB, en-US, de-DE\nshowLogo      on\nformatToolbar on\nlineNumbers   off\nwordCount     off\nrenderHtml    on\nwhatsNew      on\ncontentWidth  900.0 px\nflashSeconds  5 s\ncolor links    theme\ncolor headings theme\ncolor bold     theme\ncolor italic   theme\ncolor highlight theme\ncolor code     theme\ncolor flash    theme\nnewSheet      ask  <home>/Documents/Zettelblock\nkey newTab           ctrl+n\nkey openFiles        ctrl+o\nkey save             ctrl+s\nkey saveAs           ctrl+shift+s\nkey closeTab         ctrl+w\nkey reopenClosedTab  ctrl+shift+t\nkey nextTab          ctrl+tab\nkey previousTab      ctrl+shift+tab\nkey settings         ctrl+comma\nkey zoomIn           ctrl+plus\nkey zoomOut          ctrl+minus\nkey zoomReset        ctrl+0\nkey find             ctrl+f\nkey findReplace      ctrl+h\nkey widthNarrower    ctrl+alt+arrowleft\nkey widthWider       ctrl+alt+arrowright\nkey widthFull        ctrl+alt+f\nkey undoAgentChange  ctrl+alt+z\nkey redoAgentChange  ctrl+alt+shift+z\nkey agentHistory     (none)\nkey bold             ctrl+b\nkey italic           ctrl+i\nkey strikethrough    ctrl+shift+x\nkey highlight        ctrl+shift+h\nkey inlineCode       ctrl+e\nkey link             ctrl+k\nkey heading1         ctrl+shift+1\nkey heading2         ctrl+shift+2\nkey heading3         ctrl+shift+3\nkey heading4         ctrl+shift+4\nkey heading5         ctrl+shift+5\nkey heading6         ctrl+shift+6\nkey normalText       ctrl+shift+0\nkey bulletList       ctrl+shift+8\nkey numberedList     ctrl+shift+7\nkey taskList         ctrl+shift+9\nkey quote            ctrl+shift+period\nkey pastePlainText   ctrl+shift+v\nkey toggleLineNumbers (none)\nkey toggleWordCount  (none)\nagents off    set keymap\n",
     "stderr": "",
     "requests": [
       {
@@ -782,7 +936,7 @@
     ],
     "stdin": null,
     "exit": 0,
-    "stdout": "mode          light\ntheme         moos\nzoom          100 %\nspellcheck    on  en-GB, en-US, de-DE\nshowLogo      on\nformatToolbar on\nlineNumbers   off\nwordCount     off\nrenderHtml    on\nwhatsNew      on\ncontentWidth  900.0 px\nflashSeconds  2 s\ncolor links    theme\ncolor headings theme\ncolor bold     theme\ncolor italic   theme\ncolor highlight theme\ncolor code     theme\ncolor flash    theme\nnewSheet      ask  <home>/Documents/Zettelblock\nkey newTab           ctrl+n\nkey openFiles        ctrl+o\nkey save             ctrl+s\nkey saveAs           ctrl+shift+s\nkey closeTab         ctrl+w\nkey reopenClosedTab  ctrl+shift+t\nkey nextTab          ctrl+tab\nkey previousTab      ctrl+shift+tab\nkey settings         ctrl+comma\nkey zoomIn           ctrl+plus\nkey zoomOut          ctrl+minus\nkey zoomReset        ctrl+0\nkey find             ctrl+f\nkey findReplace      ctrl+h\nkey widthNarrower    ctrl+alt+arrowleft\nkey widthWider       ctrl+alt+arrowright\nkey widthFull        ctrl+alt+f\nkey undoAgentChange  ctrl+alt+z\nkey redoAgentChange  ctrl+alt+shift+z\nkey agentHistory     (none)\nkey bold             ctrl+b\nkey italic           ctrl+i\nkey strikethrough    ctrl+shift+x\nkey highlight        ctrl+shift+h\nkey inlineCode       ctrl+e\nkey link             ctrl+k\nkey heading1         ctrl+shift+1\nkey heading2         ctrl+shift+2\nkey heading3         ctrl+shift+3\nkey heading4         ctrl+shift+4\nkey heading5         ctrl+shift+5\nkey heading6         ctrl+shift+6\nkey normalText       ctrl+shift+0\nkey bulletList       ctrl+shift+8\nkey numberedList     ctrl+shift+7\nkey taskList         ctrl+shift+9\nkey quote            ctrl+shift+period\nkey pastePlainText   ctrl+shift+v\nkey toggleLineNumbers (none)\nkey toggleWordCount  (none)\nagents off    set keymap\n",
+    "stdout": "mode          light\ntheme         moos\nzoom          100 %\nspellcheck    on  en-GB, en-US, de-DE\nshowLogo      on\nformatToolbar on\nlineNumbers   off\nwordCount     off\nrenderHtml    on\nwhatsNew      on\ncontentWidth  900.0 px\nflashSeconds  5 s\ncolor links    theme\ncolor headings theme\ncolor bold     theme\ncolor italic   theme\ncolor highlight theme\ncolor code     theme\ncolor flash    theme\nnewSheet      ask  <home>/Documents/Zettelblock\nkey newTab           ctrl+n\nkey openFiles        ctrl+o\nkey save             ctrl+s\nkey saveAs           ctrl+shift+s\nkey closeTab         ctrl+w\nkey reopenClosedTab  ctrl+shift+t\nkey nextTab          ctrl+tab\nkey previousTab      ctrl+shift+tab\nkey settings         ctrl+comma\nkey zoomIn           ctrl+plus\nkey zoomOut          ctrl+minus\nkey zoomReset        ctrl+0\nkey find             ctrl+f\nkey findReplace      ctrl+h\nkey widthNarrower    ctrl+alt+arrowleft\nkey widthWider       ctrl+alt+arrowright\nkey widthFull        ctrl+alt+f\nkey undoAgentChange  ctrl+alt+z\nkey redoAgentChange  ctrl+alt+shift+z\nkey agentHistory     (none)\nkey bold             ctrl+b\nkey italic           ctrl+i\nkey strikethrough    ctrl+shift+x\nkey highlight        ctrl+shift+h\nkey inlineCode       ctrl+e\nkey link             ctrl+k\nkey heading1         ctrl+shift+1\nkey heading2         ctrl+shift+2\nkey heading3         ctrl+shift+3\nkey heading4         ctrl+shift+4\nkey heading5         ctrl+shift+5\nkey heading6         ctrl+shift+6\nkey normalText       ctrl+shift+0\nkey bulletList       ctrl+shift+8\nkey numberedList     ctrl+shift+7\nkey taskList         ctrl+shift+9\nkey quote            ctrl+shift+period\nkey pastePlainText   ctrl+shift+v\nkey toggleLineNumbers (none)\nkey toggleWordCount  (none)\nagents off    set keymap\n",
     "stderr": "",
     "requests": [
       {
@@ -799,7 +953,7 @@
     ],
     "stdin": null,
     "exit": 0,
-    "stdout": "mode          light\ntheme         moos\nzoom          100 %\nspellcheck    on  en-GB, en-US, de-DE\nshowLogo      on\nformatToolbar on\nlineNumbers   off\nwordCount     off\nrenderHtml    on\nwhatsNew      on\ncontentWidth  900.0 px\nflashSeconds  2 s\ncolor links    theme\ncolor headings theme\ncolor bold     theme\ncolor italic   theme\ncolor highlight theme\ncolor code     theme\ncolor flash    theme\nnewSheet      ask  <home>/Documents/Zettelblock\nkey newTab           ctrl+n\nkey openFiles        ctrl+o\nkey save             ctrl+s\nkey saveAs           ctrl+shift+s\nkey closeTab         ctrl+w\nkey reopenClosedTab  ctrl+shift+t\nkey nextTab          ctrl+tab\nkey previousTab      ctrl+shift+tab\nkey settings         ctrl+comma\nkey zoomIn           ctrl+plus\nkey zoomOut          ctrl+minus\nkey zoomReset        ctrl+0\nkey find             ctrl+f\nkey findReplace      ctrl+h\nkey widthNarrower    ctrl+alt+arrowleft\nkey widthWider       ctrl+alt+arrowright\nkey widthFull        ctrl+alt+f\nkey undoAgentChange  ctrl+alt+z\nkey redoAgentChange  ctrl+alt+shift+z\nkey agentHistory     (none)\nkey bold             ctrl+b\nkey italic           ctrl+i\nkey strikethrough    ctrl+shift+x\nkey highlight        ctrl+shift+h\nkey inlineCode       ctrl+e\nkey link             ctrl+k\nkey heading1         ctrl+shift+1\nkey heading2         ctrl+shift+2\nkey heading3         ctrl+shift+3\nkey heading4         ctrl+shift+4\nkey heading5         ctrl+shift+5\nkey heading6         ctrl+shift+6\nkey normalText       ctrl+shift+0\nkey bulletList       ctrl+shift+8\nkey numberedList     ctrl+shift+7\nkey taskList         ctrl+shift+9\nkey quote            ctrl+shift+period\nkey pastePlainText   ctrl+shift+v\nkey toggleLineNumbers (none)\nkey toggleWordCount  (none)\nagents off    set keymap\n",
+    "stdout": "mode          light\ntheme         moos\nzoom          100 %\nspellcheck    on  en-GB, en-US, de-DE\nshowLogo      on\nformatToolbar on\nlineNumbers   off\nwordCount     off\nrenderHtml    on\nwhatsNew      on\ncontentWidth  900.0 px\nflashSeconds  5 s\ncolor links    theme\ncolor headings theme\ncolor bold     theme\ncolor italic   theme\ncolor highlight theme\ncolor code     theme\ncolor flash    theme\nnewSheet      ask  <home>/Documents/Zettelblock\nkey newTab           ctrl+n\nkey openFiles        ctrl+o\nkey save             ctrl+s\nkey saveAs           ctrl+shift+s\nkey closeTab         ctrl+w\nkey reopenClosedTab  ctrl+shift+t\nkey nextTab          ctrl+tab\nkey previousTab      ctrl+shift+tab\nkey settings         ctrl+comma\nkey zoomIn           ctrl+plus\nkey zoomOut          ctrl+minus\nkey zoomReset        ctrl+0\nkey find             ctrl+f\nkey findReplace      ctrl+h\nkey widthNarrower    ctrl+alt+arrowleft\nkey widthWider       ctrl+alt+arrowright\nkey widthFull        ctrl+alt+f\nkey undoAgentChange  ctrl+alt+z\nkey redoAgentChange  ctrl+alt+shift+z\nkey agentHistory     (none)\nkey bold             ctrl+b\nkey italic           ctrl+i\nkey strikethrough    ctrl+shift+x\nkey highlight        ctrl+shift+h\nkey inlineCode       ctrl+e\nkey link             ctrl+k\nkey heading1         ctrl+shift+1\nkey heading2         ctrl+shift+2\nkey heading3         ctrl+shift+3\nkey heading4         ctrl+shift+4\nkey heading5         ctrl+shift+5\nkey heading6         ctrl+shift+6\nkey normalText       ctrl+shift+0\nkey bulletList       ctrl+shift+8\nkey numberedList     ctrl+shift+7\nkey taskList         ctrl+shift+9\nkey quote            ctrl+shift+period\nkey pastePlainText   ctrl+shift+v\nkey toggleLineNumbers (none)\nkey toggleWordCount  (none)\nagents off    set keymap\n",
     "stderr": "",
     "requests": [
       {

@@ -164,7 +164,7 @@ with zbtest.app(INSTANCE, names["a"], timeout=90) as (proc, c):
     zbtest.page_eval(c, "document.body.style.width = ''; 0")
 
     # An untitled sheet with text cannot autosave: it stays unsaved, and its tab shows the dot.
-    zb("new")
+    zb("new", "--focus")
     time.sleep(0.5)
     dirty_state = """
     const tabs = [...document.querySelectorAll('.zb-tab.is-dirty')];

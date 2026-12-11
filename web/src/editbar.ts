@@ -34,6 +34,8 @@ export interface EditBarHost {
   showHistory(): void;
   /** The user closed the bar. */
   close(): void;
+  /** Put the keyboard focus in the text, at its caret. */
+  focusText(): void;
   /** A slide of the bar ended, and the text sits in its new place. */
   slid(): void;
 }
@@ -94,7 +96,10 @@ export class EditBar {
       this.slide(false);
       return;
     }
-    const button = (label: string, fk: string, click: () => void) => {
+    // The focused button goes with the old buttons below, so the new bar gives the focus back.
+    const focused = document.activeElement instanceof HTMLElement && dom.contains(document.activeElement) ? document.activeElement.dataset.fk : undefined;
+    /** `toText`: after a pointer click the user writes on, so the focus goes to the text. A key's click has detail 0. */
+    const button = (label: string, fk: string, click: () => void, toText = false) => {
       const b = document.createElement('button');
       b.type = 'button';
       b.className = 'zb-agentbar-button';
@@ -102,7 +107,10 @@ export class EditBar {
       b.textContent = label;
       // A narrow bar cuts the label short with an ellipsis: the hover shows it whole.
       b.title = label;
-      b.addEventListener('click', click);
+      b.addEventListener('click', (e) => {
+        click();
+        if (toText && e.detail > 0) this.host.focusText();
+      });
       return b;
     };
     const text = document.createElement('span');
@@ -119,9 +127,14 @@ export class EditBar {
     close.title = t('editor.doc.close_the_bar');
     const parts: Node[] = [text];
     if (this.note && this.host.canUseDiskVersion()) parts.push(button(t('editor.doc.use_the_disk_version'), 'agentbar:disk', () => this.host.useDiskVersion()));
-    if (this.host.canUndo()) parts.push(button(t('editor.doc.undo_agent_change'), 'agentbar:undo', () => this.host.undo()));
+    if (this.host.canUndo()) parts.push(button(t('editor.doc.undo_agent_change'), 'agentbar:undo', () => this.host.undo(), true));
     parts.push(button(t('editor.doc.history'), 'agentbar:history', () => this.host.showHistory()), close);
     dom.replaceChildren(...parts);
+    if (focused) {
+      const same = dom.querySelector<HTMLElement>(`[data-fk="${focused}"]`);
+      if (same) same.focus({ preventScroll: true });
+      else this.host.focusText();
+    }
     this.slide(true);
   }
 
